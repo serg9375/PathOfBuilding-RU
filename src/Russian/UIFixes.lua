@@ -546,6 +546,17 @@ function russian.PatchTabs()
 			if c[key] then c[key].x = x end
 		end
 	end)
+	-- Вкладка группы: русские подписи шире английских, раздвигаем ряд управления
+	afterCtor("PartyTab", function(self)
+		local c = self.controls
+		if c.appendNotReplace then c.appendNotReplace.x = 115 end
+		if c.ShowAdvanceTools then c.ShowAdvanceTools.x = 250 end
+		if c.editAurasLabel then c.editAurasLabel.x = -250 end
+		-- Примечание не должно заходить под правую колонку: ужимаем шрифт
+		if c.notesDesc then
+			c.notesDesc.ruMaxWidth = function() return self.width / 2 - 40 end
+		end
+	end)
 	-- Вкладка умений: подсказка под списком групп не должна заходить под таблицу камней
 	afterCtor("SkillsTab", function(self)
 		local tip, list = self.controls.groupTip, self.controls.groupList
