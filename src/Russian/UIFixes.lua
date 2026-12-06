@@ -17,7 +17,6 @@ local t_concat = table.concat
 
 local names = LoadModule("Russian/Data/Names")
 local origTranslate = russian.Translate
-local skip = os.getenv("POB_RU_FIXSKIP") or ""
 
 -- Ошибки правок интерфейса пишем в Errors.log один раз и возвращаемся к исходной функции
 local logged = { }
@@ -167,6 +166,18 @@ local function translateFixed(text)
 	local result
 	local ok = false
 	local lines = { }
+	-- Шаблоны с "#" вместо числа ("+# to maximum Life"): подставляем число, переводим как обычный мод, возвращаем "#"
+	if text:find("#", 1, true) and text:find("%a") then
+		local n = 0
+		local marked = s_gsub(text, "#", function() n = n + 1 return tostring(987650000 + n) end)
+		local res = origTranslate(marked)
+		if res ~= marked and hasCyr(res) then
+			result = s_gsub(res, "9876500%d%d", "#")
+			cache[text] = result
+			cacheSize = cacheSize + 1
+			return result
+		end
+	end
 	for line in (text .. "\n"):gmatch("([^\n]*)\n") do
 		t_insert(lines, line)
 	end
@@ -215,7 +226,7 @@ russian.LowerCyr = lowerCyr
 -- Строковый поиск PoB (string.matchOrPattern) работает по английскому тексту. Если в запросе есть
 -- кириллица, ищем в переводе текста (названия, моды, подписи), а английский запрос работает как раньше.
 local matchOrPattern = string.matchOrPattern
-if matchOrPattern and not skip:find("search") then
+if matchOrPattern then
 	function string.matchOrPattern(haystack, pattern)
 		if s_find(pattern, "[\208\209]") then
 			local ok, res = pcall(matchOrPattern, lowerCyr(russian.Translate(haystack)), lowerCyr(pattern))
@@ -240,9 +251,8 @@ local function buildClassMap()
 		end
 	end
 end
-local okHelpers, helpers = false, nil
-if not skip:find("search") then okHelpers, helpers = pcall(require, "Modules.BuildListHelpers") end
-if okHelpers and helpers and helpers.FilterList and not skip:find("search") then
+local okHelpers, helpers = pcall(require, "Modules.BuildListHelpers")
+if okHelpers and helpers and helpers.FilterList then
 	local filterList = helpers.FilterList
 	function helpers.FilterList(index, subPath, filterText)
 		if filterText and s_find(filterText, "[\208\209]") then
@@ -278,15 +288,24 @@ local prevDrawString = DrawString
 local prevDrawStringWidth = DrawStringWidth
 local drawWidth = prevDrawStringWidth
 
+-- Ширина многострочного текста - по самой длинной строке
+local function textWidth(height, font, text)
+	local w = 0
+	for line in (text .. "\n"):gmatch("([^\n]*)\n") do
+		w = math.max(w, drawWidth(height, font, line))
+	end
+	return w
+end
+
 local atlasHeights = { 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 36, 40, 48, 56, 64 }
--- Крупнейший размер атласа, при котором текст влезает в maxWidth (минимум 12, если не влезает - 10)
+-- Крупнейший размер атласа не больше height, при котором текст влезает в maxWidth (минимум 10)
 local function fitHeight(height, font, text, maxWidth)
 	local fit = atlasHeights[1]
 	for i = #atlasHeights, 1, -1 do
 		local h = atlasHeights[i]
 		if h <= height then
 			fit = h
-			if drawWidth(h, font, text) <= maxWidth then
+			if textWidth(h, font, text) <= maxWidth then
 				break
 			end
 		end
@@ -295,8 +314,76 @@ local function fitHeight(height, font, text, maxWidth)
 end
 russian.FitHeight = fitHeight
 
--- Границы открытого всплывающего окна: подпись не должна выходить за его левый край
-local popupPad = 8
+-- Состояние рисования: внутри SetViewport координаты относительные, на слое > 0 рисуются подсказки
+local inViewport, drawLayer = false, 0
+local prevSetViewport = SetViewport
+SetViewport = function(...)
+	inViewport = select("#", ...) > 0
+	return prevSetViewport(...)
+end
+local prevSetDrawLayer = SetDrawLayer
+SetDrawLayer = function(...)
+	local layer = ...
+	if layer then drawLayer = layer end
+	return prevSetDrawLayer(...)
+end
+
+-- Границы, внутри которых должен уместиться текст текущего элемента (выставляются обёртками Draw):
+-- left - левая граница для подписей по правому краю (RIGHT_X), right - правая для подписей слева (LEFT)
+local bounds
+
+DrawString = guard("DrawString", function(left, top, align, height, font, text)
+	font = chooseFont(height, font, text)
+	if bounds and not inViewport and drawLayer == 0 and type(text) == "string" then
+		local avail
+		if align == "RIGHT_X" and bounds.left then
+			avail = left - bounds.left
+		elseif (align == "LEFT" or align == nil) and bounds.right then
+			avail = bounds.right - left
+		end
+		if avail and avail > 24 then
+			local shown = russian.suspend == 0 and russian.Translate(text) or text
+			if prevDrawStringWidth(height, font, shown) > avail then
+				local fit = fitHeight(height, font, shown, avail)
+				top = top + math.floor((height - fit) / 2)
+				height = fit
+			end
+		end
+	end
+	return prevDrawString(left, top, align, height, font, text)
+end, prevDrawString)
+
+DrawStringWidth = guard("DrawStringWidth", function(height, font, text)
+	font = chooseFont(height, font, text)
+	return prevDrawStringWidth(height, font, text)
+end, prevDrawStringWidth)
+drawWidth = DrawStringWidth
+
+-- Выполняет draw(self, ...) с заданными границами текста
+local function withBounds(class, method, getBounds)
+	local orig = class[method]
+	class[method] = function(self, ...)
+		local ok, b = pcall(getBounds, self)
+		local prev = bounds
+		bounds = ok and b or nil
+		local res = { pcall(orig, self, ...) }
+		bounds = prev
+		if not res[1] then error(res[2], 0) end
+		return unpack(res, 2)
+	end
+end
+
+local sectionPad = 6
+-- Секция (SectionControl), в которой лежит элемент конфигурации (сам элемент или его подпись)
+local function sectionOf(ctl)
+	local a = ctl.anchor and ctl.anchor.other
+	if type(a) ~= "table" then return end
+	if a._className == "SectionControl" then return a end
+	local aa = a.anchor and a.anchor.other
+	if type(aa) == "table" and aa._className == "SectionControl" then return aa end
+end
+
+-- Границы открытого всплывающего окна
 function russian.PopupBounds()
 	local pop = main.popups and main.popups[1]
 	if pop and pop.GetPos then
@@ -306,49 +393,92 @@ function russian.PopupBounds()
 	end
 end
 
-if not skip:find("font") then
-DrawString = guard("DrawString", function(left, top, align, height, font, text)
-	font = chooseFont(height, font, text)
-	return prevDrawString(left, top, align, height, font, text)
-end, prevDrawString)
-
-DrawStringWidth = guard("DrawStringWidth", function(height, font, text)
-	font = chooseFont(height, font, text)
-	return prevDrawStringWidth(height, font, text)
-end, prevDrawStringWidth)
-drawWidth = DrawStringWidth
+local function containerBounds(ctl, x, y, w)
+	local sec = sectionOf(ctl)
+	if sec then
+		local sx = sec:GetPos()
+		local sw = sec:GetSize()
+		return sx + sectionPad, sx + sw - sectionPad, true
+	end
+	local pl, pt, pr, pb = russian.PopupBounds()
+	if pl and x + w > pl and x < pr and y >= pt and y < pb then
+		return pl + 10, pr - 10, false
+	end
 end
 
--- Подписи (LabelControl) выровнены по правому краю поля, и русский текст уходит за левый край окна
-if not skip:find("label") then
+-- Подписи (LabelControl): выровнены по краю поля, русский текст выходит за границы окна/секции
 LoadModule("Classes/LabelControl")
+do
 	local labelClass = common.classes.LabelControl
 	local labelDraw = labelClass.Draw
 	labelClass.Draw = guard("LabelControl.Draw", function(self)
-		local px, _, _, _ = russian.PopupBounds()
-		if px then
-			local x, y = self:GetPos()
-			local w = self:GetSize()
-			local label = self:GetProperty("label")
-			local height = self:GetProperty("height")
-			-- Только подписи внутри окна
-			if x < px + popupPad and x + w > px and type(label) == "string" then
-				local avail = x + w - (px + popupPad)
-				local shown = russian.Translate(label)
-				if avail > 20 and drawWidth(height, "VAR", shown) > avail then
-					local fit = fitHeight(height, "VAR", shown, avail)
-					prevDrawString(x + w, y + math.floor((height - fit) / 2), "RIGHT_X", fit, "VAR", label)
-					return
-				end
+		local label = self:GetProperty("label")
+		if type(label) ~= "string" or label == "" then
+			return labelDraw(self)
+		end
+		local x, y = self:GetPos()
+		local w = self:GetSize()
+		local height = self:GetProperty("height")
+		local shown = russian.Translate(label)
+		local point = self.anchor.point or "TOP"
+		local mode = point:find("RIGHT") and "R" or (point:find("LEFT") and "L" or "C")
+		local maxW, inSection
+		if self.ruMaxWidth then
+			-- Явное ограничение ширины подписи (задаётся в PatchTabs)
+			mode = "L"
+			maxW = type(self.ruMaxWidth) == "function" and self.ruMaxWidth() or self.ruMaxWidth
+			w = textWidth(height, "VAR", shown)
+		else
+			local L, R
+			L, R, inSection = containerBounds(self, x, y, w)
+			if not L then
+				return labelDraw(self)
+			end
+			local xc = x + w / 2
+			if mode == "R" then
+				maxW = x + w - L
+			elseif mode == "L" then
+				maxW = R - x
+			else
+				maxW = 2 * math.min(xc - L, R - xc)
 			end
 		end
-		return labelDraw(self)
+		if w <= maxW or maxW < 40 then
+			return labelDraw(self)
+		end
+		local fit = fitHeight(height, "VAR", shown, maxW)
+		local ax, align = x, "LEFT"
+		if mode == "R" then ax, align = x + w, "RIGHT_X" elseif mode == "C" then ax, align = x + w / 2, "CENTER_X" end
+		if fit >= 12 or inSection or self.ruMaxWidth then
+			prevDrawString(ax, y + math.floor((height - fit) / 2), align, fit, "VAR", label)
+		else
+			-- Не влезает даже мелким шрифтом: переносим по словам
+			local lines = main:WrapString(shown, height, maxW)
+			for i, line in ipairs(lines) do
+				prevDrawString(ax, y + (i - 1) * height, align, height, "VAR", line)
+			end
+		end
 	end, labelDraw)
 end
 
--- Выпадающие списки: выбранное значение шире поля ужимаем шрифтом (список в раскрытом виде сам подгоняет ширину)
-if not skip:find("dd") then
+-- Подписи флажков рисует сам CheckBoxControl (RIGHT_X слева от флажка)
+LoadModule("Classes/CheckBoxControl")
+withBounds(common.classes.CheckBoxControl, "Draw", function(self)
+	local x, y = self:GetPos()
+	local L = containerBounds(self, x - 5, y, 0)
+	if L then return { left = L } end
+end)
+
+-- Разделы вкладки «Расчёты»: подписи строк (RIGHT_X от x+132) и заголовок с итогом (LEFT)
+LoadModule("Classes/CalcSectionControl")
+withBounds(common.classes.CalcSectionControl, "Draw", function(self)
+	local x = self:GetPos()
+	return { left = x + 4, right = x + self.width - 22 }
+end)
+
+-- Выпадающие списки: выбранное значение шире поля ужимаем шрифтом (раскрытый список сам подгоняет ширину)
 LoadModule("Classes/DropDownControl")
+do
 	local ddClass = common.classes.DropDownControl
 	local ddDraw = ddClass.Draw
 	function ddClass:Draw(...)
@@ -362,6 +492,104 @@ LoadModule("Classes/DropDownControl")
 		russian.fitWidth = prev
 		if not ok then error(err, 0) end
 	end
+end
+
+-- Поле уровня персонажа: подпись "Уровень" не помещается рядом с числом
+do
+	local editClass = common.classes.EditControl
+	local editDraw = editClass.Draw
+	local shortPrompts = { Level = "Ур." }
+	function editClass:Draw(...)
+		local short = shortPrompts[self.prompt]
+		if short and self.width and self.width <= 140 then
+			local prompt = self.prompt
+			self.prompt = short
+			local ok, err = pcall(editDraw, self, ...)
+			self.prompt = prompt
+			if not ok then error(err, 0) end
+			return
+		end
+		return editDraw(self, ...)
+	end
+end
+
+
+-- ============================================================ 4. правки отдельных вкладок
+
+-- Свойства экземпляров правятся сразу после создания вкладки: оборачиваем конструкторы классов.
+-- Классы тянут данные игры, поэтому подключаем их к первому кадру (как PatchGemSelect в Init.lua).
+local function afterCtor(className, fix)
+	LoadModule("Classes/" .. className)
+	local class = common.classes[className]
+	local ctor = class and rawget(class, className)
+	if not ctor then return end
+	rawset(class, className, function(self, ...)
+		local ret = ctor(self, ...)
+		local ok, err = pcall(fix, self)
+		if not ok then logError(className .. " ctor", err) end
+		return ret
+	end)
+end
+
+function russian.PatchTabs()
+	-- Вкладка импорта: подписи флажков длиннее английских, сдвигаем флажки вправо по цепочке
+	afterCtor("ImportTab", function(self)
+		local c = self.controls
+		local offsets = {
+			charImportTreeClearJewels = 135, siteCharImportTreeClearJewels = 135,
+			charImportItemsClearSkills = 115, siteCharImportItemsClearSkills = 115,
+			charImportItemsClearItems = 270, siteCharImportItemsClearItems = 270,
+			charImportItemsIgnoreWeaponSwap = 440, siteCharImportItemsIgnoreWeaponSwap = 440,
+		}
+		for key, x in pairs(offsets) do
+			if c[key] then c[key].x = x end
+		end
+	end)
+	-- Вкладка умений: подсказка под списком групп не должна заходить под таблицу камней
+	afterCtor("SkillsTab", function(self)
+		local tip, list = self.controls.groupTip, self.controls.groupList
+		if tip and list then
+			tip.ruMaxWidth = function() return list:GetSize() + 10 end
+		end
+	end)
+end
+
+-- ============================================================ 5. справка и список изменений
+
+-- Справка (help.txt) показывается по-русски: подменяем файл при чтении
+do
+	local ioOpen, ioLines = io.open, io.lines
+	local function ruHelp(name)
+		if type(name) == "string" and name:match("help%.txt$") and not name:find("help_ru", 1, true) then
+			local f = ioOpen("Russian/help_ru.txt", "r")
+			if f then
+				f:close()
+				return "Russian/help_ru.txt"
+			end
+		end
+		return name
+	end
+	io.open = function(name, ...) return ioOpen(ruHelp(name), ...) end
+	io.lines = function(name, ...) return ioLines(ruHelp(name), ...) end
+end
+
+-- Правки вкладок подключаем к первому кадру: к этому моменту загружены данные игры
+do
+	local launchFrame = launch.OnFrame
+	local patched = false
+	function launch:OnFrame(...)
+		if not patched then
+			patched = true
+			local ok, err = pcall(russian.PatchTabs)
+			if not ok then logError("PatchTabs", err) end
+		end
+		return launchFrame(self, ...)
+	end
+end
+
+-- Dev-only: POB_RU_OFF=1 отключает перевод (проверка, воспроизводится ли проблема и в английской версии)
+if os.getenv("POB_RU_OFF") then
+	russian.Translate = function(text) return text end
 end
 
 return russian
