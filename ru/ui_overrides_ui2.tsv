@@ -138,3 +138,13 @@ Experience multiplier:	Множитель опыта:
 Match character level	По уровню персонажа
 Awakened max	Макс. пробуждённого
 Re-import current	Повтор. импорт текущего
+You can be considered to be on Full Life if you have at least 100% Life left.	Вы считаетесь с полным здоровьем, если у вас осталось не менее 100% здоровья.
+You will automatically be considered to be on Full Life if you have Chaos Inoculation,	Вы автоматически считаетесь с полным здоровьем при наличии «Иммунитета к хаосу»,
+Base Maximum Rage is 30, and inherently grants 1% More Attack Damage per 1 Rage	Базовый максимум свирепости равен 30; каждая единица свирепости даёт 1% больше урона атак
+You lose 10 Rage every second if you have not been Hit or gained Rage in the last 2 seconds.	Вы теряете 10 свирепости в секунду, если вас не били и вы не получали свирепость последние 2 секунды.
+If you have a guaranteed source of Shock,	Если у вас есть гарантированный источник электрошока,
+If you have a guaranteed source of Sap,	Если у вас есть гарантированный источник ошеломления,
+the strongest one will apply instead unless this option would apply a stronger Shock.	будет применён сильнейший, если только эта опция не даст более сильный электрошок.
+the strongest one will apply instead unless this option would apply a stronger Sap.	будет применён сильнейший, если только эта опция не даст более сильное ошеломление.
+of Impotence	Бессилия
+Enemyof Impotence	Бессилия врага

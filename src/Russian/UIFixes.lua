@@ -31,8 +31,9 @@ local function logError(where, err)
 end
 local function guard(where, fn, fallback)
 	return function(...)
-		local ok, a, b = pcall(fn, ...)
-		if ok then return a, b end
+		local ok, a = pcall(fn, ...)
+		-- Все обёрнутые функции возвращают одно значение или ничего
+		if ok then return a end
 		logError(where, a)
 		return fallback(...)
 	end
