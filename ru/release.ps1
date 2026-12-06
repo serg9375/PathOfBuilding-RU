@@ -41,7 +41,7 @@ $trailer = 'Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.git
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 function Step($text) { Write-Host "`n== $text" -ForegroundColor Cyan }
-function Invoke-Git { & git @args; if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') завершился с кодом $LASTEXITCODE" } }
+function Invoke-Git { $ErrorActionPreference = 'Continue'; & git @args 2>&1 | ForEach-Object { "$_" } | Write-Host; if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') завершился с кодом $LASTEXITCODE" } }
 function Read-Text($path) { [IO.File]::ReadAllText($path, $utf8) }
 function Write-Text($path, $text) { [IO.File]::WriteAllText($path, $text, $utf8) }
 
