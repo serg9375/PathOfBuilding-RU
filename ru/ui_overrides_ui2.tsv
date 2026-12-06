@@ -1,0 +1,113 @@
+Are you Brittle?	Вы подвержены хрупкости?
+Are you Burning?	Вы горите?
+Are you Chilled?	Вы охлаждены?
+Are you Frozen?	Вы заморожены?
+Are you Ignited?	Вы подожжены?
+Are you Sapped?	Вы ошеломлены?
+Are you Scorched?	Вы опалены?
+Are you Shocked?	Вы под электрошоком?
+Are you Leeching Energy Shield?	Вы похищаете энергетический щит?
+Are you Leeching Life?	Вы похищаете здоровье?
+Are you Leeching Mana?	Вы похищаете ману?
+Are you always on Full Energy Shield?	Энергетический щит всегда полный?
+Are you always on Full Life?	Здоровье всегда полное?
+Are you always on Full Mana?	Мана всегда полная?
+Are you always on Low Energy Shield?	Энергетический щит всегда на минимуме?
+Are you always on Low Life?	Здоровье всегда на минимуме?
+Are you always on Low Mana?	Мана всегда на минимуме?
+Are you on Burning Ground?	Вы на горящей земле?
+Are you on Chilled Ground?	Вы на охлаждающей земле?
+Are you on Shocked Ground?	Вы на шокирующей земле?
+Are your Minions always on Full Life?	Здоровье приспешников всегда полное?
+Are your Minions always on Low Life?	Здоровье приспешников всегда на минимуме?
+Do you always have Energy Shield?	У вас всегда есть энергетический щит?
+Do you have unbroken Ward?	Ваш барьер цел?
+Does the enemy have Energy Shield?	Есть ли у врага энергетический щит?
+ES Recharge started past 2 seconds?	Перезарядка ЭЩ началась за 2 с?
+Energy Shield Recharge started Recently?	Перезарядка ЭЩ началась недавно?
+Has your Ward broken in the past 2s?	Барьер сломан за последние 2 с?
+Have you Chilled an enemy Recently?	Вы недавно охладили врага?
+Have you Frozen an enemy Recently?	Вы недавно заморозили врага?
+Have you Ignited an enemy Recently?	Вы недавно подожгли врага?
+Have you Poisoned an enemy Recently?	Вы недавно отравили врага?
+Have you Shattered an enemy Recently?	Вы недавно раздробили врага?
+Have you Shocked an enemy Recently?	Вы недавно шокировали врага?
+Have you been hit by Cold Recently?	Вас недавно ударил холод?
+Have you been hit by Fire Recently?	Вас недавно ударил огонь?
+Have you been hit by Light. Recently?	Вас недавно ударила молния?
+Have you caused Bleeding Recently?	Вы недавно вызвали кровотечение?
+Have you used a Cold Skill Recently?	Вы недавно применяли умение холода?
+Have you used a Fire Skill Recently?	Вы недавно применяли умение огня?
+Enemy hit you with Cold Damage?	Враг ударил вас уроном от холода?
+Enemy hit you with Fire Damage?	Враг ударил вас уроном от огня?
+Enemy hit you with Light. Damage?	Враг ударил вас уроном от молнии?
+Enemy was Hit by Cold Damage?	Враг получил урон от холода?
+Enemy was Hit by Fire Damage?	Враг получил урон от огня?
+Enemy was Hit by Light. Damage?	Враг получил урон от молнии?
+Is the enemy Brittle?	Враг подвержен хрупкости?
+Is the enemy Burning?	Враг горит?
+Is the enemy Chilled by your Hits?	Враг охлаждён вашими ударами?
+Is the enemy Chilled?	Враг охлаждён?
+Is the enemy Exposed to Cold?	Враг уязвим к холоду?
+Is the enemy Exposed to Fire?	Враг уязвим к огню?
+Is the enemy Exposed to Lightning?	Враг уязвим к молнии?
+Is the enemy Frozen?	Враг заморожен?
+Is the enemy Ignited?	Враг подожжён?
+Is the enemy Sapped?	Враг ошеломлён?
+Is the enemy Scorched?	Враг опалён?
+Is the enemy Shocked?	Враг под электрошоком?
+Is the enemy Life% higher than yours?	Здоровья врага в % больше, чем у вас?
+Is the enemy in a Chilling area?	Враг в охлаждающей области?
+Is the enemy on Brittle Ground?	Враг на хрупкой земле?
+Is the enemy on Full Life?	Здоровье врага полное?
+Is the enemy on Low Life?	Здоровье врага на минимуме?
+Is the enemy on Sapped Ground?	Враг на ошеломляющей земле?
+Is the enemy on Scorched Ground?	Враг на опаляющей земле?
+Is the enemy on Shocked Ground?	Враг на шокирующей земле?
+Effect of Brittle:	Эффект хрупкости:
+Effect of Chill:	Эффект охлаждения:
+Effect of Sap:	Эффект ошеломления:
+Effect of Scorched:	Эффект опаления:
+Effect of Shock:	Эффект электрошока:
+Enemy Base Evasion:	Базовое уклонение врага:
+Enemy Chaos Resistance:	Сопротивление хаосу врага:
+Enemy Cold Resistance:	Сопротивление холоду врага:
+Enemy Fire Resistance:	Сопротивление огню врага:
+Enemy Lightning Resistance:	Сопротивление молнии врага:
+Enemy Corpse Life:	Здоровье трупа врага:
+Enemy Skill Chaos Damage:	Урон хаосом умения врага:
+Enemy Skill Cold Damage:	Урон холодом умения врага:
+Enemy Skill Cold Pen:	Пробивание холода умения врага:
+Enemy Skill Fire Damage:	Урон огнём умения врага:
+Enemy Skill Fire Pen:	Пробивание огня умения врага:
+Enemy Skill Lightning Damage:	Урон молнией умения врага:
+Enemy Skill Lightning Pen:	Пробивание молнии умения врага:
+Minion is Leeching Energy Shield?	Приспешник похищает ЭЩ?
+Minion is always on Full Energy Shield?	ЭЩ приспешника всегда полный?
+Damageable Minion Life:	Здоровье приспешника, доступное для урона:
+Skeleton Life:	Здоровье скелета:
+Taken Fire Damage from enemy Hit Recently?	Вы недавно получили урон огнём от удара врага?
+Ignite Stack Potential override:	Своё значение числа стаков поджога:
+Life regen calculation mode:	Режим расчёта регенерации здоровья:
+Missing Unreserved Mana %:	Недостающая свободная мана, %:
+Amount of Rage Sacrificed (if not maximum):	Пожертвовано свирепости (если не макс.):
+Balance of Terror Curse Disable:	Отключить проклятие Баланса ужаса:
+Barnacle Stacks	Стаки морских желудей
+Hoarfrost Stacks	Стаки белого хлада
+Mana Regeneration Rate	Скорость регенерации маны
+Phys as Fire	Физ. как огонь
+Phys as Lightning	Физ. как молния
+Regen Life	Регенерация здоровья
+# of Non-Shocked Enemies Shocked  Recently:	Нешокированных врагов шокировано недавно:
+Note that some or all of the passives may have been de-allocated due to changes in the tree.	Учтите: из-за изменений в древе часть пассивных умений (или все) могла быть снята.
+This action cannot be undone.	Это действие нельзя отменить.
+Are you sure you want to delete it?	Вы уверены, что хотите удалить его?
+Do you want to save them now?	Сохранить их сейчас?
+Do you want to save them before exiting?	Сохранить их перед выходом?
+Do you want to save them before updating?	Сохранить их перед обновлением?
+Uses Lua pattern matching for complex searches.	Для сложных запросов используются шаблоны Lua.
+Prefix your search with "oil:" to search by anoint recipe.	Добавьте в начало «oil:», чтобы искать по рецепту помазания.
+To search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)	Для нескольких слов: (огонь|холод|молния|и т.д.)
+At +20% Quality:	При качестве +20%:
+Hold Shift to display a tooltip for the granted skill.	Удерживайте Shift, чтобы показать подсказку даруемого умения.
+Anointing nothing will give you:	Если ничего не помазывать, вы получите:
