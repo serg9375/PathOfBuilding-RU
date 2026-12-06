@@ -1,0 +1,102 @@
+Add Accuracy	Добавка: Точность
+Add Ailment Duration	Добавка: Длительность состояний
+Add Ailment Effect	Добавка: Эффективность состояний
+Add Alchemists Genius	Добавка: Гениальность алхимика
+Add Armour	Добавка: Броня
+Add Aura Effect	Добавка: Эффект аур
+Add Blind	Добавка: Ослепление
+Add Burning Damage	Добавка: Урон от горения
+Add Cold Resistance	Добавка: Сопротивление холоду
+Add Damage From Crits	Добавка: Урон от критических ударов
+Add Double Damage	Добавка: Двойной урон
+Add Elemental Damage	Добавка: Урон от стихий
+Add Endurance Charge On Kill	Добавка: Заряд выносливости при убийстве
+Add Evasion	Добавка: Уклонение
+Add Faster Ignite	Добавка: Ускоренный поджог
+Add Faster Poison	Добавка: Ускоренное отравление
+Add Fire Resistance	Добавка: Сопротивление огню
+Add Flask Charges	Добавка: Заряды флакона
+Add Fortify Effect	Добавка: Эффект Укрепления
+Add Frenzy Charge On Kill	Добавка: Заряд ярости при убийстве
+Add Global Crit Chance	Добавка: Шанс критического удара
+Add Intimidate	Добавка: Устрашение
+Add Leech	Добавка: Похищение
+Add Life	Добавка: Здоровье
+Add Life Regen	Добавка: Регенерация здоровья
+Add Melee Crit Chance	Добавка: Шанс критического удара в ближнем бою
+Add Melee Crit Multi	Добавка: Множитель критического удара в ближнем бою
+Add Melee Damage	Добавка: Урон в ближнем бою
+Add Minion Damage	Добавка: Урон приспешников
+Add Minion Movement Speed	Добавка: Скорость передвижения приспешников
+Add Movement Speed	Добавка: Скорость передвижения
+Add Onslaught	Добавка: Боевой раж
+Add Percent Dexterity	Добавка: Ловкость в процентах
+Add Percent Strength	Добавка: Сила в процентах
+Add Physical Added As Cold	Добавка: Физический урон как урон холодом
+Add Physical Added As Fire	Добавка: Физический урон как урон огнём
+Add Physical Damage	Добавка: Физический урон
+Add Poison Damage	Добавка: Урон от яда
+Add Projectile Damage	Добавка: Урон снарядов
+Add Rage On Melee Hit	Добавка: Свирепость при ударе в ближнем бою
+Add Reduced Stun Threshold	Добавка: Сниженный порог оглушения
+Add Speed	Добавка: Скорость
+Add Stun Avoid	Добавка: Избегание оглушения
+Add Stun Duration	Добавка: Длительность оглушения
+Add Totem Damage	Добавка: Урон тотемов
+Add Totem Placement Speed	Добавка: Скорость установки тотемов
+Add Warcry Buff Effect	Добавка: Эффект боевых кличей
+All Attributes	Все характеристики
+Attack Block	Блок атак
+Attack Block if Hit Recently	Блок атак, если вас недавно ударили
+Attack Dodge	Уклонение от атак
+Attack Speed if Crit Recently	Скорость атаки, если недавно нанесён критический удар
+Bleed Avoid	Избегание кровотечения
+Blind chance with Attacks	Шанс ослепить атаками
+Cast Speed if Crit Recently	Скорость сотворения чар, если недавно нанесён критический удар
+Cast Speed if a Minion was Killed Recently	Скорость сотворения чар, если недавно был убит приспешник
+Chance To Freeze	Шанс заморозить
+Chance To Shock	Шанс наложить шок
+Critical Strike Chance if Not Crit Recently	Шанс критического удара, если недавно не наносился критический удар
+Critical Strike Multiplier if Killed Recently	Множитель критического удара, если недавно вы убили врага
+Damage Recoup as Mana	Возврат урона в виде маны
+Damage if Killed Recently	Урон, если недавно вы убили врага
+Damage over Time Taken by Maimed Enemies	Постепенный урон по врагам с увечьем
+Damage over Time while Dual Wielding	Постепенный урон при использовании двух оружий
+Damage over Time while Holding a Shield	Постепенный урон при использовании щита
+Damage over Time with a Two Handed Weapon	Постепенный урон с двуручным оружием
+Elemental Penetration if Not Killed Recently	Пробитие стихий, если недавно вы никого не убивали
+Evasion Rating while Moving	Уклонение в движении
+Freeze Avoid	Избегание заморозки
+Hinder chance with Spells	Шанс наложить скованность чарами
+Ignite Avoid	Избегание поджога
+Life Regeneration while Moving	Регенерация здоровья в движении
+Mana Regeneration while Moving	Регенерация маны в движении
+Minion Attack and Cast Speed if Killed Recently	Скорость атаки и сотворения чар приспешников, если недавно вы убили врага
+Minion Chaos Resistance	Сопротивление приспешников хаосу
+Minion Damage if a Minion Skill was Used Recently	Урон приспешников, если недавно использовалось умение приспешников
+Minion Elemental Resistances	Сопротивление приспешников стихиям
+Minion Life Leech	Похищение здоровья приспешниками
+Minion Movement Speed	Скорость передвижения приспешников
+Minion Poison Chance	Шанс приспешников наложить яд
+Movement Speed if Not Hit Recently	Скорость передвижения, если вас недавно не ударили
+Phasing on Kill	Форма призрака при убийстве
+Physical Damage Reduction if not Hit Recently	Снижение физического урона, если вас недавно не ударили
+Poison Avoid	Избегание отравления
+Reduced Critical Strike Chance for Blinded Enemies	Сниженный шанс критического удара у ослеплённых врагов
+Reduced Curse Effect on Consecrated Ground	Сниженный эффект проклятий на освящённой земле
+Reduced Life Regeneration for Hindered Enemies	Сниженная регенерация здоровья у врагов со скованностью
+Reduced Resistances for Withered Enemies	Сниженное сопротивление у врагов с истощением
+Shock Avoid	Избегание шока
+Spell Block if Hit Recently	Блок чар, если вас недавно ударили
+Spell Dodge	Уклонение от чар
+Stun Avoid	Избегание оглушения
+Stun Duration against Intimidated Enemies	Длительность оглушения врагов под устрашением
+Taunt chance with Attacks	Шанс спровоцировать атаками
+Grants 1 Passive Skill Point	Дарует 1 очко пассивных умений
+Tip: Press Ctrl+D in the Items tab to disable the display of stat differences.	Подсказка: нажмите Ctrl+D на вкладке предметов, чтобы отключить показ разницы характеристик.
+Tip: Hold Shift to display a tooltip for the granted skill.	Подсказка: удерживайте Shift, чтобы увидеть описание дарованного умения.
+Tip: Hold Shift to display a tooltip for the granted skills.	Подсказка: удерживайте Shift, чтобы увидеть описание дарованных умений.
+Current	Текущая
+Flask uptime	Время действия флакона
+Life Leech	Похищение здоровья
+Mana Leech	Похищение маны

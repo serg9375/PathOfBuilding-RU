@@ -69,8 +69,12 @@ def parse_spec():
 	return {t: [(c.get("name", ""), c["type"], c.get("list") == "true") for c in cols] for t, cols in spec.items()}
 
 
-def read_dat(path, cols):
-	"""Возвращает {имя столбца: [значения]} для строковых столбцов (в т.ч. списков строк)."""
+INT_FORMAT = {"Bool": "<B", "Int": "<i", "UInt": "<I", "UInt16": "<H", "Enum": "<i"}
+
+
+def read_dat(path, cols, ints=()):
+	"""Возвращает {имя столбца: [значения]} для строковых столбцов (в т.ч. списков строк)
+	и числовых столбцов с именами из ints."""
 	raw = path.read_bytes()
 	rows = struct.unpack_from("<I", raw)[0]
 	dataOff = raw.find(b"\xBB" * 8, 4)
@@ -103,14 +107,21 @@ def read_dat(path, cols):
 				else:
 					vals.append(string_at(struct.unpack_from("<Q", raw, base)[0]))
 			out[key] = vals
+		elif name in ints and not lst and t in INT_FORMAT:
+			out[name] = [struct.unpack_from(INT_FORMAT[t], raw, 4 + r * rowSize + offset)[0] for r in range(rows)]
 		offset += size
 	return out
 
 
 # При расхождении перевода одной английской строки побеждает таблица с меньшим номером.
 # Слова-аффиксы (words) согласуются по роду и для общих терминов не годятся.
-TABLE_PRIORITY = {"clientstrings": 0, "activeskills": 1, "baseitemtypes": 1, "passiveskills": 2,
+TABLE_PRIORITY = {"characters": -1, "baseitemtypes": -0.5, "clientstrings": 0, "activeskills": 1, "passiveskills": 2,
 	"stats": 3, "mods": 8, "words": 9}
+
+
+# Wordlist 6 в таблице words - названия уникальных предметов; выше achievementitems/buffdefinitions,
+# но ниже умений и баз предметов (у них те же слова бывают названиями камней)
+UNIQUE_NAME_PRIORITY = 3
 
 
 def split_paragraph(en, ru):
@@ -136,8 +147,10 @@ def split_paragraph(en, ru):
 			end = max(end, pos + 1)
 			ruLines.append(" ".join(words[pos:end]))
 			pos = end
-	return [(e.strip(), r.strip()) for e, r in zip(enLines, ruLines)
-		if len(e.strip()) >= 12 and " " in e.strip() and r.strip()]
+	# Короткие строки в общий словарь не берём, кроме последней строки абзаца ("I am not.")
+	last = len(enLines) - 1
+	return [(e.strip(), r.strip()) for k, (e, r) in enumerate(zip(enLines, ruLines))
+		if r.strip() and ((len(e.strip()) >= 12 and " " in e.strip()) or (k == last and len(e.strip()) >= 5))]
 
 
 def build_names(ruTables, spec):
@@ -148,22 +161,26 @@ def build_names(ruTables, spec):
 		cols = spec.get(table)
 		if not cols:
 			continue
-		en = read_dat(GGPK_DIR / "data" / f"{table}.datc64", cols)
+		en = read_dat(GGPK_DIR / "data" / f"{table}.datc64", cols, ("Wordlist",))
 		ru = read_dat(GGPK_DIR / "data" / "russian" / f"{table}.datc64", cols)
 		if not en or not ru:
 			continue
+		wordlists = en.pop("Wordlist", None)
 		for col, enVals in en.items():
 			if col.lower() in ("id", "hash") or col.endswith("Id"):
 				continue
-			for e, r in zip(enVals, ru[col]):
+			for row, (e, r) in enumerate(zip(enVals, ru[col])):
+				prio = TABLE_PRIORITY.get(table, 5)
+				if table == "words" and wordlists and wordlists[row] == 6:
+					prio = UNIQUE_NAME_PRIORITY
 				for ev, rv in (zip(e, r) if isinstance(e, tuple) else [(e, r)]):
 					if "<if:" in rv and table != "mods":
 						# Прилагательные для имён редких предметов, согласуемые по роду
 						continue
 					ev, rv = clean_markup(ev).strip(), clean_markup(rv).strip()
 					if ev and rv and ev != rv and re.search("[А-Яа-яЁё]", rv) and "Metadata/" not in ev:
-						pairs[ev][TABLE_PRIORITY.get(table, 5)][rv] += 1
-						reverse[rv][TABLE_PRIORITY.get(table, 5)][ev] += 1
+						pairs[ev][prio][rv] += 1
+						reverse[rv][prio][ev] += 1
 						# PoB выводит многострочные тексты (цитаты, описания) построчно
 						for enLine, ruLine in split_paragraph(ev, rv):
 							pairs[enLine][7][ruLine] += 1
@@ -239,10 +256,17 @@ def parse_stat_files(statFiles):
 			if m := LINE_RE.match(s):
 				limits = [parse_limit(t) for t in m.group(1).split()]
 				# Перенос строки в файлах клиента записан как два символа "\" и "n"
-				cur[lang].append((limits, escape_ggg(m.group(3)).replace("\\n", "\n"), m.group(4)))
+				text = escape_ggg(m.group(3)).replace("\\n", "\n")
+				# Опечатки клиента в русских описаниях: "\" или "\m" вместо "\n" перед новой фразой
+				text = re.sub(r"\\m?(?=[А-ЯЁ])", "\n", text)
+				cur[lang].append((limits, text, m.group(4)))
 
 	for name in sorted(statFiles):
 		parse(name)
+	# Опечатка клиента: в русском тексте правого кольца написано "в левом слоте"
+	for d in descs:
+		if d["en"] and all(e[1].startswith("Right ring slot") for e in d["en"]):
+			d["ru"] = [(l, t.replace("Кольцо в левом слоте", "Кольцо в правом слоте"), f) for l, t, f in d["ru"]]
 	return [d for d in descs if d["stats"] and d["en"] and d["ru"]]
 
 
@@ -251,7 +275,7 @@ NUMBER_RE = re.compile(r"[+\-]?\d+(?:\.\d+)?")
 
 
 def normalize_template(text):
-	"""Шаблон -> (ключ, слоты): слот = индекс стата или None для литерального числа."""
+	"""Шаблон -> (ключ, слоты): слот = индекс стата или строка с литеральным числом шаблона."""
 	slots, out, pos, auto = [], [], 0, 0
 	for m in re.finditer(r"\{(\d*)(?::([^}]*))?\}|[+\-]?\d+(?:\.\d+)?", text):
 		out.append(text[pos:m.start()])
@@ -262,12 +286,24 @@ def normalize_template(text):
 				slots.append(auto)
 				auto += 1
 		else:
-			slots.append(None)
+			slots.append(m.group(0).lstrip("+-"))
 		out.append("#")
 		pos = m.end()
 	out.append(text[pos:])
 	key = re.sub(r"[+\-]#", "#", "".join(out))
 	return key, slots
+
+
+def plus_flags(text):
+	"""Для каждого слота шаблона: показывается ли значение в английском тексте со знаком "+"
+	("{0:+d}" или "+{0}" / литерал "+15"). Нужно, чтобы выбрать между "{0}% шанс" и "+{0}% шанс"."""
+	flags = []
+	for m in re.finditer(r"\{(\d*)(?::([^}]*))?\}|[+\-]?\d+(?:\.\d+)?", text):
+		if m.group(0).startswith("{"):
+			flags.append("1" if m.group(2) == "+d" or text[max(0, m.start() - 1):m.start()] == "+" else "0")
+		else:
+			flags.append("1" if m.group(0).startswith("+") else "0")
+	return "".join(flags)
 
 
 def lua_str(s):
@@ -282,25 +318,29 @@ def split_lines(ruText, enParts, partSets):
 	"""Делит русский вариант на столько же строк, сколько в английском: PoB выводит строки
 	многострочного мода отдельно. Если число строк разное, а в английском их две, русская
 	строка режется по пробелу так, чтобы {n} каждой половины были в её английской строке.
-	Если резать нельзя, вся фраза идёт в первую строку, остальные не переводятся (None)."""
+	Если резать нельзя (в русском числа стоят в другой строке, чем в английском), вся фраза идёт
+	в ту английскую строку, где есть все её {n}, а остальные строки остаются пустыми."""
+	phs = lambda t: {int(m) for m in re.findall(r"\{(\d+)(?::[^}]*)?\}", t)}
 	n = len(enParts)
 	if ruText.count("\n") == n - 1:
-		return ruText.split("\n")
-	whole = [ruText] + [None] * (n - 1)
-	if "\n" in ruText or n != 2 or len(enParts[1].split()) < 3:
-		return whole
-	if re.search(r"\{(?::[^}]*)?\}", ruText):  # безымянные {} - нумерацию не знаем
-		return whole
-	phs = lambda t: {int(m) for m in re.findall(r"\{(\d+)(?::[^}]*)?\}", t)}
-	target = len(enParts[0]) / (len(enParts[0]) + len(enParts[1]))
-	best = None
-	for m in re.finditer(" ", ruText):
-		a, b = ruText[:m.start()], ruText[m.end():]
-		if phs(a) <= partSets[0] and phs(b) <= partSets[1]:
-			score = abs(len(a) / len(ruText) - target)
-			if best is None or score < best[0]:
-				best = (score, [a, b])
-	return best[1] if best else whole
+		pieces = ruText.split("\n")
+		if all(phs(piece) <= partSets[k] for k, piece in enumerate(pieces)):
+			return pieces
+	elif "\n" not in ruText and n == 2 and len(enParts[1].split()) >= 3 \
+			and not re.search(r"\{(?::[^}]*)?\}", ruText):  # безымянные {} - нумерацию не знаем
+		target = len(enParts[0]) / (len(enParts[0]) + len(enParts[1]))
+		best = None
+		for m in re.finditer(" ", ruText):
+			a, b = ruText[:m.start()], ruText[m.end():]
+			if phs(a) <= partSets[0] and phs(b) <= partSets[1]:
+				score = abs(len(a) / len(ruText) - target)
+				if best is None or score < best[0]:
+					best = (score, [a, b])
+		if best:
+			return best[1]
+	need = phs(ruText)
+	holder = next((k for k, have in enumerate(partSets) if need <= have), 0)
+	return [ruText if k == holder else "" for k in range(n)]
 
 
 def write_stat_descriptions(descs):
@@ -311,25 +351,29 @@ def write_stat_descriptions(descs):
 			if "#" not in key and not key.strip():
 				continue
 			ru = tuple((tuple(map(tuple, l)), t) for l, t, _ in d["ru"])
-			entries.setdefault(key, {})[(i, len(d["en"]), tuple(map(tuple, limits)), ru)] = slots
+			entries.setdefault(key, {})[(i, len(d["en"]), tuple(map(tuple, limits)), ru, "")] = (slots, plus_flags(en))
 			# PoB выводит многострочный мод построчно: если у русских вариантов столько же
 			# строк, сколько у английского, сопоставляем строки по порядку
 			enParts = en.split("\n")
 			if len(enParts) > 1:
-				partSets = [set(x for x in normalize_template(part)[1] if x is not None) for part in enParts]
+				partSets = [set(x for x in normalize_template(part)[1] if isinstance(x, int)) for part in enParts]
 				pieces = [split_lines(t, enParts, partSets) for _, t in ru]
 				for j, part in enumerate(enParts):
-					partKey, partSlots = normalize_template(part)
+					partKey, partSlots = normalize_template(part.strip())
 					if partKey.strip() and all(p[j] is not None for p in pieces):
 						ruPart = tuple((l, p[j]) for (l, _), p in zip(ru, pieces))
-						entries.setdefault(partKey, {})[(i, len(d["en"]), tuple(map(tuple, limits)), ruPart)] = partSlots
+						# Одна и та же английская строка бывает второй половиной разных описаний: запоминаем
+						# ключ предыдущей строки, по нему при выводе выбирается нужный русский вариант
+						prev = normalize_template(enParts[j - 1].strip())[0] if j > 0 else ""
+						entries.setdefault(partKey, {})[(i, len(d["en"]), tuple(map(tuple, limits)), ruPart, prev)] = (partSlots, plus_flags(part.strip()))
 	items = []
 	for key in sorted(entries):
 		variants = []
-		for (i, nEn, limits, ru), slots in entries[key].items():
+		for (i, nEn, limits, ru, prev), (slots, plus) in entries[key].items():
 			ruLines = ",".join("{l=" + lua_limits(l) + ",t=" + lua_str(t) + "}" for l, t in ru)
-			slotStr = ",".join("false" if s is None else str(s) for s in slots)
-			variants.append(f"{{i={i + 1},n={nEn},l={lua_limits(limits)},s={{{slotStr}}},r={{{ruLines}}}}}")
+			slotStr = ",".join(lua_str(s) if isinstance(s, str) else str(s) for s in slots)
+			plusStr = (f',p="{plus}"' if "1" in plus else "") + (f",pv={lua_str(re.sub(r'[+\-]#', '#', prev))}" if prev else "")
+			variants.append(f"{{i={i + 1},n={nEn},l={lua_limits(limits)},s={{{slotStr}}}{plusStr},r={{{ruLines}}}}}")
 		items.append((key, "{" + ",".join(variants) + "}"))
 	write_lua_map(OUT_DIR / "StatDescriptions.lua", items)
 	return len(entries)
@@ -383,7 +427,7 @@ def write_stat_reverse(descs):
 					add(rp, ep)
 	items = []
 	for key in sorted(entries):
-		variants = ",".join("{e=" + lua_str(e) + ",s={" + ",".join("false" if s is None else str(s) for s in slots) + "}}"
+		variants = ",".join("{e=" + lua_str(e) + ",s={" + ",".join("false" if not isinstance(s, int) else str(s) for s in slots) + "}}"
 			for e, slots in entries[key].items())
 		items.append((key, "{" + variants + "}"))
 	write_lua_map(OUT_DIR / "StatReverse.lua", items)
@@ -393,6 +437,64 @@ def write_stat_reverse(descs):
 def write_names(names, reverse):
 	write_lua_map(OUT_DIR / "Names.lua", [(e, lua_str(names[e])) for e in sorted(names)])
 	write_lua_map(OUT_DIR / "NamesReverse.lua", [(r, lua_str(reverse[r])) for r in sorted(reverse)])
+
+
+def build_context(spec):
+	"""Контекстные названия, которые нельзя положить в общий словарь Names: у одного английского слова
+	разный русский перевод у узла древа, приставки/суффикса аффикса и тега камня.
+	Возвращает {"node": {id узла: название}, "affix": {en: ru}, "tag": {en: ru}}."""
+	def table(name, ints=()):
+		cols = spec[name]
+		en = read_dat(GGPK_DIR / "data" / f"{name}.datc64", cols, ints)
+		ru = read_dat(GGPK_DIR / "data" / "russian" / f"{name}.datc64", cols)
+		return en, ru
+
+	node, byName = {}, defaultdict(Counter)
+	en, ru = table("passiveskills", ("PassiveSkillNodeId",))
+	for nid, e, r in zip(en["PassiveSkillNodeId"], en["Name"], ru["Name"]):
+		e, r = clean_markup(e).strip(), clean_markup(r).strip()
+		if nid and e and r and e != r and re.search("[А-Яа-яЁё]", r):
+			node[nid] = (e, r)
+			byName[e][r] += 1
+	# Узлы без id в таблице (малые узлы кластерных самоцветов, Легион): самое частое русское название
+	en, ru = table("alternatepassiveskills")
+	for e, r in zip(en["Name"], ru["Name"]):
+		e, r = clean_markup(e).strip(), clean_markup(r).strip()
+		if e and r and e != r and re.search("[А-Яа-яЁё]", r):
+			byName[e][r] += 1
+	affix = defaultdict(Counter)
+	en, ru = table("mods", ("GenerationType",))
+	for gen, e, r in zip(en["GenerationType"], en["Name"], ru["Name"]):
+		e, r = clean_markup(e).strip(), clean_markup(r).strip()
+		if gen in (1, 2) and e and r and e != r and re.search("[А-Яа-яЁё]", r):
+			affix[e][r] += 1
+	# Названия камней по id: в PoB название часто совпадает с другим термином ("Berserk", "Blight")
+	gem = {}
+	en, ru = table("baseitemtypes")
+	for gid, r in zip(en["Id"], ru["Name"]):
+		r = clean_markup(r).strip()
+		if gid.startswith("Metadata/Items/Gems/SkillGem") and r and re.search("[А-Яа-яЁё]", r):
+			gem[gid] = r
+	tag = {}
+	en, ru = table("gemtags")
+	for e, r in zip(en["Name"], ru["Name"]):
+		e, r = clean_markup(e).strip(), clean_markup(r).strip()
+		if e and r and e != r and re.search("[А-Яа-яЁё]", r):
+			tag[e] = r
+	return {"node": node, "nodeByName": {e: c.most_common(1)[0][0] for e, c in byName.items()}, "gem": gem, "affix": {e: c.most_common(1)[0][0] for e, c in affix.items()}, "tag": tag}
+
+
+def write_context(ctx):
+	out = ["-- Сгенерировано ru/tools/export_ggpk.py из файлов клиента, не редактировать вручную",
+		"-- node: id узла древа -> {английское, русское название}; gem: id камня -> название; affix: приставка/суффикс предмета; tag: тег камня",
+		"local t = { node = {}, nodeByName = {}, gem = {}, affix = {}, tag = {} }"]
+	for nid in sorted(ctx["node"]):
+		out.append(f"t.node[{nid}]={{{lua_str(ctx['node'][nid][0])},{lua_str(ctx['node'][nid][1])}}}")
+	for kind in ("nodeByName", "gem", "affix", "tag"):
+		for e in sorted(ctx[kind]):
+			out.append(f"t.{kind}[{lua_str(e)}]={lua_str(ctx[kind][e])}")
+	out.append("return t")
+	(OUT_DIR / "Context.lua").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def write_lua_map(path, items):
@@ -420,6 +522,7 @@ def main():
 	names, reverse = build_names(ruTables, parse_spec())
 	write_names(names, reverse)
 	print(f"Названий: {len(names)}, обратных: {len(reverse)}")
+	write_context(build_context(parse_spec()))
 
 
 if __name__ == "__main__":

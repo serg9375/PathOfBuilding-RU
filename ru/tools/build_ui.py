@@ -9,6 +9,7 @@
 Запуск: python ru/tools/build_ui.py
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -35,10 +36,32 @@ def read_tsv(path):
 	return pairs
 
 
+def stat_keys():
+	"""Ключи шаблонов StatDescriptions.lua (английские строки статов клиента)."""
+	path = OUT.with_name("StatDescriptions.lua")
+	if not path.exists():
+		return set()
+	keys = set()
+	for m in re.finditer(r'^t\["((?:[^"\\]|\\.)*)"\]=', path.read_text(encoding="utf-8"), re.M):
+		keys.add(re.sub(r"\\(.)", lambda e: "\n" if e.group(1) == "n" else e.group(1), m.group(1)))
+	return keys
+
+
+def gem_names():
+	"""Английские названия камней из src/Data/Gems.lua: их переводит клиентская таблица, а не строки интерфейса."""
+	path = ROOT / "src" / "Data" / "Gems.lua"
+	if not path.exists():
+		return set()
+	return set(re.findall(r'^		(?:name|baseTypeName) = "([^"]+)"', path.read_text(encoding="utf-8"), re.M))
+
+
 def main():
 	pairs = {}
+	# Машинный перевод не должен перекрывать официальный текст клиента для строк, которые есть в
+	# описаниях статов (иначе "Cannot be Stunned" получает вольный перевод вместо клиентского)
+	official = stat_keys() | gem_names()
 	for path in sorted((ROOT / "ru" / "ui_tr").glob("*.tsv")):
-		pairs.update(read_tsv(path))
+		pairs.update({en: ru for en, ru in read_tsv(path).items() if en not in official})
 	for extra in sorted((ROOT / "ru").glob("ui_extra*.tsv")) + [ROOT / "ru" / "ui_overrides.tsv"] + sorted((ROOT / "ru").glob("ui_overrides_*.tsv")):
 		if extra.exists():
 			pairs.update(read_tsv(extra))
