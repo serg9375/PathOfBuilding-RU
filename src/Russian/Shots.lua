@@ -127,6 +127,21 @@ local function script()
 	end
 	local build = main.modes.BUILD
 
+	-- Режим замера: POB_RU_MEASURE=<файл со строками>, ширины (шрифт VAR, высота 16) пишутся в <файл>.out
+	local measure = os.getenv("POB_RU_MEASURE")
+	if measure then
+		local inp, out = io.open(measure, "r"), io.open(measure .. ".out", "w")
+		russian.suspend = russian.suspend + 1
+		for line in inp:lines() do
+			line = line:gsub("\r$", "")
+			out:write(line, "\t", DrawStringWidth(16, "VAR", line), "\n")
+		end
+		russian.suspend = russian.suspend - 1
+		out:close() inp:close()
+		Exit()
+		return
+	end
+
 	-- Запоминаем область дерева, чтобы навести курсор на узлы
 	local viewer = build.treeTab.viewer
 	local treeView
@@ -184,6 +199,15 @@ local function script()
 		fakeX, fakeY = -100, -100
 	end)
 
+	try(function()
+		local spec = build.skillsTab.gemSlots[#build.skillsTab.gemSlots].nameSpec
+		spec:SetText("взрыв", true)
+		wait(6)
+		shot("06b-skills-search")
+		spec.dropped = false
+		spec:SetText("")
+	end)
+
 	view("ITEMS", "07-items")
 	try(function()
 		local list = build.itemsTab.controls.itemList
@@ -237,6 +261,44 @@ local function script()
 	wait(20)
 	shot("16-buildlist")
 
+	-- Отчёты: ужатые подписи кнопок и подписи вкладки "Расчёты"
+	try(function()
+		local out = io.open(outDir .. "/fit.tsv", "w")
+		for text, r in pairs(russian.fitReport or { }) do
+			out:write(string.format("%s\t%d->%d\tширина %d из %d\n", (text:gsub("\n", " ")), r[1], r[2], r[4], r[3]))
+		end
+		out:close()
+		out = io.open(outDir .. "/calcs.tsv", "w")
+		local seen = { }
+		for _, section in ipairs(build.calcsTab.sectionList) do
+			for _, subSec in ipairs(section.subSection) do
+				for _, rowData in ipairs(subSec.data) do
+					local label = rowData.label
+					if label and not seen[label] then
+						seen[label] = true
+						russian.suspend = russian.suspend + 1
+						local wEn = DrawStringWidth(16, "VAR", label .. "^7:")
+						russian.suspend = russian.suspend - 1
+						local ru = russian.Translate(label)
+						local wRu = DrawStringWidth(16, "VAR", ru .. ":")
+						out:write(string.format("%s\t%s\t%d\t%d\t%.2f\n", label, ru, wEn, wRu, wRu / math.max(wEn, 1)))
+					end
+				end
+			end
+		end
+		out:close()
+		out = io.open(outDir .. "/calcs_hdr.tsv", "w")
+		for _, section in ipairs(build.calcsTab.sectionList) do
+			for i, subSec in ipairs(section.subSection) do
+				local ru = russian.Translate(subSec.label)
+				local w = DrawStringWidth(16, "VAR BOLD", ru .. ":")
+				local extra = 0
+				if subSec.data.extra then extra = 120 end
+				out:write(string.format("%s\t%s\t%d\t%d\t%d\n", subSec.label, ru, w, section.width, i))
+			end
+		end
+		out:close()
+	end)
 	log("готово")
 	Exit()
 end

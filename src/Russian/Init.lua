@@ -691,6 +691,8 @@ local drawStringCursorIndex = DrawStringCursorIndex
 
 -- Если задано, текст шире этой ширины выводится меньшим шрифтом (подписи кнопок)
 russian.fitWidth = nil
+-- Dev-only: отчёт о кнопках с ужатым текстом (заполняется при POB_RU_SHOTS)
+russian.fitReport = os.getenv("POB_RU_SHOTS") and { } or nil
 
 -- Размеры, для которых в SimpleGraphic/Fonts есть атласы: любой другой размер движок масштабирует
 -- (мыло и рваные интервалы между буквами), поэтому уменьшаем только до этих значений
@@ -718,6 +720,9 @@ function DrawString(left, top, align, height, font, text)
 	local fitWidth = russian.fitWidth
 	if fitWidth and type(text) == "string" and drawStringWidth(height, font, text) > fitWidth then
 		local fit = fitHeight(height, font, text, fitWidth)
+		if russian.fitReport then
+			russian.fitReport[text] = { height, fit, fitWidth, drawStringWidth(height, font, text) }
+		end
 		top = top + math.floor((height - fit) / 2)
 		height = fit
 	elseif align == "RIGHT_X" and type(text) == "string" then
@@ -752,20 +757,70 @@ function main:WrapString(str, height, width)
 	return wrapString(self, translate(str), height, width)
 end
 
--- Поля ввода: подпись переводим, содержимое - нет
+-- Нижний регистр кириллицы (UTF-8)
+local function lowerCyr(s)
+	return (s_gsub(s_gsub(s, "\208([\144-\175])", function(b)
+		local c = b:byte()
+		if c <= 0x9F then
+			return "\208" .. string.char(c + 32)
+		end
+		return "\209" .. string.char(c - 32)
+	end), "\208\129", "\209\145"))
+end
+
+-- Поля ввода: подпись переводим, содержимое - нет. Исключение: названия камней и метка группы
+-- показываются по-русски, пока поле не редактируется (внутри PoB значение остаётся английским)
 LoadModule("Classes/EditControl")
 local editClass = common.classes.EditControl
 local editDraw = editClass.Draw
 function editClass:Draw(...)
-	local prompt, placeholder = self.prompt, self.placeholder
+	local prompt, placeholder, buf = self.prompt, self.placeholder, self.buf
 	self.prompt = prompt and translate(prompt)
 	self.placeholder = placeholder and translate(placeholder)
+	if buf and buf ~= "" and not self.hasFocus and (self.gems or prompt == "Label") then
+		self.buf = translate(buf)
+	end
 	russian.suspend = russian.suspend + 1
 	local ok, err = pcall(editDraw, self, ...)
 	russian.suspend = russian.suspend - 1
-	self.prompt, self.placeholder = prompt, placeholder
+	self.prompt, self.placeholder, self.buf = prompt, placeholder, buf
 	if not ok then
 		error(err, 0)
+	end
+end
+
+-- Поиск камня по русскому названию: на время построения списка подставляем русские названия
+-- Класс GemSelectControl тянет данные игры, поэтому подключаем его к первому кадру
+function russian.PatchGemSelect()
+	LoadModule("Classes/GemSelectControl")
+	local gemSelectClass = common.classes.GemSelectControl
+	local gemCtor = gemSelectClass.GemSelectControl
+	rawset(gemSelectClass, "GemSelectControl", function(self, ...)
+		local ret = gemCtor(self, ...)
+		-- В поиске разрешаем кириллицу
+		self.filter = "^ %a':\128-\255-"
+		self.filterPattern = "[" .. self.filter .. "]"
+		return ret
+	end)
+	local gemBuildList = gemSelectClass.BuildList
+	function gemSelectClass:BuildList(buf)
+		if not buf or not s_find(buf, "[\208\209]") then
+			return gemBuildList(self, buf)
+		end
+		local saved = { }
+		for _, gemData in pairs(self.gems) do
+			if saved[gemData] == nil then
+				saved[gemData] = gemData.name
+				gemData.name = lowerCyr(translate(gemData.name))
+			end
+		end
+		local ok, err = pcall(gemBuildList, self, lowerCyr(buf))
+		for gemData, name in pairs(saved) do
+			gemData.name = name
+		end
+		if not ok then
+			error(err, 0)
+		end
 	end
 end
 
@@ -816,6 +871,10 @@ function launch:OnFrame(...)
 	if firstFrame then
 		-- К первому кадру main:Init уже загрузил данные игры
 		firstFrame = false
+		local ok, err = pcall(russian.PatchGemSelect)
+		if not ok then
+			ConPrintf("Russian: поиск камней: %s", tostring(err))
+		end
 		if russian.SelfTestItems then
 			local ok, err = pcall(russian.SelfTestItems)
 			if not ok then

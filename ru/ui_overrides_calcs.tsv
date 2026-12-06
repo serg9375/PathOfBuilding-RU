@@ -1,0 +1,322 @@
+# Сокращённые подписи вкладки "Расчёты" (влезают в 130 px); сгенерировано по замерам шрифта
+Show Minion Stats	Статы присп.
+Spectre Library	Библ. иллюзий
+Minion Skill	Умение присп.
+Aura and Buff Skills	Ауры и баффы
+Curses and Debuffs	Прокл. и дебафы
+Effective DPS Mod	Мод. эфф. DPS
+Skill Hit Damage	Урон от удара
+Skill Average Hit	Ср. удар умения
+Skill PvP Average Hit	Ср. удар PvP
+MH Total Increased	Всего увел. ОсР
+MH Total More	Всего бол. ОсР
+MH Eff. DPS Mod	Эфф. DPS ОсР %
+MH Hit Damage	Урон поп. ОсР
+MH Average Hit	Среднее поп. ОсР
+MH PvP Average Hit	Ср. удар PvP ОсР
+OH Total Increased	Всего увел. ОР
+OH Eff. DPS Mod	Эфф. DPS ОР, %
+OH PvP Average Hit	Ср. удар PvP ОР
+Skill DPS	Урон умения /с
+Skill PvP DPS	DPS PvP умения
+Seismic Cry	Сейсм. клич
+Intimidating Cry	Устраш. клич
+Total Multiplier	Общий множ.
+Damage over Time	Урон со временем
+Skill DoT DPS	DPS DoT умения
+MH Inc. Att. Speed	Ув. ск. атаки ОсР
+MH More Att. Speed	Бол. ск. атк. ОсР
+MH Att. per second	Атак /с ОсР
+OH Inc. Att. Speed	Ув. ск. атаки ОР
+OH More Att. Speed	Бол. ск. атаки ОР
+Inc. Cast Speed	Увел. ск. сотв.
+More Cast Speed	Больше ск. сотв.
+Casts per second	Сотворений /с
+Cast Time	Вр. применения
+Trigger Rate Cap	Предел сраб./с
+Eff. Source Rate	Эфф. ск. источн.
+Skill Trigger Rate	Частота сраб.
+Channel time	Вр. поддержания
+Hit Rate	Частота ударов
+Inc. Warcry Speed	Увел. ск. кличей
+More Warcry Speed	Бол. ск. кличей
+Uses per second	Применений /с
+Warcry Cast Time	Время клича
+Crit Bifurcates	Крит ветвится
+Crit Effect Mod	Мод. эфф. крита
+MH Inc. Crit Chance	Ув. крит ОсР
+MH Crit Chance	Шанс крита ОсР
+MH Crit Multiplier	Множ. крита ОсР
+MH Crit Effect Mod	Мод. крита ОсР
+OH Inc. Crit Chance	Ув. крит. шанс ОР
+OH Crit Multiplier	Множ. крита ОР
+OH Crit Effect Mod	Мод. крита ОР
+Max Impale Stacks	Макс. Проколов
+Crit Impale Chance	Прокол критом
+Impale Dur. Mod	Мод. длит. прок.
+Impale Duration	Длит. Прокола
+Stored Damage	Накоплен. урон
+MH Impale Chance	Прокол ОсР
+MH Stored Damage	Накопл. урон ОсР
+MH DMG Mod.	Мод. урона ОсР
+OH Stored Damage	Накопл. урон ОР
+Life % Cost	% затрат здор.
+Life per second	Здор. в секунду
+Life % per second	% здор. в секунду
+Rage Cost	Цена свирепости
+Rage per second	Свирепости /с
+Active Minion Limit	Лимит акт. присп.
+Quantity Multiplier	Множ. количества
+Skill Cooldown	Перезар. умения
+Stored Uses	Накопленные исп.
+Duration Mod	Мод. длит.
+Skill Duration	Длит. умений
+Secondary Duration	Вторичная длит.
+Tertiary Duration	Третичная длит.
+Aura Duration	Длит. ауры
+Reserve Duration	Длит. удержания
+Soul Gain Prevent.	Запрет душ
+Soul Refund Chance	Шанс возвр. душ
+Secondary Uptime	Время втор. эфф.
+Tertiary Uptime	Время трет. эфф.
+Aura Uptime	Время ауры
+Reserve Uptime	Вр. работы удерж.
+Sustainable Trauma	Устойч. травма
+Fork Count	Кол-во цепочек
+Max Chain Count	Макс. цепей
+Split Count	Разделений
+Proj. Speed Mod	Мод. ск. снарядов
+Self hit Damage	Урон себе
+Bounces Count	Кол-во отскоков
+Aura Effect Mod	Мод. эфф. ауры
+Herald Buff Mod	Мод. баффа глаш.
+Mana Reserve Mod	Мод. резерва ман
+Life Reserve Mod	Мод. резерва ЗД
+Curse Effect Mod	Мод. эфф. прокл.
+Warcry Effect Mod	Мод. боев. клича
+Link Effect Mod	Мод. эфф. связи
+Area of Effect Mod	Мод. области
+Secondary Radius	Вторичный рад.
+Tertiary Radius	Третичный рад.
+Attachment Range	Рад. присоед.
+Max Sust. Fuses	Макс. уст. Запал
+Trap Cooldown	Перезар. ловушки
+Wave Pulse Rate	Частота волн
+Pulses Per Trap	Импульсов/лов.
+Normal Hits/Cast	Ударов/сотв.
+Super Hits/Cast	Сверхударов/сотв.
+Average Seq More	Ср. посл. больше
+Max Effective APS	Макс. эфф. APS
+Avg. Active Traps	Ср. акт. ловушек
+Active Trap Limit	Лимит ловушек
+Trap Throw Rate	Бросков лов./с
+Trap Throw Time	Время броска лов.
+Avg. Traps per Throw	Лов. за бросок
+Trap Trigg. Radius	Радиус сраб. лов.
+Seal Gain Rate	Набор Печатей/с
+Active Mine Limit	Лимит акт. копей
+Mine Throw Rate	Ск. броска Копей
+Mine Throw Time	Вр. броска Копи
+Avg. Mines per Throw	Копей за бросок
+Mine Deton. Radius	Рад. детонации
+Mine Aura Radius	Рад. ауры Копей
+Totem Place Time	Время установки
+Active Totem Limit	Лимит тотемов
+Totem Duration	Длит. тотема
+Totem Life Mod	Мод. здор. тотема
+Totem Block Chance	Блок тотема
+Active Brand Limit	Лимит акт. клейм
+Totem Fire Res	Сопр. огню тот.
+Totem Cold Res	Сопр. холоду тот.
+Totem Light. Res	Сопр. молн. тот.
+Totem Chaos Res	Сопр. хаосу тот.
+MH Accuracy	Меткость ОсР
+MH Chance to Hit	Шанс поп. ОсР
+OH Chance to Hit	Шанс поп. ОР
+Effect of Blind	Эфф. ослепления
+Max Bleed Stacks	Макс. кровотеч.
+Stack Potential	Потенциал стаков
+Average Bleed Roll	Ср. бросок крови
+Chance to Bleed	Шанс кровот.
+MH Eff. DoT Multi	Мн. DoT ОсР
+OH Eff. DoT Multi	Эфф. DoT мн. ОР
+MH Source Physical	Физ. источн. ОсР
+OH Source Physical	Физ. источн. ОР
+Bleed DPS	DPS кровот.
+Bleed Duration	Длит. кровот.
+Eff. DoT Multi	Эфф. множ. DoT
+Source Physical	Физ. источник
+MH Source Lightning	Молния ист. ОсР
+OH Source Lightning	Молния ист. ОР
+MH Source Cold	Холод ист. ОсР
+OH Source Cold	Холод источн. ОР
+MH Source Fire	Огонь ист. ОсР
+MH Source Chaos	Хаос источн. ОсР
+OH Source Chaos	Хаос источн. ОР
+Poison Duration	Длит. Яда
+Dmg. per Poison	Урон на Яд
+Total Poison DPS	Общий DPS Яда
+Max Ignite Stacks	Макс. Поджогов
+Average Ignite Roll	Ср. бросок огня
+Ignite Duration	Длит. Поджога
+Decay Duration	Длит. распада
+Life Leech Cap	Лимит похищ. ЗД
+Life Leech Rate	Ск. похищ. здор.
+Life Leech per Hit	Похищ. ЗД/удар
+Life Gain Rate	Ск. набора ЗД
+Life Gain per Hit	Здоровье за поп.
+Life Gain on Kill	Здор. за убийство
+ES Leech Cap	Лимит похищ. ЭЩ
+ES Leech Rate	Ск. похищ. ЭЩ
+ES Leech per Hit	Похищ. ЭЩ/удар
+ES Gain Rate	Ск. получения ЭЩ
+ES Gain per Hit	Получ. ЭЩ/удар
+ES Gain on Kill	ЭЩ за убийство
+Mana Leech Cap	Лимит похищ. ман
+Mana Leech Rate	Ск. похищ. маны
+Mana Leech per Hit	Похищ. ман/удар
+Mana Gain Rate	Ск. получ. маны
+Mana Gain per Hit	Мана за поп.
+Scorch Effect Mod	Мод. эфф. Опал.
+Scorch Duration	Длит. Опаления
+Maximum Scorch	Макс. Опаления
+Effect of Chill	Эфф. охлажд.
+Chill Effect Mod	Мод. эфф. охл.
+Chill Duration	Длит. охлаждения
+Maximum Chill	Макс. охлажд.
+Current Chill	Тек. Охлаждение
+Freeze Duration	Длит. заморозки
+Brittle Effect Mod	Мод. эфф. Хрупк.
+Brittle Duration	Длит. хрупкости
+Maximum Brittle	Макс. Хрупкости
+Current Brittle	Тек. Хрупкость
+Shock Effect Mod	Мод. эфф. электр.
+Chance to Shock	Шанс электр.
+Shock Duration	Длит. электр.
+Maximum Shock	Макс. Электрошок
+Current Shock	Тек. Электрошок
+Sap Effect Mod	Мод. ошеломл.
+Chance to Sap	Шанс Ошеломл.
+Sap Duration	Длит. Ошелом.
+Maximum Sap	Макс. Ошелом.
+Current Sap	Тек. ошеломл.
+Stun Duration	Длит. оглушения
+MH Stun Threshold	Порог оглуш. ОсР
+MH Stun Duration	Длит. оглуш. ОсР
+OH Stun Threshold	Порог оглуш. ОР
+OH Stun Duration	Длит. оглуш. ОР
+Knockback Dist.	Дист. отбрас.
+Inc. Item Quantity	Ув. кол-ва вещей
+IIQ for Normal Mobs	Кол-во: обычные
+Inc. Item Rarity	Ув. ред. вещей
+IIR for Magic Mobs	Редкость: магич.
+Enemy Life Recovery	Восст. здор. врага
+Enemy Mana Recovery	Восст. маны врага
+Enemy ES Recovery	Восст. ЭЩ врага
+Base from Gear	База от снаряж.
+Unreserved	Не зарезерв.
+Total Recoverable	Всего восстан.
+Recharge Rate	Ск. перезарядки
+Recharge Delay	Задерж. перезар.
+Phys Recoup	Возврат физ. ур.
+Dmg. Mit. Regen	Рег. смягч. урона
+Fire Resist	Сопр. огню
+Cold Resist	Сопр. холоду
+Lightning Resist	Сопр. молнии
+Chaos Resist	Сопр. хаосу
+Fire Dmg. Reduct	Снижение ур. огня
+Cold Dmg. Reduct	Сниж. урона хол.
+Light. Dmg. Reduct	Сниж. урона мол.
+Chaos Dmg. Reduct	Сниж. урона хаос.
+Melee Evade Ch.	Укл. от ближн.
+Proj. Evade Ch.	Укл. от снарядов
+Avoid All Dmg Ch.	Избеж. любого ур.
+Avoid Physical Ch.	Избеж. физ. урона
+Avoid Lightning Ch.	Избеж. молнии
+Avoid Cold Chance	Избеж. холода
+Avoid Fire Chance	Избеж. огня
+Avoid Chaos Chance	Избеж. хаоса
+Avoid Proj Ch.	Избеж. снарядов
+Taken From Block	Получ. от блока
+Life on Block	Здор. при блоке
+Spell Ddg. Chance	Укл. от чар
+Suppression Effect	Эфф. подавления
+Life on Suppression	Здор. при подавл.
+ES on Suppression	ЭЩ при подавл.
+Inc. Duration	Увел. длит.
+Inc. Charges Gain	Ув. набора заряд.
+Inc. Charges Used	Ув. траты зарядов
+Charge on crit %	Заряд на крит %
+Inc. Magic Effect	Увел. магич. эфф.
+Inc. Recovery	Увел. восст.
+More Recovery	Больше восст.
+Inc. Recovery Rate	Увел. ск. восст.
+More Recovery Rate	Больше ск. восст.
+ManaBurn inc Rate	Ск. сжигания, ув.
+ManaBurn more Rate	Ск. сжигания, бол.
+% Not Inflict ManaBurn	% без Сжиг. маны
+Cooldown Recovery	Ускор. перезар.
+Rage Effect	Эфф. свирепости
+Maximum Rage	Макс. свирепости
+Rage Loss Delay	Задерж. потери св
+Inherent Rage Loss	Врожд. потеря св.
+Spendable	Доступно траты
+Movement Speed	Ск. передвижения
+Effect of Elusive	Эфф. неулов.
+Light Radius Mod	Мод. рад. света
+Curse Effect on You	Прокл. на вас
+Exposure Effect	Эфф. уязвимости
+Debuff Dur. Mult.	Мн. длит. дебаф
+Less Dmg. Taken	Меньше получ. ур.
+Stun Avoid Chance	Избеж. оглушения
+Interrupt Avoid Ch.	Избеж. прерыв.
+Block Stun Duration	Длит. оглуш. блок
+Blind Avoid Ch.	Избеж. ослепл.
+Shock Avoid Ch.	Избеж. электрош.
+Freeze Avoid Ch.	Избеж. Заморозки
+Chill Avoid Ch.	Избеж. охлажд.
+Ignite Avoid Ch.	Избеж. Поджога
+Sap Avoid Ch.	Избеж. Ошеломл.
+Brittle Avoid Ch.	Избеж. Хрупкости
+Scorch Avoid Ch.	Избеж. Опаления
+Bleed Avoid Ch.	Избеж. Кровотеч.
+Poison Avoid Ch.	Избеж. Яда
+Impale Avoid Ch.	Избеж. Прокола
+Curse Avoid Ch.	Избеж. проклятий
+Silence Avoid Ch.	Избеж. молчания
+Corr Blood Immune	Иммун. дурн. кр.
+Maim Immune	Имм. к Увечью
+Hinder Immune	Иммун. скованн.
+Knockback Immune	Имм. к отбрасыв.
+Blind Duration	Длит. ослепления
+Freeze Effect	Эфф. заморозки
+Chill Effect	Эфф. охлаждения
+Shock Effect	Эфф. электр.
+Sap Effect	Эфф. Ошелом.
+Scorch Effect	Эфф. Опаления
+Bleed Effect	Эфф. кровот.
+Hit taken Mult.	Мн. получ. удара
+Hit taken	Полученное поп.
+PvP Hit taken	Получ. удар PvP
+Prevented Life Loss	Предотвр. потеря
+Mind over Matter %	Мана вм. здор., %
+Minion Ally	Союзн. присп.
+Spectre Ally	Союзн. иллюзия
+Vaal Rejuv. Totem	Тотем восп. ваал
+Void Spawn Ally	Союзн. Порожд.
+Stone Golem Ally	Союзн. голем
+Hits before death	Ударов до смерти
+Mitigated hits	Смягч. удары
+Enemy miss chance	Промах врага
+Maximum Hit Taken	Макс. получ. удар
+Hit Over Time Max.	Макс. поп. за вр.
+Hit Over Time Avg.	Ср. удар за время
+Effective DoT Pool	Эфф. пул DoT
+Total Net Recovery	Общ. чист. восст.
+Net Life Recovery	Чист. восст. здор.
+Net Mana Recovery	Чист. восст. маны
+Net ES Recovery	Чистое восст. ЭЩ
+Attack/Cast Rate	Скор. атаки/чар
+Skill type-specific Stats	Статы по типу умения
+Leech & Gain on Hit	Похищение при ударе
+Other Ailment Defences	Защита от недугов

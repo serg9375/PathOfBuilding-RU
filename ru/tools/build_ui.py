@@ -39,7 +39,7 @@ def main():
 	pairs = {}
 	for path in sorted((ROOT / "ru" / "ui_tr").glob("*.tsv")):
 		pairs.update(read_tsv(path))
-	for extra in sorted((ROOT / "ru").glob("ui_extra*.tsv")) + [ROOT / "ru" / "ui_overrides.tsv"]:
+	for extra in sorted((ROOT / "ru").glob("ui_extra*.tsv")) + [ROOT / "ru" / "ui_overrides.tsv"] + sorted((ROOT / "ru").glob("ui_overrides_*.tsv")):
 		if extra.exists():
 			pairs.update(read_tsv(extra))
 	out = ["-- Строки интерфейса PoB. Собрано ru/tools/build_ui.py из ru/ui_tr/*.tsv и ru/ui_overrides.tsv",
