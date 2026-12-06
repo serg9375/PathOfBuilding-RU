@@ -1,0 +1,29 @@
+name: Ошибка/вылет в русской сборке
+description: Программа падает, не запускается или работает неправильно только в русской версии
+labels: ["ошибка"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия программы
+      description: Указана в заголовке окна, например 2.69.1-ru.1.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Что делали и что произошло
+      description: Шаги, при которых воспроизводится ошибка.
+    validations:
+      required: true
+  - type: textarea
+    id: build
+    attributes:
+      label: Код билда или ссылка на pastebin
+      description: Если ошибка зависит от билда.
+  - type: textarea
+    id: error
+    attributes:
+      label: Текст ошибки
+      description: Текст с красного экрана ошибки или скриншот.
+      render: text

@@ -18,6 +18,17 @@ if _G.__callbackTable__ and not _G.RU_COVERAGE then
 	return { }
 end
 
+-- Установленная сборка обновляется только из ветки release форка. Переключатель бета-версии в
+-- настройках пишет в manifest.xml ветку beta/master апстрима, которой в форке нет, поэтому всегда
+-- возвращаем release.
+local setManifestBranch = main.SetManifestBranch
+if setManifestBranch then
+	function main:SetManifestBranch()
+		setManifestBranch(self, "release")
+	end
+end
+
+
 local pairs = pairs
 local ipairs = ipairs
 local tonumber = tonumber

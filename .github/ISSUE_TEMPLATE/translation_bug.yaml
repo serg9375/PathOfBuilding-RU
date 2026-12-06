@@ -1,0 +1,32 @@
+name: Ошибка перевода
+description: Неверный, непереведённый или обрезанный текст в интерфейсе
+labels: ["перевод"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Где в интерфейсе
+      description: Вкладка, окно, элемент (например, «Предметы - Создать предмет»).
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: Что показано сейчас
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Как должно быть по русскому клиенту игры
+      description: Название или текст так, как они выглядят в русском клиенте Path of Exile.
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Скриншот
+      description: Перетащите изображение в это поле.
+  - type: input
+    id: version
+    attributes:
+      label: Версия программы
+      description: Указана в заголовке окна.

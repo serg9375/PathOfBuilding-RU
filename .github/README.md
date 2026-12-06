@@ -1,43 +1,59 @@
 # Path of Building RU
 
-Неофициальный форк [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) (Path of Exile 1) с русским интерфейсом. Не связан с разработчиками PoB и Grinding Gear Games.
+Неофициальный русский форк [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) — офлайн-планировщика билдов для Path of Exile (PoE 1). Не связан с разработчиками Path of Building и с Grinding Gear Games.
 
-> Расчётный код — оригинальный: перевод подставляется только при выводе текста. Используйте на свой страх и риск: в сборке изменённый движок `SimpleGraphic.dll` и частично машинный перевод интерфейса.
+[![Последний релиз](https://img.shields.io/github/v/release/serg9375/PathOfBuilding-RU?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/serg9375/PathOfBuilding-RU/releases/latest)
 
-## Запуск
+## Возможности
 
-Нужен Windows. Склонируйте репозиторий и запустите `Запустить PoB.cmd` — программа стартует из исходников (режим разработчика, обновления из игры отключены; предупреждение можно закрыть кнопкой «Отпустить»). Билды берутся из `Документы\Path of Building\Builds` (через junction `src\Builds`), настройки лежат в `src\Settings.xml`.
+* Всё, что умеет Path of Building Community: расчёты урона и защиты, дерево пассивных умений, предметы, камни, импорт билдов, торговый поиск. Расчётный код оригинальный, перевод подставляется только при выводе текста.
+* Русский интерфейс; названия предметов, камней, умений и тексты модов взяты из русского клиента Path of Exile.
+* Импорт предметов из русского клиента игры (копирование предмета через Ctrl+C).
+* Кириллица в шрифтах программы.
+* Версия следует за релизами оригинала: в основе сейчас Path of Building Community 2.69.1.
 
-## Что внутри
+## Скачать
 
-| Где | Что |
-|---|---|
-| `src/Launch.lua` | единственная правка апстрим-файла: одна строка подключает `Russian/Init` |
-| `src/Russian/` | слой перевода: перехват вывода текста, импорт предметов из русского клиента |
-| `src/Russian/Data/` | **генерируется**, руками не править: названия и описания модов из русского клиента PoE (`Names`, `StatDescriptions`, обратные словари) и словарь интерфейса `UI.lua` |
-| `ru/ui_tr/*.tsv`, `ru/ui_overrides.tsv` | перевод строк интерфейса PoB (источник для `UI.lua`); `ui_overrides.tsv` — ручные правки, перекрывают остальное |
-| `ru/tools/` | выгрузка текстов из клиента (`export_ggpk.py`), сборка словаря (`build_ui.py`), список непереведённых строк (`extract_ui_strings.py`), шрифты (`gen_fonts.py`), самопроверка (`make_selftest.py`) |
-| `runtime/SimpleGraphic.dll`, `runtime/SimpleGraphic/Fonts/` | движок с поддержкой глифов за пределами ASCII и растровые шрифты с кириллицей |
+Страница релизов: [Releases](https://github.com/serg9375/PathOfBuilding-RU/releases/latest).
 
-Перевод ищется по порядку: `UI.lua` (интерфейс) → `Names.lua` (названия из клиента) → `StatDescriptions.lua` (тексты модов). Что не нашлось, копится в `src/Russian/Missing.txt`.
+* [Установщик (PathOfBuilding-RU-Setup.exe)](https://github.com/serg9375/PathOfBuilding-RU/releases/latest/download/PathOfBuilding-RU-Setup.exe) — установка в профиль пользователя, права администратора не нужны.
+* [Портативная версия (PathOfBuilding-RU-Portable.zip)](https://github.com/serg9375/PathOfBuilding-RU/releases/latest/download/PathOfBuilding-RU-Portable.zip) — распакуйте в любую папку и запустите `Path of Building.exe`.
 
-## Как обновляться
+Файлы не подписаны цифровой подписью, поэтому Windows SmartScreen может показать предупреждение: «Подробнее» → «Выполнить в любом случае». Скачивайте их только отсюда.
 
-```powershell
-powershell -File ru\sync.ps1            # влить новый релиз апстрима, обновить данные из клиента, запушить
-powershell -File ru\sync.ps1 -NoPush    # то же без пуша
-powershell -File ru\sync.ps1 -Force     # принудительно перевыгрузить тексты из клиента
-```
+Русская версия ставится в отдельную папку и не мешает английской: обе могут стоять на одном компьютере. Билды и настройки лежат в `Документы\Path of Building`, общей с английской версией.
 
-Скрипт берёт ветку `master` апстрима (только выпущенные версии) и вливает её в `ru`. Если апстрим изменил движок или шрифты, либо слияние конфликтует, скрипт ничего не вливает и говорит, что делать вручную (код выхода 2). Если обновился клиент PoE, он заново выгружает русские тексты (нужен `python` и клиент игры; путь по умолчанию `C:\SteamLibrary\steamapps\common\Path of Exile`, меняется в `ru/local.json`: `{"client": "..."}`), потом пишет, сколько строк интерфейса осталось без перевода (`ru/ui_todo.txt`). Тесты апстрима (`busted --lua=luajit`, см. [CONTRIBUTING.md](../CONTRIBUTING.md)) запускаются вручную после слияния; в headless-режиме слой перевода отключён (`src/Russian/Init.lua`), чтобы тесты видели английские тексты.
+Установленная программа сама проверяет обновления **в этом репозитории** (не в оригинальном) и ставит их, когда выходит новый релиз.
 
-## Атрибуция и лицензии
+## Изменения
 
-- Path of Building Community — [MIT](../LICENSE.md), © David Gowor и участники. Этот форк распространяется на тех же условиях.
-- Слой перевода (`src/Russian/`, `ru/tools/`, `ru/ui_tr/`, шрифты кириллицы) и правка движка взяты из [panchishen/PathOfBuilding-RU](https://github.com/panchishen/PathOfBuilding-RU) и [panchishen/PathOfBuilding-SimpleGraphic-RU](https://github.com/panchishen/PathOfBuilding-SimpleGraphic-RU) (MIT, автор panchishen) и доработаны здесь.
-- Движок — [PathOfBuilding-SimpleGraphic](https://github.com/PathOfBuildingCommunity/PathOfBuilding-SimpleGraphic) (MIT). Бинарник `runtime/SimpleGraphic.dll` — сборка panchishen из ветки `ru`; её исходная правка — один файл `engine/render/r_font.cpp`.
-- Выгрузка из клиента игры использует [zao/ooz](https://github.com/zao/ooz) (`bun_extract_file`, скачивается скриптом, в репозиторий не входит).
-- Игровые данные и тексты © Grinding Gear Games.
-- Кириллица шрифтов растеризована из [PT Serif](https://www.paratype.com/public) (SIL OFL, `ru/fonts/PT_Serif-OFL.txt`), Liberation Sans и DejaVu Sans Mono.
+Список изменений каждой версии — на странице [Releases](https://github.com/serg9375/PathOfBuilding-RU/releases). Изменения самого Path of Building Community — в [его списке релизов](https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases).
+
+## Как устроено
+
+Тонкий слой поверх оригинала, чтобы форк легко сливался с новыми версиями Path of Building Community:
+
+* `src/Russian/` — слой перевода: перехватывает вывод текста и подставляет русские строки; `src/Russian/Data/` генерируется из русского клиента PoE и не правится руками;
+* `src/Launch.lua` — единственная правка файлов оригинала: одна строка подключает `Russian/Init`;
+* `runtime/SimpleGraphic.dll` и `runtime/SimpleGraphic/Fonts/` — движок с поддержкой кириллицы и растровые шрифты;
+* `ru/` — инструменты: выгрузка текстов из клиента, сборка словаря, слияние с оригиналом (`ru/sync.ps1`), выпуск релиза (`ru/release.ps1`).
+
+Разработка идёт в ветке `ru`, установленные копии обновляются из ветки `release`, которая обновляется только при выходе релиза. Запуск из исходников: `Запустить PoB.cmd` (режим разработчика, без автообновления).
+
+## Ошибки и предложения
+
+Ошибки перевода и сбои русской сборки присылайте в [Issues](https://github.com/serg9375/PathOfBuilding-RU/issues). Если ошибка воспроизводится и в английской версии, пишите в [Issues оригинала](https://github.com/PathOfBuildingCommunity/PathOfBuilding/issues).
+
+## Благодарности и лицензии
+
+* [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) — MIT, © David Gowor и участники. Форк распространяется на тех же условиях.
+* [panchishen/PathOfBuilding-RU](https://github.com/panchishen/PathOfBuilding-RU) и [panchishen/PathOfBuilding-SimpleGraphic-RU](https://github.com/panchishen/PathOfBuilding-SimpleGraphic-RU) (MIT) — исходная идея и база слоя перевода и правки движка, доработаны здесь; идея установщика взята оттуда же.
+* [PathOfBuilding-SimpleGraphic](https://github.com/PathOfBuildingCommunity/PathOfBuilding-SimpleGraphic) — MIT.
+* [zao/ooz](https://github.com/zao/ooz) — выгрузка данных из клиента игры (в репозиторий не входит).
+* Игровые данные и тексты © Grinding Gear Games.
+
+## Лицензия
+
+[MIT](../LICENSE.md). Шрифты кириллицы растеризованы из PT Serif (SIL OFL, `ru/fonts/PT_Serif-OFL.txt`), Liberation Sans и DejaVu Sans Mono.
 
 Оригинальный README — [README.md](../README.md).

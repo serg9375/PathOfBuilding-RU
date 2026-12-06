@@ -60,6 +60,13 @@ if ($LASTEXITCODE -eq 0) {
 	$short = git rev-parse --short upstream/master
 	& git merge --no-edit -m "Слияние upstream/master $short" upstream/master
 	if ($LASTEXITCODE -ne 0) {
+		# Шаблоны обращений у форка свои: при конфликте оставляем нашу версию (удалённые остаются удалёнными)
+		foreach ($f in @(git diff --name-only --diff-filter=U -- .github/ISSUE_TEMPLATE)) {
+			if (git ls-tree HEAD -- $f) { & git checkout --ours -- $f; & git add -- $f } else { & git rm -q --cached -- $f; Remove-Item $f -ErrorAction SilentlyContinue }
+		}
+		if (-not (git diff --name-only --diff-filter=U)) { & git commit --no-edit | Out-Null; $global:LASTEXITCODE = 0 }
+	}
+	if ($LASTEXITCODE -ne 0) {
 		$conflicts = git diff --name-only --diff-filter=U
 		& git merge --abort
 		Write-Host 'Конфликт при слиянии, слияние отменено. Файлы:' -ForegroundColor Yellow

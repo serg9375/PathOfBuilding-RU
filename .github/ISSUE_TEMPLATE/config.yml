@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Ошибка есть и в английской версии Path of Building
+    url: https://github.com/PathOfBuildingCommunity/PathOfBuilding/issues
+    about: Ошибки расчётов и самой программы, которые воспроизводятся и в официальной английской версии, нужно сообщать разработчикам оригинала.
