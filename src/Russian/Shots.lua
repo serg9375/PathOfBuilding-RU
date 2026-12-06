@@ -126,6 +126,14 @@ local function script()
 		log("сборка: %s", path)
 	end
 	local build = main.modes.BUILD
+	log("кнопка обновления: %s | %s | %s", russian.Translate("Checking..."), russian.Translate("Downloading 3/10"), russian.Translate("Totem Purity of Elements"))
+	-- POB_RU_UPDATE_BTN=1: вид как у установленной программы (без плашки режима разработчика, кнопка обновления в состоянии проверки)
+	if os.getenv("POB_RU_UPDATE_BTN") then
+		launch.devMode = false
+		ToastNotification:Clear(true)
+		launch.updateCheckRunning = true
+		launch.updateProgress = "Checking..."
+	end
 
 	-- Режим замера: POB_RU_MEASURE=<файл со строками>, ширины (шрифт VAR, высота 16) пишутся в <файл>.out
 	local measure = os.getenv("POB_RU_MEASURE")

@@ -359,6 +359,11 @@ local compositeRules = {
 	{ "^%(replacing (.+)%)$", function(name)
 		return "(заменяет " .. (lookup(name) or name) .. ")"
 	end },
+	-- Баффы от тотемов в списках "Ауры и баффы": "Totem Grace" (PoB дописывает "Totem " к названию)
+	{ "^Totem (.+)$", function(name)
+		local ru = skillName(name)
+		return ru and (ru .. " (тотем)")
+	end },
 	{ "^Grants Summon (.+)$", function(gem)
 		local ru = names["Summon " .. gem] or names[gem]
 		return ru and ("Дарует умение " .. ru)
