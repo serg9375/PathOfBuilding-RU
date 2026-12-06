@@ -422,4 +422,9 @@ local function count(t)
 end
 ConPrintf("Russian: интерфейс %d, названий %d, шаблонов статов %d", count(uiStrings), count(names), count(statDescriptions))
 
+-- Dev-only: скриптовые скриншоты (POB_RU_SHOTS=<каталог>), см. Russian/Shots.lua
+if os.getenv("POB_RU_SHOTS") then
+	LoadModule("Russian/Shots", russian, main)
+end
+
 return russian

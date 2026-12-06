@@ -1,0 +1,59 @@
+﻿# Dev-only: снимает скриншоты экранов PoB без реального ввода (см. src/Russian/Shots.lua).
+# Запуск: powershell -File ru\tools\shots.ps1 <каталог для PNG> [имя сборки.xml]
+# PoB стартует свёрнутым без активации (SW_SHOWMINNOACTIVE), мышь и клавиатура не используются.
+param([Parameter(Mandatory)][string]$Out, [string]$Build = "", [int]$TimeoutSec = 240)
+
+$root = (Resolve-Path "$PSScriptRoot\..\..").Path
+New-Item -ItemType Directory -Force $Out | Out-Null
+$Out = (Resolve-Path $Out).Path
+
+Add-Type @"
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class ShotsNative {
+	[StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; }
+	[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+	[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+	[DllImport("user32.dll")] public static extern bool GetCursorPos(out POINT p);
+	[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] public struct STARTUPINFO {
+		public int cb; public string lpReserved, lpDesktop, lpTitle;
+		public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
+		public short wShowWindow, cbReserved2; public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError;
+	}
+	[StructLayout(LayoutKind.Sequential)] public struct PROCESS_INFORMATION { public IntPtr hProcess, hThread; public int dwProcessId, dwThreadId; }
+	[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+	public static extern bool CreateProcess(string app, string cmd, IntPtr pa, IntPtr ta, bool inherit, uint flags, IntPtr env, string dir, ref STARTUPINFO si, out PROCESS_INFORMATION pi);
+	public static string Fg() { var sb = new StringBuilder(256); GetWindowText(GetForegroundWindow(), sb, 256); return sb.ToString(); }
+	public static string Cur() { POINT p; GetCursorPos(out p); return p.X + "," + p.Y; }
+	public static int Start(string exe, string dir) {
+		var si = new STARTUPINFO(); si.cb = Marshal.SizeOf(si); si.dwFlags = 1; si.wShowWindow = 7; // SW_SHOWMINNOACTIVE
+		PROCESS_INFORMATION pi;
+		if (!CreateProcess(exe, "\"" + exe + "\"", IntPtr.Zero, IntPtr.Zero, false, 0, IntPtr.Zero, dir, ref si, out pi)) throw new Exception("CreateProcess " + Marshal.GetLastWin32Error());
+		return pi.dwProcessId;
+	}
+}
+"@
+
+$env:POB_RU_SHOTS = $Out.Replace('\', '/')
+if ($Build) { $env:POB_RU_BUILD = $Build } else { Remove-Item Env:POB_RU_BUILD -ErrorAction SilentlyContinue }
+
+# Каталог сборок: как в Запустить PoB.cmd (junction src\Builds, в git не попадает)
+$builds = "$env:USERPROFILE\Documents\Path of Building\Builds"
+$bd = Get-Item "$root\src\Builds" -Force -ErrorAction SilentlyContinue
+if ($bd -and -not $bd.LinkType -and -not (Get-ChildItem $bd.FullName -Force)) { [IO.Directory]::Delete($bd.FullName); $bd = $null }
+if (-not $bd -and (Test-Path $builds)) {
+	cmd /c mklink /J "$root\src\Builds" "$builds" | Out-Null
+}
+Get-ChildItem $Out -Filter *.png -ErrorAction SilentlyContinue | Remove-Item
+
+$fg0 = [ShotsNative]::Fg(); $cur0 = [ShotsNative]::Cur()
+$procId = [ShotsNative]::Start("$root\runtime\Path{space}of{space}Building.exe", "$root\runtime")
+$proc = Get-Process -Id $procId
+if (-not $proc.WaitForExit($TimeoutSec * 1000)) { $proc.Kill(); Write-Warning "Таймаут, PoB остановлен" }
+$fg1 = [ShotsNative]::Fg(); $cur1 = [ShotsNative]::Cur()
+
+"Окно в фокусе до/после: '$fg0' / '$fg1'"
+"Курсор до/после: $cur0 / $cur1"
+"Снимки: " + (@(Get-ChildItem $Out -Filter *.png).Count) + " в $Out"
+
