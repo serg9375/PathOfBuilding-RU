@@ -14,7 +14,6 @@ Default gem level	Ур. камня по умолч.
 Default gem quality	Кач. камня по умолч.
 Show support gems	Показ. поддержки
 Show legacy gems	Показ. старые камни
-Skill set	Набор умений
 Item set	Набор предм.
 Current build	Билд
 Socketed in	В гнезде
@@ -31,3 +30,21 @@ Count:	Кол.:
 Imbued Support:	Встр. поддержка:
 Dev Mode	Реж. разраб.
 Current build:	Билд:
+Available Mastery node options are	Доступные варианты узла Мастерства
+# Warnings	Предупреждений: #
+Compact large numbers (e.g. 12.3K)	Сокращать большие числа (напр. 12,3K)
+Show tooltip for unsupported mods :	Подсказка для неподдерживаемых модов:
+Note: if the account name contains non-ASCII characters it must be pasted into the textbox,	Примечание: если имя аккаунта содержит не-ASCII символы, его нужно вставить в поле,
+not typed manually.	а не вводить вручную.
+Levels from Global Modifiers	ур. от глобальных модификаторов
+Config set	Набор
+Skill set	Набор
+Include in Full DPS	В полный DPS
+Export Support	Для группы
+Sort	Сорт.
+Del Unused	Удал. неисп.
+Del All	Удал. всё
+- You can copy/paste socket groups using Ctrl+C and Ctrl+V.	- Группы гнёзд можно копировать и вставлять через Ctrl+C и Ctrl+V.
+- Ctrl + Click to enable/disable socket groups.	- Ctrl + клик: включить/выключить группу гнёзд.
+- Ctrl + Right click to include/exclude in FullDPS calculations.	- Ctrl + правый клик: учесть/не учитывать в расчёте полного DPS.
+- Right click to set as the Main skill group.	- Правый клик: сделать основной группой умений.

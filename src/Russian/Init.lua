@@ -334,6 +334,20 @@ local compositeRules = {
 		local ru = names[gem]
 		return ru and ("Дарует умение " .. ru .. " " .. lvl .. " уровня")
 	end },
+	-- Подсказки сравнения предметов: слот подставляется в шаблон
+	{ "^Equipping this item in (.+) will give you:$", function(slot)
+		return "Если надеть этот предмет в слот «" .. (lookup(slot) or slot) .. "», вы получите:"
+	end },
+	{ "^Removing this item from (.+) will give you:$", function(slot)
+		return "Если снять этот предмет из слота «" .. (lookup(slot) or slot) .. "», вы получите:"
+	end },
+	-- "[+7 (+0.0%) per point]" в подсказках узлов древа
+	{ "^%[(.-) per point%]$", function(inner)
+		return "[" .. inner .. " за единицу]"
+	end },
+	{ "^%(replacing (.+)%)$", function(name)
+		return "(заменяет " .. (lookup(name) or name) .. ")"
+	end },
 	{ "^Grants Summon (.+)$", function(gem)
 		local ru = names["Summon " .. gem] or names[gem]
 		return ru and ("Дарует умение " .. ru)
@@ -528,7 +542,20 @@ lookup = function(body)
 		if label and label ~= "" and not s_find(value, "%s%s%s%s%s%s%s%s") then
 			local trLabel = lookup(label)
 			if trLabel then
-				result = trLabel .. sep .. (value ~= "" and (lookup(value) or value) or "")
+				local trValue = value
+				if value ~= "" then
+					trValue = lookup(value)
+					if not trValue and s_find(value, "\n", 1, true) then
+						-- Список строк после подписи ("Usage Tips:\n- ...\n- ...")
+						local out = { }
+						for line in (value .. "\n"):gmatch("([^\n]*)\n") do
+							local lead, rest = line:match("^(%s*)(.-)%s*$")
+							out[#out + 1] = lead .. (lookup(rest) or rest)
+						end
+						trValue = t_concat(out, "\n")
+					end
+				end
+				result = trLabel .. sep .. (trValue or value)
 			end
 		end
 	end
@@ -579,7 +606,9 @@ function russian.Translate(text)
 	local head, tail = text:match("^(.-)(%s*%([^()]*[\208\209][^()]*%))$")
 	if head and head ~= "" and not s_find(head, "[\208\209]") then
 		-- Английская фраза с русской припиской в скобках
-		result = translate(head) .. tail
+		result = translate(head) .. s_gsub(tail, "%(replacing ", "(заменяет ")
+	elseif s_find(text, "[\208\209]") and s_find(text, "(replacing ", 1, true) then
+		result = (s_gsub(text, "%(replacing ", "(заменяет "))
 	elseif s_find(text, "[\208\209]") or not s_find(text, "%a") then
 		-- Уже по-русски или без слов
 		result = text
