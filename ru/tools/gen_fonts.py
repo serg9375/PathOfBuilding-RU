@@ -26,7 +26,7 @@ PRIVATE_FONT_DIR = ROOT / "ru" / "fonts"
 
 # В Fontin нет кириллицы: русские буквы для него берутся из этого свободного шрифта.
 # Переопределяется аргументом: python ru/tools/gen_fonts.py "Другой шрифт"
-FONTIN_FACE = sys.argv[1] if len(sys.argv) > 1 else "PT Serif"
+FONTIN_FACE = sys.argv[1] if len(sys.argv) > 1 else "PT Sans"
 
 # Файл шрифта PoB -> донор кириллицы (GDI face, вес, курсив, моноширинный, капитель)
 FONTS = {
@@ -190,6 +190,12 @@ def ink_rows(img, x, y, w, h):
 	return rows[0], rows[-1]
 
 
+def LOWER(cp):
+	return 0x0430 <= cp <= 0x045F
+
+CLIPPED = []
+
+
 def render_block(cfg, img, height, lines):
 	"""Растеризует CODEPOINTS для одного размера; возвращает [(cp, rows, w, sl, sr)]."""
 	hx, hy, hw, hsl, hsr = glyph_rect(lines, ord("H"))
@@ -199,17 +205,27 @@ def render_block(cfg, img, height, lines):
 	monoAdvance = hw + hsl + hsr
 
 	size = fit_size(cfg, capH, height)
-	variants = [(size, lambda cp: cp)]
+	variants = [(size, lambda cp: cp, lambda cp: not LOWER(cp))]
+	xx, xy, xw, _, _ = glyph_rect(lines, ord("x"))
+	xTop, xBottom = ink_rows(img, xx, xy, xw, height)
+	xH = xBottom - xTop + 1
 	if cfg.get("smallcaps"):
-		xx, xy, xw, _, _ = glyph_rect(lines, ord("x"))
-		sTop, sBottom = ink_rows(img, xx, xy, xw, height)
-		scSize = fit_size(cfg, sBottom - sTop + 1, height)
-		variants.append((scSize, lambda cp: cp - 0x20 if 0x0430 <= cp <= 0x044F else 0x0401 if cp == 0x0451 else None))
-
+		# строчные = уменьшенные заглавные, высотой с x-высоту оригинала
+		scSize = fit_size(cfg, xH, height)
+		variants = [(size, lambda cp: cp, lambda cp: not LOWER(cp)),
+			(scSize, lambda cp: cp - 0x20 if 0x0430 <= cp <= 0x044F else 0x0401 if cp == 0x0451 else None, LOWER)]
+	else:
+		# строчные подбираем по x-высоте (не дальше чем на 1 px от размера по заглавным),
+		# иначе кириллица выглядит мельче или крупнее латиницы
+		xSize = fit_size(cfg, xH, height, probe=ord("x"))
+		xSize = max(size - 1, min(size + 1, xSize))
+		variants.append((xSize, lambda cp: cp, LOWER))
 	out = {}
-	for vSize, mapCp in variants:
+	for vSize, mapCp, wanted in variants:
 		with GdiFont(cfg["face"], vSize, cfg["weight"], cfg.get("italic", False), cfg.get("mono", False)) as f:
 			for cp in CODEPOINTS:
+				if not wanted(cp):
+					continue
 				src = mapCp(cp)
 				if src is None or not f.has(src):
 					continue
@@ -217,9 +233,19 @@ def render_block(cfg, img, height, lines):
 				w = gm.gmBlackBoxX if rows else 0
 				cell = [[0] * w for _ in range(height)]
 				yo = baseline - gm.gmptGlyphOrigin.y
+				if yo < 0:
+					# Знак над буквой (Й, Ё) не влезает в ячейку: убираем пустые строки между знаком и буквой,
+					# низ глифа (базовая линия) остаётся на месте
+					first = next((i for i, row in enumerate(rows) if any(row)), 0)
+					gap = [i for i in range(first, len(rows)) if not any(rows[i])]
+					for i in reversed(gap[:-yo]):
+						del rows[i]
+						yo += 1
 				for r, row in enumerate(rows):
 					if 0 <= yo + r < height:
 						cell[yo + r] = row
+					elif any(row):
+						CLIPPED.append((cfg["face"], height, chr(cp)))
 				sl = gm.gmptGlyphOrigin.x if rows else 0
 				sr = gm.gmCellIncX - (sl + w)
 				if cfg.get("mono"):
@@ -274,6 +300,8 @@ def main():
 	for name, cfg in FONTS.items():
 		print(name, "<-", cfg["face"])
 		process_font(name, cfg)
+	if CLIPPED:
+		print("Обрезаны по ячейке:", len(CLIPPED), CLIPPED[:10])
 
 
 if __name__ == "__main__":

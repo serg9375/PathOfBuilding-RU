@@ -660,20 +660,44 @@ local drawString = DrawString
 local drawStringWidth = DrawStringWidth
 local drawStringCursorIndex = DrawStringCursorIndex
 
--- Если задано, текст шире этой ширины выводится уменьшенным шрифтом (подписи кнопок)
+-- Если задано, текст шире этой ширины выводится меньшим шрифтом (подписи кнопок)
 russian.fitWidth = nil
+
+-- Размеры, для которых в SimpleGraphic/Fonts есть атласы: любой другой размер движок масштабирует
+-- (мыло и рваные интервалы между буквами), поэтому уменьшаем только до этих значений
+local atlasHeights = { 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 36, 40, 48, 56, 64 }
+
+-- Самый крупный размер атласа не больше height, при котором текст влезает в maxWidth (минимум 10)
+local function fitHeight(height, font, text, maxWidth)
+	local fit = math.min(atlasHeights[1], height)
+	for i = #atlasHeights, 1, -1 do
+		local h = atlasHeights[i]
+		if h <= height then
+			fit = h
+			if drawStringWidth(h, font, text) <= maxWidth then
+				break
+			end
+		end
+	end
+	return fit
+end
 
 function DrawString(left, top, align, height, font, text)
 	if russian.suspend == 0 then
 		text = translate(text)
 	end
 	local fitWidth = russian.fitWidth
-	if fitWidth and type(text) == "string" then
+	if fitWidth and type(text) == "string" and drawStringWidth(height, font, text) > fitWidth then
+		local fit = fitHeight(height, font, text, fitWidth)
+		top = top + math.floor((height - fit) / 2)
+		height = fit
+	elseif align == "RIGHT_X" and type(text) == "string" then
+		-- Подпись, выровненная по правому краю, не должна уходить за левый край экрана
 		local width = drawStringWidth(height, font, text)
-		if width > fitWidth then
-			local fitHeight = math.max(8, math.floor(height * fitWidth / width))
-			top = top + math.floor((height - fitHeight) / 2)
-			height = fitHeight
+		if left - width < 0 then
+			local fit = fitHeight(height, font, text, left)
+			top = top + math.floor((height - fit) / 2)
+			height = fit
 		end
 	end
 	return drawString(left, top, align, height, font, text)
@@ -799,5 +823,10 @@ local function count(t)
 	return n
 end
 ConPrintf("Russian: интерфейс %d, названий %d, шаблонов статов %d", count(uiStrings), count(names), count(statDescriptions))
+
+-- Dev-only: скриптовые скриншоты (POB_RU_SHOTS=<каталог>), см. Russian/Shots.lua
+if os.getenv("POB_RU_SHOTS") then
+	LoadModule("Russian/Shots", russian, main)
+end
 
 return russian
