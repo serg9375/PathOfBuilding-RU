@@ -8,6 +8,12 @@
 local russian, main = ...
 local outDir = os.getenv("POB_RU_SHOTS")
 
+-- Dev-only: POB_RU_AUDIT=<audit.lua> запускает расширенный сценарий обхода экранов вместо стандартного
+if os.getenv("POB_RU_AUDIT") then
+	assert(loadfile(os.getenv("POB_RU_AUDIT")))(russian, main)
+	return
+end
+
 -- Курсор подменяется, клавиатура/мышь пользователя не читаются
 local fakeX, fakeY = -100, -100
 function GetCursorPos() return fakeX, fakeY end

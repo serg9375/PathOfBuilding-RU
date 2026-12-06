@@ -1249,7 +1249,8 @@ function russian.Translate(text)
 	return result
 end
 
-translate = russian.Translate
+-- Через обёртку: Russian/UIFixes подменяет russian.Translate после загрузки
+translate = function(text) return russian.Translate(text) end
 
 -- Заголовок предмета в подсказке: свой порядок поиска (см. baseLookup), результат не кешируется
 function russian.TranslateTitle(text)
@@ -1694,6 +1695,19 @@ ConPrintf("Russian: интерфейс %d, названий %d, шаблонов
 -- Dev-only: скриптовые скриншоты (POB_RU_SHOTS=<каталог>), см. Russian/Shots.lua
 if os.getenv("POB_RU_SHOTS") then
 	LoadModule("Russian/Shots", russian, main)
+end
+
+-- Исправления интерфейса (шаблонные строки, поиск, ширины, шрифт)
+do
+	local ok, err = pcall(LoadModule, "Russian/UIFixes", russian, main)
+	if not ok then
+		ConPrintf("Russian: UIFixes: %s", tostring(err))
+		local log = io.open("Russian/Errors.log", "a")
+		if log then
+			log:write(os.date("%Y-%m-%d %H:%M:%S "), "UIFixes: ", tostring(err), "\n")
+			log:close()
+		end
+	end
 end
 
 return russian
