@@ -186,10 +186,21 @@ local function script()
 
 	view("ITEMS", "07-items")
 	try(function()
+		local list = build.itemsTab.controls.itemList
+		local x, y = list:GetPos()
+		hover(x + 40, y + 10, 10)
+		shot("08-items-tooltip")
+		fakeX, fakeY = -100, -100
+	end)
+	try(function()
 		for _, slot in ipairs(build.itemsTab.orderedSlots) do
 			if slot.selItemId and slot.selItemId ~= 0 and slot:IsShown() then
-				hover(centre(slot), 8)
-				shot("08-items-tooltip")
+				local x, y = slot:GetPos()
+				local _, h = slot:GetSize()
+				slot.dropped = true
+				hover(x + 60, y + h + 10, 10)
+				shot("08b-items-dropdown")
+				slot.dropped = false
 				break
 			end
 		end
