@@ -557,6 +557,32 @@ function russian.PatchTabs()
 			c.notesDesc.ruMaxWidth = function() return self.width / 2 - 40 end
 		end
 	end)
+	-- Вкладка сравнения: кнопки подвкладок и импорта шире английских ("Общая информация")
+	afterCtor("CompareTab", function(self)
+		local c = self.controls
+		for _, key in ipairs({ "subTabSummary", "subTabTree", "subTabSkills", "subTabItems", "subTabCalcs", "subTabConfig", "importBtn", "reimportBtn" }) do
+			local b = c[key]
+			if b and type(b.width) == "number" and b.label then
+				local need = DrawStringWidth(16, "VAR", tr(b.label)) + 24
+				if need > b.width then b.width = need end
+			end
+		end
+	end)
+	-- Выпадающий список татуировок: названия с описанием длиннее стандартных 300 пикселей
+	do
+		LoadModule("Classes/TreeTab")
+		local tt = common.classes.TreeTab
+		local orig = tt and rawget(tt, "ModifyNodePopup")
+		if orig then
+			tt.ModifyNodePopup = function(self, ...)
+				local ret = orig(self, ...)
+				local pop = main.popups[1]
+				local dd = pop and pop.controls and pop.controls.modSelect
+				if dd then dd.maxDroppedWidth = 1200 dd.width = 410 dd:CheckDroppedWidth(true) end
+				return ret
+			end
+		end
+	end
 	-- Вкладка умений: подсказка под списком групп не должна заходить под таблицу камней
 	afterCtor("SkillsTab", function(self)
 		local tip, list = self.controls.groupTip, self.controls.groupList
