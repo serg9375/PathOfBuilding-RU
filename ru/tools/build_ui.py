@@ -55,7 +55,50 @@ def gem_names():
 	return set(re.findall(r'^		(?:name|baseTypeName) = "([^"]+)"', path.read_text(encoding="utf-8"), re.M))
 
 
+def build_node_text():
+	"""ru/node_text.tsv -> Data/NodeText.lua: русские строки узлов по ключу узла (см. заголовок TSV)"""
+	path = ROOT / "ru" / "node_text.tsv"
+	nodes = {}
+	for line in path.read_text(encoding="utf-8").splitlines():
+		if not line or line.startswith("#"):
+			continue
+		key, en, ru = line.split("\t")
+		nodes.setdefault(key, {})[en] = ru
+	out = ["-- Строки узлов древа, зависящие от узла. Собрано ru/tools/build_ui.py из ru/node_text.tsv", "local t = {}"]
+	for key in sorted(nodes):
+		out.append(f"t[{lua_str(key)}]={{")
+		for en in sorted(nodes[key]):
+			out.append(f"[{lua_str(en)}]={lua_str(nodes[key][en])},")
+		out.append("}")
+	out.append("return t")
+	OUT.with_name("NodeText.lua").write_text("\n".join(out) + "\n", encoding="utf-8")
+	print(f"Узлов с собственным текстом: {len(nodes)}")
+
+
+def build_stat_fixes():
+	"""ru/stat_fixes.tsv -> Data/StatFixes.lua"""
+	pairs = read_tsv(ROOT / "ru" / "stat_fixes.tsv")
+	out = ["-- Исправления перевода строк со статами. Собрано ru/tools/build_ui.py из ru/stat_fixes.tsv", "local t = {}"]
+	for en in sorted(pairs):
+		out.append(f"t[{lua_str(en)}]={lua_str(pairs[en])}")
+	out.append("return t")
+	OUT.with_name("StatFixes.lua").write_text(chr(10).join(out) + chr(10), encoding="utf-8")
+
+
+def build_variants():
+	"""ru/variants.tsv -> Data/Variants.lua: части названий вариантов предметов (PoB-метки без клиентского перевода)"""
+	pairs = read_tsv(ROOT / "ru" / "variants.tsv")
+	out = ["-- Части названий вариантов предметов. Собрано ru/tools/build_ui.py из ru/variants.tsv", "local t = {}"]
+	for en in sorted(pairs):
+		out.append(f"t[{lua_str(en)}]={lua_str(pairs[en])}")
+	out.append("return t")
+	OUT.with_name("Variants.lua").write_text(chr(10).join(out) + chr(10), encoding="utf-8")
+
+
 def main():
+	build_variants()
+	build_stat_fixes()
+	build_node_text()
 	pairs = {}
 	# Машинный перевод не должен перекрывать официальный текст клиента для строк, которые есть в
 	# описаниях статов (иначе "Cannot be Stunned" получает вольный перевод вместо клиентского)

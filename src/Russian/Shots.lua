@@ -129,7 +129,7 @@ local function script()
 	log("кнопка обновления: %s | %s | %s", russian.Translate("Checking..."), russian.Translate("Downloading 3/10"), russian.Translate("Totem Purity of Elements"))
 	-- POB_RU_TEXTSHOTS=1: только подсказки с переводами данных (узлы, предметы, аффиксы), см. ShotsText.lua
 	if os.getenv("POB_RU_TEXTSHOTS") then
-		local chunk, err = loadfile(GetScriptPath() .. "/Russian/ShotsText.lua")
+		local chunk, err = loadfile(GetScriptPath() .. "/Russian/" .. (os.getenv("POB_RU_TEXTSHOTS") == "nodes" and "ShotsNodes" or "ShotsText") .. ".lua")
 		if chunk then try(chunk, russian, main, build, shot, wait, log) else log("ошибка: %s", tostring(err)) end
 		Exit()
 		return

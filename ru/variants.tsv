@@ -1,0 +1,505 @@
+# Названия вариантов уникальных предметов, написанные авторами PoB (в клиенте их нет). Формулировки по терминам клиента.
+# Составные названия ("Pre 3.25.0", "(Current)", "Skill: свойство", "A - B") разбираются в Init.lua (variantText), здесь только простые части.
+Evasion/ES + ES	Уклонение/ЭЩ + ЭЩ
+Evasion/ES + Life	Уклонение/ЭЩ + здоровье
+Armour/ES + ES	Броня/ЭЩ + ЭЩ
+Armour/ES + Life	Броня/ЭЩ + здоровье
+Cold and Chaos Resistances	Сопротивления холоду и хаосу
+Fire and Chaos Resistances	Сопротивления огню и хаосу
+Light and Chaos Resistances	Сопротивления молнии и хаосу
+Lightning and Chaos Resistances	Сопротивления молнии и хаосу
+Energy Shield Regen	Регенерация энергетического щита
+Lucky Crit Chance while Focused	Удачный шанс крита при фокусе
+Spells	Чары
+Proliferation	Распространение
++1 Maximum	+1 к максимуму
++2 AoE Gems + inc AoE	+2 к камням области + увеличение области
++2 Melee Gems + Strike Range	+2 к камням ближнего боя + радиус ударов
++2 Proj Gems + Pierce	+2 к камням снарядов + пронзание
+Accuracy Rating	Меткость
+Action Speed	Скорость действий
+Add Cold Damage	Добавленный урон от холода
+Add Fire Damage	Добавленный урон от огня
+Add Lightning Damage	Добавленный урон от молнии
+Additional Armour	Дополнительная броня
+Additional Block	Дополнительный шанс блока
+Additional Chance To Evade	Дополнительный шанс уклонения
+Additional Crit Strike Chance	Дополнительный шанс критического удара
+Additional Crit Strike Chance With Attacks	Дополнительный шанс критического удара атаками
+Additional Crit Strike Chance With Spells	Дополнительный шанс критического удара чарами
+Additional Curse	Дополнительное проклятие
+Additional Curse On Enemies	Дополнительное проклятие на врагах
+Additional Exerted Attack	Дополнительная усиленная атака
+Additional Minions + Minion Life	Дополнительные приспешники + здоровье приспешников
+Additional Pierce	Дополнительное пронзание
+Additional Projectile	Дополнительный снаряд
+Additional Projectiles	Дополнительные снаряды
+Additional Spell Block	Дополнительный шанс блока чар
+Adds 1 Small Passive Skill	Добавляет 1 малое пассивное умение
+Adds 3 Small Passive Skills	Добавляет 3 малых пассивных умения
+Adds 5 Small Passive Skills	Добавляет 5 малых пассивных умений
+Adds 7 Small Passive Skills	Добавляет 7 малых пассивных умений
+Agony Damage	Урон агонии
+Arbalists Allowed	Арбалетчики разрешены
+Arcane Surge with Spells	Колдовской выброс при сотворении чар
+Armour	Броня
+Armour and Evasion Rating	Броня и уклонение
+Armour during Soul Gain Prevention	Броня при запрете получения душ
+Attack Damage per Zombie	Урон атак за каждого зомби
+Attack Speed during Flask Effect	Скорость атаки при действии флакона
+Attack and Cast Speed	Скорость атаки и сотворения чар
+Attack/Cast Speed if consumed corpse	Скорость атаки и сотворения чар при поглощении трупа
+Attacks Cannot Be Blocked	Атаки нельзя заблокировать
+Avoid Chained Projectiles	Избегание цепных снарядов
+Avoid Elemental Damage	Избегание урона от стихий
+Blind Enemies When Hit	Ослепление врагов при получении удара
+Block Attacks	Блок атак
+Block per Skeleton	Блок за каждого скелета
+Body Transfiguration	Преображение тела
+Buff Effect	Эффект усиления
+Burning Ground Immune	Иммунитет к горящей земле
+Cannot be Stunned	Нельзя оглушить
+Cast Speed during Flask Effect	Скорость сотворения чар при действии флакона
+Cast Speed with Minion Skills	Скорость сотворения чар умений приспешников
+Chains	Цепи
+Chance For Double Damage	Шанс нанести двойной урон
+Chance To Impale	Шанс наложить Прокол
+Chance to Freeze, Shock and Ignite	Шанс заморозить, наложить шок и поджечь
+Chance to Suppress Spells	Шанс подавить чары
+Chance to avoid Ailments	Шанс избежать состояний
+Chaos Res	Сопротивление хаосу
+Charges cannot be stolen	Заряды нельзя украсть
+Chilled Ground Immune	Иммунитет к замёрзшей земле
+Chitus (Supreme Ego)	Читус (Высшее эго)
+Cold	Холод
+Cold And Lightning Taken As Fire	Урон от холода и молнии становится уроном от огня
+Cold and Lightning taken as Fire	Урон от холода и молнии становится уроном от огня
+Cold Damage	Урон от холода
+Cold Leech	Похищение урона от холода
+Cold Resistance	Сопротивление холоду
+Cold as Chaos	Холод как хаос
+Cold taken as Fire	Урон от холода становится уроном от огня
+Cold taken as Lightning	Урон от холода становится уроном от молнии
+Consecrated Ground Effect Lingers For Ms After Leaving The Area	Эффект освящённой земли сохраняется после выхода из области
+Consecrated Ground Enemy Damage Taken	Урон, получаемый врагами на освящённой земле
+Consecrated Ground Stationary	Освящённая земля, пока вы стоите на месте
+Cooldown Recovery For Movement Skills	Скорость перезарядки умений передвижения
+Crit Chance	Шанс крита
+Crit Chance during Flask Effect	Шанс крита при действии флакона
+Crit Multi during Flask Effect	Множитель крита при действии флакона
+Crit Strike Chance Against Enemies On Consecrated Ground	Шанс критического удара по врагам на освящённой земле
+Crit Strike Multi	Множитель критического удара
+Crit Strikes Penetrates Ele Resistances	Критические удары пробивают сопротивления стихиям
+Crusader 2	Крестоносец 2
+Crusader 4	Крестоносец 4
+Crusader 6	Крестоносец 6
+Damage Life Leech	Похищение здоровья от урона
+Damage Over Time Mult	Множитель периодического урона
+Damage Reduction	Снижение урона
+Damage Taken From Mana Before Life	Урон поглощается маной до здоровья
+Damage Taken Gained As Mana	Полученный урон восполняет ману
+Damage Taken is Leeched as Life	Полученный урон похищается как здоровье
+Damage if consumed corpse	Урон при поглощении трупа
+Debuffs Expire Faster	Негативные эффекты заканчиваются быстрее
+Desecrated Ground Immune	Иммунитет к осквернённой земле
+Deshret (Wind Dancer)	Дешрет (Танцор ветра)
+Determination Aura Effect	Эффект ауры Решимости
+Dexterity and Intelligence	Ловкость и интеллект
+Dexterity and Quality	Ловкость и качество
+Diamond	Алмаз
+Discipline Aura Effect	Эффект ауры Дисциплины
+Double Damage	Двойной урон
+Duration	Длительность
+ES Per Hit	ЭЩ за каждое попадание
+ES Recovery Rate	Скорость восстановления ЭЩ
+ES on Kill	ЭЩ за убийство
+Effect Duration	Длительность эффекта
+Effect of non-Damaging Ailments	Эффект состояний без урона
+Elder 2	Древний 2
+Elder 4	Древний 4
+Elder 6	Древний 6
+Ele Damage Taken As Chaos	Урон от стихий становится уроном от хаоса
+Ele ES Leech	Похищение ЭЩ от стихийного урона
+Ele Reflect Immune	Иммунитет к отражению урона от стихий
+Endurance Charge If Hit Recently	Заряд выносливости при недавнем получении удара
+Endurance Charge on Kill	Заряд выносливости при убийстве
+Enemies Cannot Leech Life	Враги не могут похищать здоровье
+Energy Shield	Энергетический щит
+Energy Shield and Life	Энергетический щит и здоровье
+Evasion	Уклонение
+Evasion Rating and Energy Shield	Уклонение и энергетический щит
+Everything (QoL Test Variant)	Всё (тестовый вариант)
+Extra Pierces	Дополнительные пронзания
+Faster Start Of Recharge	Более быстрое начало перезарядки
+Fire	Огонь
+Fire And Cold Taken As Lightning	Урон от огня и холода становится уроном от молнии
+Fire And Lightning Taken As Cold	Урон от огня и молнии становится уроном от холода
+Fire Damage	Урон от огня
+Fire Damage Life Leech	Похищение здоровья от урона от огня
+Fire Leech	Похищение урона от огня
+Fire Resistance	Сопротивление огню
+Fire and Lightning Damage	Урон от огня и молнии
+Fire as Chaos	Огонь как хаос
+Fire taken as Cold	Урон от огня становится уроном от холода
+Fire taken as Lightning	Урон от огня становится уроном от молнии
+Flask Charge On Crit	Заряд флакона при критическом ударе
+Flask Charge on Crit	Заряд флакона при критическом ударе
+Flat Life Regen	Постоянная регенерация здоровья
+Focus Ailment Duration	Длительность состояний (фокус)
+Focus Shock Nearby Enemies	Шок ближайших врагов (фокус)
+Focus Spell Trigger	Срабатывание чар (фокус)
+Fortify On Melee Hit	Укрепление при ударе в ближнем бою
+Freeze Enemies when Hit	Заморозка врагов при получении удара
+Frenzy Charge On Hit Chance	Шанс получить заряд ярости при попадании
+Frenzy Charge on Kill	Заряд ярости при убийстве
+Full Life Leech	Полное похищение здоровья
+Gain Arcane Surge For 4 Seconds When You Create Consecrated Ground	Колдовской выброс на 4 секунды при создании освящённой земли
+Gain Onslaught On Kill	Боевой раж при убийстве
+Gain Phasing	Получение Фазирования
+Gain Physical as random Element	Физический урон как случайная стихия
+Gain every second	Получение каждую секунду
+Gain on Crit	Получение при критическом ударе
+Gain on Hit	Получение при попадании
+Global Chaos Gem Level	Уровень камней хаоса
+Global Cold Gem Level	Уровень камней холода
+Global Cooldown Recovery	Скорость перезарядки
+Global Crit Chance	Глобальный шанс крита
+Global Defences	Глобальная защита
+Global Fire Gem Level	Уровень камней огня
+Global Lightning Gem Level	Уровень камней молнии
+Global Phys Gem Level	Уровень камней физического урона
+Global Physical Damage	Глобальный физический урон
+Global Support Gem Level	Уровень камней поддержки
+Gloom	Мрак
+Granite Flask Effect	Эффект гранитного флакона
+Grant Elusive	Дарует Неуловимость
+Grace Aura Effect	Эффект ауры Грации
+Anger Aura Effect	Эффект ауры Жгучей злобы
+Hatred Aura Effect	Эффект ауры Холодной ненависти
+Malevolence Aura Effect	Эффект ауры Злорадства
+Wrath Aura Effect	Эффект ауры Грозного гнева
+Herald Gem Levels	Уровни камней Предвестников
+Hunter 2	Охотник 2
+Hunter 4	Охотник 4
+Hunter 6	Охотник 6
+Ignite Freeze Shock	Поджог, заморозка, шок
+Ignite Leech	Похищение от поджога
+Ignite Spread	Распространение поджога
+Ignited enemies have Malediction	Подожжённые враги подвержены Злословцу
+Ignore Phys. Dmg. Reduction	Игнорирование снижения физического урона
+Ignore Physical Damage Reduction	Игнорирование снижения физического урона
+Ignore resistances	Игнорирование сопротивлений
+Immune to Curses	Иммунитет к проклятиям
+Impale Additional Hits	Дополнительные удары по Проколу
+Impale Overwhelm	Подавление Прокола
+Inc Attack Damage	Увеличение урона атак
+Inc Attack Speed	Повышение скорости атаки
+Inc Cold Damage	Увеличение урона от холода
+Inc Corpse Life	Увеличение здоровья трупов
+Inc Crit Strike Chance	Увеличение шанса критического удара
+Inc Crit Strike Mult	Увеличение множителя критического удара
+Inc Evasion while Focused	Увеличение уклонения при фокусе
+Inc Fire Damage	Увеличение урона от огня
+Inc Lightning Damage	Увеличение урона от молнии
+Inc Maximum Power Charges	Увеличение максимума зарядов энергии
+Inc Movement Speed	Повышение скорости передвижения
+Inc Phys Damage	Увеличение физического урона
+Inc. Critical Strike Chance	Увеличение шанса критического удара
+Inc. Damage	Увеличение урона
+Inflict Cold Exposureon Hit	Восприимчивость к холоду при ударе
+Inflict Withered	Наложение Истощения
+Intelligence and Quality	Интеллект и качество
+Intimidate	Устрашение
+Intimidate On Hit	Устрашение при ударе
+Large Ring	Большое кольцо
+Less souls	Меньше душ
+Level of Socketed Support Gems	Уровень вставленных камней поддержки
+Life + Mana Regen	Здоровье + регенерация маны
+Life And ES Recovery Rate	Скорость восстановления здоровья и ЭЩ
+Life Gain Per Hit	Здоровье за каждое попадание
+Life Recovery From Flasks	Восстановление здоровья от флаконов
+Life Regen per Zombie	Регенерация здоровья за каждого зомби
+Life and Mana Regen	Регенерация здоровья и маны
+Life as Extra Armour	Здоровье как дополнительная броня
+Life on Kill	Здоровье за убийство
+Lightning	Молния
+Lightning Damage ES Leech	Похищение ЭЩ от урона от молнии
+Lightning Damage Mana Leech	Похищение маны от урона от молнии
+Lightning Leech	Похищение урона от молнии
+Lightning as Chaos	Молния как хаос
+Lightning taken as Cold	Урон от молнии становится уроном от холода
+Lightning taken as Fire	Урон от молнии становится уроном от огня
+Lucky Damage	Удачный урон
+Maim	Увечье
+Mana + Life Regen	Мана + регенерация здоровья
+Mana Added As ES	Мана как ЭЩ
+Mana Cost + Reservation	Стоимость маны + резервирование
+Mana Recovery Rate	Скорость восстановления маны
+Mana Regen per Spectre	Регенерация маны за каждого призрака
+Mana and Life Regen	Регенерация маны и здоровья
+Mana on Kill	Мана за убийство
+Massive Ring (Uber)	Огромное кольцо (убер)
+Maven	Мейвен
+Max Resistance	Максимум сопротивления
+Maximum Block Chance	Максимальный шанс блока
+Maximum Chaos Resistance	Максимум сопротивления хаосу
+Maximum Cold Resist	Максимум сопротивления холоду
+Maximum ES Per Second To Maximum ES Leech Rate	Максимум ЭЩ в секунду к скорости похищения ЭЩ
+Maximum Ele Resistance	Максимум сопротивления стихиям
+Maximum Ele Resistances	Максимум сопротивлений стихиям
+Maximum Endurance Charges	Максимум зарядов выносливости
+Maximum Fire Resist	Максимум сопротивления огню
+Maximum Frenzy Charges	Максимум зарядов ярости
+Maximum Life Increase Percent	Увеличение максимума здоровья
+Maximum Mana Increase Percent	Увеличение максимума маны
+Maximum Number of Spectres	Максимум призраков
+Maximum Power Charges	Максимум зарядов энергии
+Maximum Spectres	Максимум призраков
+Maximum Spell Block Chance	Максимальный шанс блока чар
+Maximum number of Raised Zombies	Максимум воскрешённых зомби
+Medium Ring	Среднее кольцо
+Min Endurance Charge	Мин. заряд выносливости
+Min Frenzy Charge	Мин. заряд ярости
+Min Power Charge	Мин. заряд энергии
+Mind Transfiguration	Преображение разума
+Mind over Matter	Разум над материей
+Mine Laying Speed	Скорость установки мин
+Minimum Charges	Минимум зарядов
+Minimum Endurance Charges	Минимум зарядов выносливости
+Minimum Frenzy Charges	Минимум зарядов ярости
+Minimum Power Charges	Минимум зарядов энергии
+Minion Attack Speed affects you	Скорость атаки приспешников влияет на вас
+Minion Cast Speed affects you	Скорость сотворения чар приспешников влияет на вас
+Minion Crit Multi	Множитель крита приспешников
+Minion Damage affects you	Урон приспешников влияет на вас
+Minion Damage over Time Multiplier	Множитель периодического урона приспешников
+Minion Damage per Spectre	Урон приспешников за каждого призрака
+More Damage	Больше урона
+Movement Speed	Скорость передвижения
+Movement Speed during Flask Effect	Скорость передвижения при действии флакона
+Movement Speed/Stun Avoidance	Скорость передвижения / избегание оглушения
+Murderous	Убийственный
+Nearby Enemies Are Intimidated	Ближайшие враги устрашены
+Nearby Enemies Are Unnerved	Ближайшие враги обескуражены
+No Enemy Pen	Враги не пробивают сопротивления
+No Monster Suppress	Монстры не подавляют
+On Kill	При убийстве
+One Abyssal Socket	Одно гнездо бездны
+One Modifier remaining	Остаётся одно свойство
+Onslaught	Боевой раж
+Percent Life Regen	Регенерация здоровья в процентах
+Percentage All Attributes	Все характеристики в процентах
+Percentage Dexterity	Ловкость в процентах
+Percentage Intelligence	Интеллект в процентах
+Percentage Strength	Сила в процентах
+Phys Added As Each Element	Физический урон добавляется как урон от каждой стихии
+Phys Added As Fire	Физический урон добавляется как урон от огня
+Phys Added As Lightning	Физический урон добавляется как урон от молнии
+Phys Converted To Cold	Физический урон преобразуется в урон от холода
+Phys Converted To Fire	Физический урон преобразуется в урон от огня
+Phys Converted To Lightning	Физический урон преобразуется в урон от молнии
+Phys Damage Add As Cold	Физический урон добавляется как урон от холода
+Phys Damage Add As Fire	Физический урон добавляется как урон от огня
+Phys Damage Add As Lightning	Физический урон добавляется как урон от молнии
+Phys Damage Convert To Cold	Физический урон преобразуется в урон от холода
+Phys Damage Convert To Fire	Физический урон преобразуется в урон от огня
+Phys Damage Convert To Lightning	Физический урон преобразуется в урон от молнии
+Phys Damage Prevented As ES Regen	Предотвращённый физический урон как регенерация ЭЩ
+Phys Damage Reduction	Снижение физического урона
+Phys Damage Taken As Cold	Физический урон становится уроном от холода
+Phys Damage Taken As Fire Percent	Физический урон становится уроном от огня
+Phys Damage Taken As Lightning Percent	Физический урон становится уроном от молнии
+Phys ES Leech	Похищение ЭЩ от физического урона
+Phys Reflect Immune	Иммунитет к отражению физического урона
+Phys. Damage Red.	Снижение физ. урона
+Physical Damage Reduction	Снижение физического урона
+Physical Damage Reduction while Focused	Снижение физического урона при фокусе
+Physical Damage as a Random Element	Физический урон как случайная стихия
+Physical Damage can Ignite	Физический урон может поджигать
+Physical Leech	Похищение физического урона
+Power Charge On Hit	Заряд энергии при попадании
+Power Charge on Kill	Заряд энергии при убийстве
+Proj. Speed	Скорость снарядов
+Random Extra Damage	Случайный дополнительный урон
+Random Shrine	Случайный алтарь
+Recover Mana On Skill Use	Восстановление маны при использовании умения
+Red. Extra Damage From Crits	Снижение дополнительного урона от критических ударов
+Red. Mana Cost	Снижение стоимости маны
+Red. Mana Cost Non Channelled	Снижение стоимости маны (без направляемых)
+Red. Reflected Ele Damage	Снижение отражённого урона от стихий
+Red. Reflected Phys Damage	Снижение отражённого физического урона
+Redeemer 2	Избавительница 2
+Redeemer 4	Избавительница 4
+Redeemer 6	Избавительница 6
+Reduced Curse Effect	Снижение эффекта проклятий
+Reduced Extra Damage from Crits	Снижение дополнительного урона от критических ударов
+Reduced Reflected Damage Taken	Снижение получаемого отражённого урона
+Reflect Immune	Иммунитет к отражению
+Regain Souls	Возврат душ
+Regen. Life	Регенерация здоровья
+Regenerate Life Over 1 Second	Восстановление здоровья за 1 секунду
+Replenishing	Пополнение
+Rhoa	Рога
+Ruby Flask Effect	Эффект рубинового флакона
+Sapphire Flask Effect	Эффект сапфирового флакона
+Topaz Flask Effect	Эффект топазового флакона
+Searching	Поиск
+Searing Exarch	Пламенный экзарх
+Sentinel Damage	Урон стража
+Shaper 2	Кудесник 2
+Shaper 4	Кудесник 4
+Shaper 6	Кудесник 6
+Shocked Ground Immune	Иммунитет к заряженной земле
+Skill Cost	Стоимость умения
+Skill Effect Duration	Длительность эффекта умения
+Skill Gem Levels	Уровни камней умений
+Skill Gem Quality	Качество камней умений
+Skill Reservation	Резервирование умения
+Skill Reservationwatcher	Резервирование умения
+Small Ring	Малое кольцо
+Snake	Змея
+Soul Gain Prevention Duration	Длительность запрета получения душ
+Soul Transfiguration	Преображение души
+Spectre Additional Projectiles	Дополнительные снаряды призраков
+Spectre Flat Crit	Фиксированный шанс крита призраков
+Spectre Increased AoE	Увеличение области действия призраков
+Spectre Max Resistances	Максимум сопротивлений призраков
+Speed per Raging Spirit	Скорость за каждого неистового духа
+Spell Damage per Skeleton	Урон чар за каждого скелета
+Spell Suppression	Подавление чар
+Splits	Разделение
+Strength and Dexterity	Сила и ловкость
+Strength and Intelligence	Сила и интеллект
+Strength and Quality	Сила и качество
+Take Phys As Cold	Получаемый физический урон как урон от холода
+Take Phys As Fire	Получаемый физический урон как урон от огня
+Take Phys As Ice	Получаемый физический урон как урон от холода
+Take Phys As Lightning	Получаемый физический урон как урон от молнии
+Take no Crit Damage if Recharge	Нет урона от критических ударов при перезарядке
+Take no Extra Crit Damage	Нет дополнительного урона от критических ударов
+The Eater of Worlds	Пожиратель миров
+Three Abyssal Sockets	Три гнезда бездны
+Triple Damage	Тройной урон
+Two Abyssal Socket	Два гнезда бездны
+Two Abyssal Sockets	Два гнезда бездны
+Two Modifiers remaining	Остаётся два свойства
+Uber Elder	Убер-Древний
+Unaffected By Conductivity	Невосприимчивость к Проводимости
+Unaffected By Ele Weakness	Невосприимчивость к Уязвимости к стихиям
+Unaffected By Enfeeble	Невосприимчивость к Слабости
+Unaffected By Flammability	Невосприимчивость к Горючести
+Unaffected By Frostbite	Невосприимчивость к Обморожению
+Unaffected By Vulnerability	Невосприимчивость к Беззащитности
+Unaffected by Freeze	Невосприимчивость к заморозке
+Up to Max.	До максимума
+Ursa	Урса
+Utility Flask Charges	Заряды вспомогательных флаконов
+Vaal Pact	Соглашение с ваал
+Very Large Ring	Очень большое кольцо
+Withered Effect	Эффект Истощения
+Your Ailments Deal Damage Faster	Ваши состояния наносят урон быстрее
+Zerphi (Eternal Youth)	Зерфи (Вечная юность)
+Frenzy Charge	Заряд ярости
+Gain Physical As Random Element	Физический урон как случайная стихия
+Gain Arcane Surge	Колдовской выброс
+Additional Projectile Skill	Дополнительный снаряд
+Cold Exposure	Восприимчивость к холоду
+Agony	Агония
+Thunder	Гром
+Ash	Пепел
+Ice	Лёд
+Purity	Спасение
+Power	Заряд энергии
+Frenzy	Заряд ярости
+Endurance	Заряд выносливости
+Everything	Всё
+# --- Источники предметов (PoB, "Source: ..."): фрагменты, которых нет в клиенте
+3 stats	3 свойства
+4 stats	4 свойства
+4 different Grattus family corpses	4 разных трупа из семьи Граттус
+Primordial Fragments obtained from Uber bosses	первобытные фрагменты с убер-боссов
+item parts obtained from Boss	части предметов, полученные с босса
+Double Corrupting Sacrificial Garb	Двойное осквернение: Жертвенное облачение
+Mutewind Mercenary monsters	монстры-наёмники Немого ветра
+Redblade Mercenary monsters	монстры-наёмники Красных сабель
+Renegade Warband monsters	монстры отряда ренегатов
+Brinerot Warband monsters	монстры отряда Морской гнили
+Crucible monsters	монстры лиги Горнило
+Expedition monsters	монстры Экспедиции
+Abyssal Liches	личи Бездны
+Shipping encounters	встречи с грузовыми судами
+Altered/Augmented/Rewritten/Twisted Synthete	Изменённый, Усиленный, Воссозданный и Искажённый синтеты
+Effulgent Blightworm	Светящийся скверночервь
+a Mycotic Blight encounter	грибная зачистка очага Скверны
+Betrayal encounters	встречи Предательства
+Eternal Legion	Вечный легион
+Karui Legion	Легион каруи
+Maraketh Legion	Легион маракетов
+Templar Legion	Легион жрецов
+Fortification Leaders	лидеры укрепления
+Intervention Leaders	лидеры вмешательства
+Research Leaders	лидеры исследований
+Transportation Leaders	лидеры транспортировки
+Safehouses	укрытия
+Moment of Reverence	Момент благоговения
+Moment of Trauma	Момент травмы
+Moment of Loneliness	Момент одиночества
+Uber Incarnation of Dread	Убер-Воплощение ужаса
+Uber Incarnation of Fear	Убер-Воплощение страха
+Uber Incarnation of Neglect	Убер-Воплощение забвения
+Hive Colony	Колония улья
+The Beyond while The Original Scripture is active	Иномирье при активном «Первом писании»
+Mercenary after winning a duel	наёмник после победы в дуэли
+Mercenary duel	дуэль с наёмником
+a Starfall Crater	кратер Звездопада
+Treasure Clam chests	сундуки с жемчужницами
+Viridian Wildwood and Ritual monsters	Диколесье Вириди и монстры Ритуала
+Ritual monsters	монстры Ритуала
+a boss empowered by a Fate that rewards this item	босс, усиленный судьбой, награждающей этим предметом
+the Simulacrum Encounter	Симулякр
+unique Delirium bosses	уникальные боссы Делириума
+Chayula Breach	Разлом Чаюлы
+Esh Breach	Разлом Иш
+Tul Breach	Разлом Тул
+Xoph Breach	Разлом Ксофа
+Uul-Netol Breach	Разлом Уул-Нетол
+Chayula, Who Dreamt	Чаюла, Видевшая сны
+Esh, Forked Thought	Иш, Раздвоенная мысль
+Tul, Creeping Avalanche	Тул, Ползущая лавина
+Xoph, Dark Embers	Ксоф, Тёмные угли
+Uul-Netol, Unburdened Flesh	Уул-Нетол, Освобождённая плоть
+The Lord's Labyrinth	Лабиринт Лорда
+Unrelenting Domain of Timeless Conflict	Неумолимые владения вневременной войны
+Fishing	Рыбалка
+King of The Mists	Хозяин в туманах
+The King in the Mists in the Crux of Nothingness	Хозяин в туманах в Средоточии пустоты
+Kingsmarch Shipping to Ngakanu or Te Onui	Перевозки Кингсмарша в Нгакану или Те Онуи
+Shipping	грузоперевозки
+divination card Cursed Words	гадальная карта «Проклятые слова»
+Experimental Chest	Экспериментальный сундук
+Fireproof Chest	Огнеупорный сундук
+Fortified Casket	Укреплённая шкатулка
+Grove Vessel	Сосуд рощи
+Pools Coffer	Ларец прудов
+Thunder Coffer	Ларец грома
+Ritual Reward	награда Ритуала
+Nameless Ritual, and rarely a regular Ritual	безымянный Ритуал, а изредка и обычный Ритуал
+Ultimatum encounters	встречи Ультиматума
+a Curio Display	витрина раритетов
+a Grand Heist	Большое Ограбление
+Vaal Aspect Combination	Комбинация Аспектов ваал
+# --- Боссы из списка боссов вкладки "Конфигурация" (внутренние ключи PoB): клиентские названия
+BlackStar	Чёрное солнце
+InfiniteHunger	Неутолимый голод
+Minotaur	Минотавр
+Chimera	Химера
+Enslaver	Поработитель
+Eradicator	Искоренитель
+Constrictor	Угнетатель
+Purifier	Искупитель
+AlHezmin	Аль-Хезмин
+EaterOfWorlds	Пожиратель миров
+SearingExarch	Пламенный экзарх
+All Relics	Все реликвии
+# --- Названия уникальных предметов, совпадающие с названиями из других таблиц клиента (ключ title:<англ.>)
+title:Wildfire	Степной пожар

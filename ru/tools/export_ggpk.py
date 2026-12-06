@@ -150,7 +150,7 @@ def split_paragraph(en, ru):
 	# Короткие строки в общий словарь не берём, кроме последней строки абзаца ("I am not.")
 	last = len(enLines) - 1
 	return [(e.strip(), r.strip()) for k, (e, r) in enumerate(zip(enLines, ruLines))
-		if r.strip() and ((len(e.strip()) >= 12 and " " in e.strip()) or (k == last and len(e.strip()) >= 5))]
+		if r.strip() and ((len(e.strip()) >= 12 and " " in e.strip()) or (k == last and len(e.strip()) >= 5) or (len(e.strip()) >= 5 and e.strip().endswith(chr(34))))]
 
 
 def build_names(ruTables, spec):
@@ -259,6 +259,9 @@ def parse_stat_files(statFiles):
 				text = escape_ggg(m.group(3)).replace("\\n", "\n")
 				# Опечатки клиента в русских описаниях: "\" или "\m" вместо "\n" перед новой фразой
 				text = re.sub(r"\\m?(?=[А-ЯЁ])", "\n", text)
+				# Опечатки клиента: слитные слова и "в течении" вместо "в течение" перед числом
+				text = text.replace("Ударыусиленными предметами", "Удары усиленными умениями")
+				text = re.sub(r"в течении (?=\{|\d)", "в течение ", text)
 				cur[lang].append((limits, text, m.group(4)))
 
 	for name in sorted(statFiles):
@@ -449,31 +452,38 @@ def build_context(spec):
 		ru = read_dat(GGPK_DIR / "data" / "russian" / f"{name}.datc64", cols)
 		return en, ru
 
-	node, byName = {}, defaultdict(Counter)
+	node, byName, byKey = {}, defaultdict(Counter), {}
 	en, ru = table("passiveskills", ("PassiveSkillNodeId",))
-	for nid, e, r in zip(en["PassiveSkillNodeId"], en["Name"], ru["Name"]):
+	for key, nid, e, r in zip(en["Id"], en["PassiveSkillNodeId"], en["Name"], ru["Name"]):
 		e, r = clean_markup(e).strip(), clean_markup(r).strip()
 		if nid and e and r and e != r and re.search("[А-Яа-яЁё]", r):
 			node[nid] = (e, r)
 			byName[e][r] += 1
+		if key and e and r and re.search("[А-Яа-яЁё]", r):
+			byKey[key] = (e, r)
 	# Узлы без id в таблице (малые узлы кластерных самоцветов, Легион): самое частое русское название
 	en, ru = table("alternatepassiveskills")
-	for e, r in zip(en["Name"], ru["Name"]):
+	for key, e, r in zip(en["Id"], en["Name"], ru["Name"]):
 		e, r = clean_markup(e).strip(), clean_markup(r).strip()
 		if e and r and e != r and re.search("[А-Яа-яЁё]", r):
 			byName[e][r] += 1
+		if key and e and r and re.search("[А-Яа-яЁё]", r):
+			byKey[key] = (e, r)
 	affix = defaultdict(Counter)
 	en, ru = table("mods", ("GenerationType",))
-	for gen, e, r in zip(en["GenerationType"], en["Name"], ru["Name"]):
+	modRows = []
+	for mid, gen, e, r in zip(en["Id"], en["GenerationType"], en["Name"], ru["Name"]):
 		e, r = clean_markup(e).strip(), clean_markup(r).strip()
-		if gen in (1, 2) and e and r and e != r and re.search("[А-Яа-яЁё]", r):
-			affix[e][r] += 1
+		if e and r and e != r and re.search("[А-Яа-яЁё]", r):
+			modRows.append((mid, e, r))
+			if gen in (1, 2):
+				affix[e][r] += 1
 	# Названия камней по id: в PoB название часто совпадает с другим термином ("Berserk", "Blight")
 	gem = {}
 	en, ru = table("baseitemtypes")
 	for gid, r in zip(en["Id"], ru["Name"]):
 		r = clean_markup(r).strip()
-		if gid.startswith("Metadata/Items/Gems/SkillGem") and r and re.search("[А-Яа-яЁё]", r):
+		if gid.startswith("Metadata/Items/Gems/") and r and re.search("[А-Яа-яЁё]", r):
 			gem[gid] = r
 	tag = {}
 	en, ru = table("gemtags")
@@ -481,15 +491,21 @@ def build_context(spec):
 		e, r = clean_markup(e).strip(), clean_markup(r).strip()
 		if e and r and e != r and re.search("[А-Яа-яЁё]", r):
 			tag[e] = r
-	return {"node": node, "nodeByName": {e: c.most_common(1)[0][0] for e, c in byName.items()}, "gem": gem, "affix": {e: c.most_common(1)[0][0] for e, c in affix.items()}, "tag": tag}
+	# Приставки/суффиксы с названием, отличным от самого частого русского ("of Haste" у разных свойств)
+	affixById = {mid: r for mid, e, r in modRows if e not in affix or r != affix[e].most_common(1)[0][0]}
+	return {"affixById": affixById, "node": node, "nodeByName": {e: c.most_common(1)[0][0] for e, c in byName.items()}, "nodeByKey": byKey, "gem": gem, "affix": {e: c.most_common(1)[0][0] for e, c in affix.items()}, "tag": tag}
 
 
 def write_context(ctx):
 	out = ["-- Сгенерировано ru/tools/export_ggpk.py из файлов клиента, не редактировать вручную",
 		"-- node: id узла древа -> {английское, русское название}; gem: id камня -> название; affix: приставка/суффикс предмета; tag: тег камня",
-		"local t = { node = {}, nodeByName = {}, gem = {}, affix = {}, tag = {} }"]
+		"local t = { node = {}, nodeByName = {}, nodeByKey = {}, affixById = {}, gem = {}, affix = {}, tag = {} }"]
 	for nid in sorted(ctx["node"]):
 		out.append(f"t.node[{nid}]={{{lua_str(ctx['node'][nid][0])},{lua_str(ctx['node'][nid][1])}}}")
+	for e in sorted(ctx["nodeByKey"]):
+		out.append(f"t.nodeByKey[{lua_str(e)}]={{{lua_str(ctx['nodeByKey'][e][0])},{lua_str(ctx['nodeByKey'][e][1])}}}")
+	for mid in sorted(ctx["affixById"]):
+		out.append(f"t.affixById[{lua_str(mid)}]={lua_str(ctx['affixById'][mid])}")
 	for kind in ("nodeByName", "gem", "affix", "tag"):
 		for e in sorted(ctx[kind]):
 			out.append(f"t.{kind}[{lua_str(e)}]={lua_str(ctx[kind][e])}")

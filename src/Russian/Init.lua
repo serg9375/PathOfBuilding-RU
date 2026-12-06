@@ -60,6 +60,12 @@ local names = loadData("Names")
 local statDescriptions = loadData("StatDescriptions")
 -- Контекстные названия: у узлов древа, аффиксов и тегов камней свой перевод одного английского слова
 local context = loadData("Context")
+context.nodeByKey = context.nodeByKey or { }
+context.affixById = context.affixById or { }
+-- Строки узлов, у которых клиентская формулировка зависит от узла (ключ: id узла, строковый id или "e"..id эффекта мастерства)
+local nodeText = loadData("NodeText")
+-- Исправления строк, где перевод по шаблону клиента ошибочен (числа как # в порядке следования)
+local statFixes = loadData("StatFixes")
 context.node, context.nodeByName, context.gem, context.affix, context.tag = context.node or { }, context.nodeByName or { }, context.gem or { }, context.affix or { }, context.tag or { }
 
 -- ============================================================ описания статов
@@ -135,7 +141,7 @@ local function negateValues(values)
 	return out
 end
 
-local function formatTemplate(template, shown)
+local function formatTemplate(template, shown, noPlus)
 	local auto = 0
 	return (s_gsub(template, "{(%d*):?([^}]*)}", function(index, fmt)
 		local statIndex = tonumber(index)
@@ -147,8 +153,10 @@ local function formatTemplate(template, shown)
 		if not token then
 			return "{" .. index .. "}"
 		end
+		local hadPlus = token:sub(1, 1) == "+"
 		token = token:gsub("^%+", "")
-		if fmt == "+d" and not token:match("^%-") then
+		-- Знак "+" ставим, если его показывает шаблон; английская строка без "+" ("up to 1 Target") - без знака
+		if fmt == "+d" and not token:match("^%-") and (hadPlus or not (noPlus and noPlus[statIndex])) then
 			token = "+" .. token
 		end
 		return token
@@ -224,7 +232,7 @@ local function translateStat(text)
 			local score = (literalsMatch(candidate, tokens) and 100 or 0)
 				+ (candidate.pv == nil and 10 or (candidate.pv == prevKey and 20 or 0))
 				+ (plusMatches(candidate, tokens) and 1 or 0)
-				- (candidate.r[1] and candidate.r[1].t == "" and 50 or 0)
+				- (candidate.r[1] and candidate.r[1].t == "" and not (candidate.pv and candidate.pv == prevKey) and 50 or 0)
 			if score > bestScore then
 				variant, bestScore = candidate, score
 			end
@@ -284,7 +292,50 @@ local function translateStat(text)
 				shown[index] = literals[order]
 			end
 		end
-		return formatTemplate(line.t, shown)
+		local template = line.t
+		-- Литерал клиентского шаблона не совпал с числом PoB (клиент 3.30 и данные PoB расходятся:
+		-- "Level 25" против "Level 20"): в русском тексте число стоит цифрами, меняем на число PoB
+		for slot, statIndex in ipairs(variant.s) do
+			if type(statIndex) == "string" and tokens[slot] and tonumber(statIndex) ~= tokenValue(tokens[slot]) then
+				local token = s_gsub(tokens[slot], "^%+", "")
+				if s_find(template, "-" .. statIndex, 1, true) then
+					token = s_gsub(token, "^%-", "")
+				end
+				template = s_gsub(template, "()%f[%d]" .. s_gsub(statIndex, "%p", "%%%0") .. "%f[%D]", function(pos)
+					local before = pos > 1 and s_sub(template, pos - 1, pos - 1) or ""
+					if before == "{" or before == ":" then
+						return nil
+					end
+					return token
+				end)
+			end
+		end
+		-- Русский вариант без {n}, хотя в английской строке число есть ("+3 Prefix Modifiers allowed"):
+		-- в клиентском тексте число потеряно, возвращаем его
+		if template ~= "" and not s_find(template, "{%d*[:}]") then
+			for slot, statIndex in ipairs(variant.s) do
+				if type(statIndex) == "number" and tokens[slot] and not s_find(template, "%f[%d]" .. s_gsub(tokens[slot], "^[%+%-]", "") .. "%f[%D]") then
+					template = tokens[slot] .. " " .. template
+					break
+				end
+			end
+		end
+		local noPlus = { }
+		for slot, statIndex in ipairs(variant.s) do
+			if type(statIndex) == "number" and tokens[slot] and tokens[slot]:match("^%d+%.?%d*$") then
+				noPlus[statIndex] = true
+			end
+		end
+		local out = formatTemplate(template, shown, noPlus)
+		-- Перенос строки внутри русского текста допустим, только если под ним есть пустые строки
+		-- (первая строка многострочного стата): иначе вторая строка наезжает на следующую
+		if not s_find(text, "\n", 1, true) and s_find(out, "\n", 1, true) then
+			local _, breaks = s_gsub(out, "\n", "")
+			if not (variant.i == 1 and breaks <= variant.n - 1) then
+				out = s_gsub(out, "\n", " ")
+			end
+		end
+		return out
 	end
 end
 
@@ -296,7 +347,7 @@ local pluralNouns = { }
 for _, forms in ipairs({
 	{ "врагов", "врага", "врага" }, { "целей", "цели", "цель" }, { "снарядов", "снаряда", "снаряд" },
 	{ "зарядов", "заряда", "заряд" }, { "ударов", "удара", "удар" }, { "приспешников", "приспешника", "приспешника" },
-	{ "тотемов", "тотема", "тотем" }, { "ловушек", "ловушки", "ловушку" },
+	{ "тотемов", "тотема", "тотем" }, { "ловушек", "ловушки", "ловушку" }, { "вариантов", "варианта", "вариант" },
 }) do
 	for _, form in ipairs(forms) do
 		pluralNouns[form] = forms
@@ -306,6 +357,7 @@ end
 local secondsGenitive = {
 	["течение"] = true, ["течении"] = true, ["после"] = true, ["более"] = true, ["менее"] = true, ["дольше"] = true,
 	["меньше"] = true, ["свыше"] = true, ["до"] = true, ["от"] = true, ["без"] = true, ["около"] = true,
+	["минимум"] = true, ["максимум"] = true, ["старше"] = true, ["младше"] = true, ["каждые"] = false,
 }
 local secondsAccusative = { ["на"] = true, ["за"] = true, ["каждую"] = true, ["в"] = true, ["через"] = true, ["спустя"] = true }
 
@@ -327,16 +379,29 @@ local function fixPlurals(text)
 	end
 	return (s_gsub(text, "()(%d+) ([\208\209][\128-\191\208\209]*)", function(pos, digits, word)
 		local before = pos > 1 and s_sub(text, pos - 1, pos - 1) or ""
-		if before:match("[%d%.,%-%(+/]") or #digits > 6 then
+		-- Знак перед числом ("+2 целей") не мешает; "1-2" (диапазон), "(3" и "1,5" - мешают
+		if before:match("[%d%.,%(/]") or #digits > 6 or (before == "-" and s_sub(text, pos - 2, pos - 2):match("[%d%)]")) then
 			return nil
 		end
 		local prevWord = s_sub(text, 1, pos - 2):match("([\208\209][\128-\191\208\209]*)%s*$")
 		local n = tonumber(digits)
 		local index = pluralIndex(n)
 		if prevWord == "из" then
+			-- После "из" - родительный падеж: "из 21 заряда", "из 24 зарядов"
+			local genitive = pluralNouns[word]
+			if genitive and not word:match("^секунд") then
+				local target = index == 3 and genitive[2] or genitive[1]
+				if word ~= target and s_sub(text, pos + #digits + 1 + #word, pos + #digits + 1 + #word) ~= "(" then
+					return digits .. " " .. target
+				end
+			end
 			return nil
 		end
 		if word:match("^секунд") then
+			-- "4 секунд (-ы)": клиентская запись обеих форм, не трогаем
+			if s_sub(text, pos + #digits + 1 + #word):match("^%s*%(") then
+				return nil
+			end
 			-- Правим только заведомые ошибки: "1 секунд", "2 секунда", "5 секунды" (падеж по контексту)
 			if index == 3 and word == "секунд" then
 				return digits .. " " .. (secondsGenitive[prevWord] and "секунды" or (secondsAccusative[prevWord] and "секунду" or "секунда"))
@@ -470,7 +535,8 @@ local function skillName(name)
 end
 
 -- Тексты данных PoB, которых нет в клиенте: источники предметов, варианты уникальных предметов
-local sourceConnectors = { { " or ", " или " }, { " and ", " и " }, { " in ", " в " }, { " during ", " во время " } }
+local variantAtoms = loadData("Variants")
+local sourceConnectors = { { " or ", " или " }, { " and ", " и " }, { " in ", " (", ")" }, { " during ", " (во время: ", ")" } }
 local sourceParens = { ["Uber"] = "Убер", ["Uber Uber"] = "Убер-убер" }
 
 local leagueNames = {
@@ -481,20 +547,32 @@ local leagueNames = {
 
 local translateSourceText
 translateSourceText = function(text)
-	local ru = lookup(text)
+	local ru = variantAtoms[text] or lookup(text)
 	if ru then
 		return ru
+	end
+	local fromWhat = text:match("^from (.+)$") or text:match("^in (.+)$")
+	if fromWhat then
+		return translateSourceText(fromWhat)
+	end
+	-- Артикль английской фразы ("a Curio Display"): в русском тексте не нужен
+	local bare = text:match("^[Aa]n? (.+)$") or text:match("^[Tt]he (.+)$")
+	if bare then
+		ru = lookup(bare)
+		if ru then
+			return ru
+		end
 	end
 	local base, paren = text:match("^(.-)%s*(%b())$")
 	if base and base ~= "" then
 		local inner = paren:sub(2, -2)
-		local ruInner = sourceParens[inner] or lookup(inner) or inner:gsub("^Level ", "Уровень ")
+		local ruInner = sourceParens[inner] or variantAtoms[inner] or lookup(inner) or inner:gsub("^Level ", "Уровень ")
 		return translateSourceText(base) .. " (" .. ruInner .. ")"
 	end
 	for _, connector in ipairs(sourceConnectors) do
 		local from, to = s_find(text, connector[1], 1, true)
 		if from then
-			return translateSourceText(s_sub(text, 1, from - 1)) .. connector[2] .. translateSourceText(s_sub(text, to + 1))
+			return translateSourceText(s_sub(text, 1, from - 1)) .. connector[2] .. translateSourceText(s_sub(text, to + 1)) .. (connector[3] or "")
 		end
 	end
 	return text
@@ -506,9 +584,92 @@ local function sourceRule(pattern, label)
 	end }
 end
 
+local function pluralIndexOf(n) return pluralIndex(n) end
+
 -- Названия вариантов предметов ("Pre 3.25.0", "Boots / Hallow", "(Witch) Heart of Destruction", "X (Low Level)")
+local variantText
+-- Разбор названия варианта из частей: "Pre 3.25.0", "(Current)", "Skill: свойство", "Endurance - свойство".
+-- Возвращает nil, если часть не удалось перевести
+variantText = function(text, depth)
+	depth = depth or 0
+	if text == "" or depth > 6 then
+		return nil
+	end
+	local atom = variantAtoms[text]
+	if atom then
+		return atom
+	end
+	local rest, version = text:match("^(.-)%s*%(Pre ([%d%.]+)%)$")
+	if rest and rest ~= "" then
+		local ru = variantText(rest, depth + 1)
+		return ru and (ru .. " (до " .. version .. ")")
+	end
+	rest = text:match("^(.-)%s*%(Current%)$")
+	if rest and rest ~= "" then
+		local ru = variantText(rest, depth + 1)
+		return ru and (ru .. " (текущая)")
+	end
+	version = text:match("^Pre%.?%s?([%d%.]+)$")
+	if version then
+		return "До " .. version
+	end
+	version, rest = text:match("^Pre%.?%s?([%d%.]+)%s+%((.+)%)$")
+	if version then
+		local ru = variantText(rest, depth + 1)
+		return ru and ("До " .. version .. " (" .. ru .. ")")
+	end
+	version, rest = text:match("^Pre%.?%s?([%d%.]+)%s+(.+)$")
+	if version then
+		local ru = variantText(rest, depth + 1)
+		return ru and ("До " .. version .. ": " .. ru)
+	end
+	rest, version = text:match("^(.-) Pre ([%d%.]+)$")
+	if rest and rest ~= "" then
+		local ru = variantText(rest, depth + 1)
+		return ru and (ru .. " (до " .. version .. ")")
+	end
+	if text == "Current" then
+		return "Текущая"
+	end
+	rest = text:match("^(.-) Current$")
+	if rest and rest ~= "" then
+		local ru = variantText(rest, depth + 1)
+		return ru and (ru .. " (текущая)")
+	end
+	rest = text:match("^Current %- (.+)$")
+	if rest then
+		local ru = variantText(rest, depth + 1)
+		return ru and ("Текущая - " .. ru)
+	end
+	rest = text:match("^Current %((.+)%)$")
+	if rest then
+		local ru = variantText(rest, depth + 1)
+		return ru and ("Текущая (" .. ru .. ")")
+	end
+	local left, right = text:match("^(.-): (.+)$")
+	if not left then
+		left, right = text:match("^(.-) %- (.+)$")
+	end
+	if left and left ~= "" then
+		local ruLeft = variantAtoms[left] or skillName(left) or lookup(left)
+		local ruRight = variantText(right, depth + 1)
+		return ruLeft and ruRight and (ruLeft .. ": " .. ruRight)
+	end
+	rest = text:match("^(.-) %(Low Level%)$")
+	if rest then
+		local ru = variantText(rest, depth + 1)
+		return ru and (ru .. " (низкий уровень)")
+	end
+	rest = text:match("^(.-) %(High Level%)$")
+	if rest then
+		local ru = variantText(rest, depth + 1)
+		return ru and (ru .. " (высокий уровень)")
+	end
+	return skillName(text)
+end
+
 local function translateVariantPart(text)
-	return lookup(text) or skillName(text) or text
+	return variantText(text) or lookup(text) or skillName(text) or text
 end
 
 -- Строки модов, собираемые из шаблона и названия умения (в клиенте название подставляется
@@ -563,6 +724,19 @@ local compositeRules = {
 	end },
 	{ "^Use Vaal Orb on (.+)$", function(item)
 		return "Использовать «" .. (lookup("Vaal Orb") or "Vaal Orb") .. "» на " .. translateSourceText(item)
+	end },
+	-- Заголовок уникального предмета со многими вариантами: "Variant: Current (3 variants)"
+	{ "^Variant: (.+) %((%d+) variants%)$", function(name, count)
+		local n = tonumber(count)
+		local noun = ({ "вариантов", "варианта", "вариант" })[pluralIndexOf(n)]
+		return "Вариант: " .. translateVariantPart(name) .. " (" .. count .. " " .. noun .. ")"
+	end },
+	{ "^Variants: (.+)$", function(list)
+		local out = { }
+		for part in (list .. ", "):gmatch("(.-), ") do
+			t_insert(out, translateVariantPart(part))
+		end
+		return "Варианты: " .. t_concat(out, ", ")
 	end },
 	{ "^Pre ([%d%.]+)$", function(version)
 		return "До " .. version
@@ -629,6 +803,31 @@ local compositeRules = {
 	{ "^Grants Summon (.+)$", function(gem)
 		local ru = names["Summon " .. gem] or names[gem]
 		return ru and ("Дарует умение " .. ru)
+	end },
+	-- Описание восстановления флакона в статистике предмета: "Life recovered: 1096 (500 instantly, plus 596 over 2.69s)"
+	{ "^(%a[%a ]*) recovered: (.+)$", function(what, value)
+		local ruWhat = ({ ["Life"] = "здоровья", ["Mana"] = "маны", ["Energy Shield"] = "энергетического щита" })[what]
+		if not ruWhat then
+			return nil
+		end
+		value = s_gsub(value, " instantly", " мгновенно")
+		value = s_gsub(value, ", plus ", ", плюс ")
+		value = s_gsub(value, ", and an additional ", ", и ещё ")
+		value = s_gsub(value, " over subsequent ", " за последующие ")
+		value = s_gsub(value, " over ", " за ")
+		value = s_gsub(value, "(%d)s([%),]?)", "%1 с%2")
+		value = s_gsub(value, "(%d)s$", "%1 с")
+		return "Восстановлено " .. ruWhat .. ": " .. value
+	end },
+	-- Источники качества камня в подсказке: "+10% Quality from Item"
+	{ "^([%+%-]%d+)%% Quality from (.+)$", function(num, source)
+		local ruSource = ({ ["Item"] = "предмета", ["Global Modifiers"] = "глобальных свойств", ["Supports"] = "камней поддержки",
+			["Socket Colour"] = "цвета гнезда" })[source]
+		return ruSource and (num .. "% качества от " .. ruSource)
+	end },
+	-- Названия вариантов предметов целиком (последним: срабатывает, только если переведены все части)
+	{ "^(.+)$", function(text)
+		return variantText(text)
 	end },
 }
 
@@ -804,12 +1003,51 @@ local function translateComposite(body)
 end
 
 -- Перевод фрагмента без пробелов по краям и без цветовых кодов; nil, если не нашли
+-- Названия камней (заполняет RegisterGemNames)
+local gemNameSet = { }
+-- Название из таблиц клиента до подмены названием камня (у уникального предмета и камня бывают одинаковые английские названия)
+local titleNames = { }
 local baseLookup
 baseLookup = function(body)
 	if body == "" or not body:match("%a") then
 		return nil
 	end
-	local result = uiStrings[body]
+	-- "Left ring slot: <свойство>": у части свойств клиентского перевода нет, а подпись переводится вразнобой
+	local slot, slotRest = body:match("^(%a+) ring slot: (.+)$")
+	if slot == "Left" or slot == "Right" then
+		local bare, tail = slotRest:match("^(.-) (%(Not supported in PoB yet%))$")
+		local ruRest = lookup(bare or slotRest)
+		if ruRest and s_find(ruRest, "[\208\209]") then
+			return (slot == "Left" and "Кольцо в левом слоте: " or "Кольцо в правом слоте: ") .. ruRest .. (tail and (" " .. (uiStrings[tail] or tail)) or "")
+		end
+	end
+	-- "[RESTRICTED]": клиентские тексты хранят такие слова без скобок
+	if body:find("%[[^%]]+%]") then
+		local plain = s_gsub(body, "[%[%]]", "")
+		local ru = plain ~= body and baseLookup(plain)
+		if ru then
+			return ru
+		end
+	end
+	if next(statFixes) then
+		local key, tokens = normalizeNumbers(body)
+		local fix = statFixes[key]
+		if fix then
+			local index = 0
+			return (s_gsub(fix, "#", function()
+				index = index + 1
+				return tokens[index] or "#"
+			end))
+		end
+	end
+	-- Название камня: одно слово ("Anger", "Life Leech") бывает и названием стата/подписи, но камень точнее
+	local result
+	if russian.titleMode then
+		-- Заголовок предмета: имя уникального предмета важнее одноимённого камня или стата
+		result = variantAtoms["title:" .. body] or titleNames[body] or names[body]
+	else
+		result = gemNameSet[body] and names[body] or uiStrings[body]
+	end
 	if not result then
 		-- Описания статов клиента точнее общего словаря: в Names те же английские фразы бывают взяты
 		-- из других таблиц с иной формулировкой ("Chance to Block Spell Damage is doubled")
@@ -842,16 +1080,19 @@ baseLookup = function(body)
 			result = (uiStrings["Exclusive to"] or "Exclusive to") .. ": " .. t_concat(out, ", ")
 		end
 	end
+	if not result and (s_sub(body, 1, 7) == "Variant" or body:match("^%a[%a ]* recovered: ") or body:match("^[%+%-]%d+%% Quality from ")) then
+		result = translateComposite(body)
+	end
 	result = result or templateLookup(body)
 	if not result then
 		-- "Подпись: значение"
 		local label, sep, value = body:match("^(.-)(:%s*)(.*)$")
-		if label and label ~= "" and not s_find(value, "%s%s%s%s%s%s%s%s") then
+		if label and label ~= "" and not s_find(value, "%s%s%s%s%s%s%s%s") and not label:match("^Drops? ") and not label:match("^Opening ") then
 			local trLabel = lookup(label)
 			if trLabel then
 				local trValue = value
 				if value ~= "" then
-					trValue = lookup(value)
+					trValue = lookup(value) or (label == "Source" and variantAtoms[value]) or nil
 					if not trValue and s_find(value, "\n", 1, true) then
 						-- Список строк после подписи ("Usage Tips:\n- ...\n- ...")
 						local out = { }
@@ -874,7 +1115,11 @@ lookup = function(body)
 	local result = baseLookup(body)
 	if result and s_sub(body, 1, 7) == "Affix: " then
 		local name = body:match("^Affix: Tier %d+ %((.+)%)$") or body:match("^Affix: (.+)$")
-		local ruAffix = name and context.affix[name]
+		local override = russian.affixOverride
+		local ruAffix = name and ((override and override.en == name and override.ru) or context.affix[name])
+		if override and override.en == name then
+			russian.statContextUsed = true
+		end
 		local old = ruAffix and baseLookup(name)
 		if old and old ~= ruAffix then
 			local from, to = s_find(result, old, 1, true)
@@ -1005,6 +1250,17 @@ function russian.Translate(text)
 end
 
 translate = russian.Translate
+
+-- Заголовок предмета в подсказке: свой порядок поиска (см. baseLookup), результат не кешируется
+function russian.TranslateTitle(text)
+	local savedCache, savedSize = cache, cacheSize
+	cache, cacheSize = { }, 0
+	russian.titleMode = true
+	local ok, ru = pcall(translate, text)
+	russian.titleMode = false
+	cache, cacheSize = savedCache, savedSize
+	return ok and ru or text
+end
 russian.NormalizeNumbers = normalizeNumbers
 russian.FormatTemplate = formatTemplate
 
@@ -1161,10 +1417,18 @@ function russian.RegisterGemNames()
 	end
 	for id, gem in pairs(data.gems) do
 		local ru = context.gem[id]
+		if not ru and gem.tags and gem.tags.support and gem.gameId then
+			-- Камни поддержки в BaseItemTypes клиента названы SupportGem..., а не SkillGemSupport...
+			ru = context.gem[gem.gameId]
+		end
 		if ru and gem.name then
 			ru = s_gsub(ru, "^Поддержка:%s*", "")
+			if not gemNameSet[gem.name] and names[gem.name] then
+				titleNames[gem.name] = names[gem.name]
+			end
 			names[gem.name] = ru
 			namesFold[foldKey(gem.name)] = ru
+			gemNameSet[gem.name] = true
 		end
 	end
 	cache = { }
@@ -1173,12 +1437,37 @@ end
 
 -- Название узла древа по его id: в клиенте у разных узлов с одним английским названием бывают разные
 -- русские ("Accuracy" - "Точность"/"Меткость"), поэтому общий словарь по тексту не подходит
+-- Малые узлы кластерных самоцветов не хранят ключ умения: находим его по значку и названию
+local clusterKeyByIcon
+local function clusterSkillKey(node)
+	if not clusterKeyByIcon then
+		clusterKeyByIcon = { }
+		for _, jewel in pairs(data and data.clusterJewels and data.clusterJewels.jewels or { }) do
+			for key, skill in pairs(jewel.skills or { }) do
+				clusterKeyByIcon[(skill.icon or "") .. "|" .. (skill.name or "")] = key
+			end
+		end
+	end
+	return clusterKeyByIcon[(node.icon or "") .. "|" .. (node.dn or "")]
+end
+
 function russian.NodeName(id, node)
 	if node and (node.type == "ClassStart" or node.type == "AscendClassStart") then
 		return nil
 	end
+	if node then
+		-- Тату, руны, Легион и кластерные самоцветы: узел подменён, id клиента задан строкой
+		local key = type(node.id) == "string" and node.id or node.ruKey
+		if not key and node.expansionSkill then
+			key = clusterSkillKey(node)
+		end
+		local byKey = key and context.nodeByKey[key]
+		-- Название в таблице клиента должно совпасть с английским названием PoB (у части узлов Легиона клиент их путает)
+		if byKey and byKey[1] == node.dn then
+			return byKey[2]
+		end
+	end
 	local byId = context.node[id]
-	-- Легион и кластерные самоцветы подменяют данные узла: id совпадает, название другое
 	if byId and (not node or byId[1] == node.dn) then
 		return byId[2]
 	end
@@ -1190,11 +1479,52 @@ function russian.NodeNameByEnglish(name)
 	return context.nodeByName[name]
 end
 
+-- Строка узла, у которой клиентская формулировка зависит от узла (nil, если общий перевод подходит)
+function russian.NodeLine(node, text)
+	local prefix, plain = text:match("^(%^x%x%x%x%x%x%x)(.*)$")
+	plain = plain or text
+	local keys = { node.id, node.ruKey }
+	for _, effect in ipairs(node.masteryEffects or { }) do
+		t_insert(keys, "e" .. tostring(effect.effect))
+	end
+	for _, key in pairs(keys) do
+		local ru = nodeText[tostring(key)] and nodeText[tostring(key)][plain]
+		if ru then
+			return (prefix or "") .. ru
+		end
+	end
+end
+
 -- На время вывода названия узла подставляем в node.dn русское название: остальной код PoB ищет узлы
 -- по английскому dn, поэтому возвращаем его сразу после вызова
 function russian.PatchTreeNames()
+	-- ReplaceNode подменяет узел данными тату/Легиона: запоминаем строковый id клиента
+	LoadModule("Classes/PassiveSpec")
+	local specClass = common.classes.PassiveSpec
+	local replaceNode = specClass.ReplaceNode
+	specClass.ReplaceNode = function(self, old, newNode, ...)
+		local ret = replaceNode(self, old, newNode, ...)
+		if type(newNode) == "table" then
+			old.ruKey = type(newNode.id) == "string" and newNode.id or nil
+		end
+		return ret
+	end
 	LoadModule("Classes/PassiveTreeView")
 	local viewClass = common.classes.PassiveTreeView
+	local addNodeTooltip = viewClass.AddNodeTooltip
+	viewClass.AddNodeTooltip = function(self, tooltip, node, ...)
+		local first = #tooltip.lines + 1
+		local ret = addNodeTooltip(self, tooltip, node, ...)
+		if node and tooltip.lines then
+			for i = first, #tooltip.lines do
+				local line = tooltip.lines[i]
+				if line.text then
+					line.text = russian.NodeLine(node, line.text) or line.text
+				end
+			end
+		end
+		return ret
+	end
 	for _, method in ipairs({ "AddNodeName", "AddCompareNodeName" }) do
 		local original = viewClass[method]
 		if original then
@@ -1212,6 +1542,52 @@ function russian.PatchTreeNames()
 				end
 			end
 		end
+	end
+end
+
+-- Название приставки/суффикса зависит от свойства (у "of Haste" в клиенте разные русские названия):
+-- подсказка выбора аффикса знает список свойств (CheckForUpdate), строка "Affix: ..." переводится сразу
+function russian.AffixName(modId, en)
+	return context.affixById[modId] or context.affix[en]
+end
+
+function russian.PatchAffixTooltips()
+	LoadModule("Classes/Tooltip")
+	local tooltipClass = common.classes.Tooltip
+	local checkForUpdate, addLine = tooltipClass.CheckForUpdate, tooltipClass.AddLine
+	local hint
+	tooltipClass.CheckForUpdate = function(self, ...)
+		hint = nil
+		for i = 1, select("#", ...) do
+			local arg = select(i, ...)
+			if type(arg) == "table" and type(arg[1]) == "string" then
+				hint = arg
+			end
+		end
+		return checkForUpdate(self, ...)
+	end
+	tooltipClass.AddLine = function(self, size, text, ...)
+		if hint and type(text) == "string" and s_sub(text, 1, 9) == "^7Affix: " then
+			local name = text:match("^%^7Affix: Tier %d+ %((.+)%)$") or text:match("^%^7Affix: (.+)$")
+			local affixes = main and main.modes and main.modes.BUILD and main.modes.BUILD.itemsTab
+			affixes = affixes and affixes.displayItem and affixes.displayItem.affixes
+			for _, modId in ipairs(hint) do
+				local mod = affixes and affixes[modId]
+				if mod and mod.affix == name and context.affixById[modId] then
+					russian.affixOverride = { en = name, ru = context.affixById[modId] }
+					local ok, ru = pcall(russian.Translate, text)
+					russian.affixOverride = nil
+					if ok then
+						text = ru
+					end
+					break
+				end
+			end
+		end
+		if size and size >= 20 and type(text) == "string" and ... == "FONTIN SC" then
+			text = russian.TranslateTitle(text)
+		end
+		return addLine(self, size, text, ...)
 	end
 end
 
@@ -1273,6 +1649,10 @@ function launch:OnFrame(...)
 		ok, err = pcall(russian.PatchTreeNames)
 		if not ok then
 			ConPrintf("Russian: названия узлов: %s", tostring(err))
+		end
+		ok, err = pcall(russian.PatchAffixTooltips)
+		if not ok then
+			ConPrintf("Russian: названия аффиксов: %s", tostring(err))
 		end
 		if russian.SelfTestItems then
 			local ok, err = pcall(russian.SelfTestItems)

@@ -543,6 +543,7 @@ t["\"May the Blessed Lakishu watch our backs and our wives.\""]="«Святой 
 t["\"May the Blessed Lakishu watch our backs and our wives.\"\n- Legionnaire Battle Blessing"]="«Святой Лакишу, сбереги нас и наших жён».\n- Молитва легионеров перед боем"
 t["\"May the lubbers feel fear in their"]="«Пусть слабаки в страхе держатся за причиндалы,"
 t["\"May the lubbers feel fear in their\nnethers, and may our blades follow.\"\n - Rot-tooth's Rallying Cry"]="«Пусть слабаки в страхе держатся за причиндалы,\nпока мы размахиваем перед ними клинками!»\n  - Воодушевляющий клич Гнилозуба"
+t["\"Meh\""]="'не боись!’"
 t["\"Merchant carvings of the era consistently reported that the Architects could alter the weather in manners terrifying and incomprehensible.\" - Icius Perandus, Antiquities Collection, Trade Record Tablet"]="\"Торговые записи той эпохи постоянно сообщали, что Архитекторы могли изменять погоду пугающими и непонятными способами\". - Иций Перандус, Коллекция древностей, Табличка с торговыми записями"
 t["\"Moon after moon did Berek make fools"]="«Месяц за месяцем Берек дурачил"
 t["\"Moon after moon did Berek make fools\nOf the great and Untamed Three\nUntil malice for a Brother\nSlew the hatred of the Other\nAnd Berek did hunt\nAlone and free.\"\n- Berek and the Untamed"]="«Месяц за месяцем Берек дурачил\nвеликую Троицу Неукротимых,\nпока злость на Брата не затмила\nненависть к Пришлому.\nТогда Берек ушел на охоту,\nодинокий и свободный».\n- Берек и Неукротимые"
@@ -1000,8 +1001,8 @@ t["\"This one? It is NOT for sale. You would sooner pry it from my lifeless hand
 t["\"This thing is not a pet. It is a parasite that feeds on the very will of its host."]="«Он не питомец, он паразит, который питается волей своего хозяина,"
 t["\"This thing is not a pet. It is a parasite that feeds on the very will of its host.\nLike any part of nightmare, it has found a way to make its price... acceptable.\"\n- Malachai the Soulless"]="«Он не питомец, он паразит, который питается волей своего хозяина,\nКак и у других порождений кошмара, его цена… приемлема».\n- Малахай Бездушный"
 t["\"This unassuming rock reportedly fell from the sky a few centuries ago. Sounds impossible,"]="«Если верить книгам, этот непримечательный с виду камень упал с неба"
-t["\"This unassuming rock reportedly fell from the sky a few centuries ago. Sounds impossible,\nbut the men who are guarding it obviously believe the tale, so I do, too.\""]="«Если верить книгам, этот непримечательный с виду камень упал с неба\nпару столетий назад. Охраняющие его люди свято верят в это странное утверждение, поэтому он меня и интересует»."
 end)();(function()
+t["\"This unassuming rock reportedly fell from the sky a few centuries ago. Sounds impossible,\nbut the men who are guarding it obviously believe the tale, so I do, too.\""]="«Если верить книгам, этот непримечательный с виду камень упал с неба\nпару столетий назад. Охраняющие его люди свято верят в это странное утверждение, поэтому он меня и интересует»."
 t["\"This was the first step in some grand design,"]="«Это был первый этап в некоем грандиозном замысле,"
 t["\"This was the first step in some grand design, \nlost to the ages, now ours to decipher.\" \n- Dominus, High Templar"]="«Это был первый этап в некоем грандиозном замысле,\nутраченном в веках; теперь нам предстоит его понять».\n- Владыка, Верховный жрец"
 t["\"This was the proudest moment of my life.\""]="«Это был величайший момент в моей жизни»,"
@@ -2001,8 +2002,8 @@ t[", the Proud"]=", Гордый"
 t[", the Psychopath"]=", Психопатка"
 t[", the Puppet Master"]=", Хозяйка марионеток"
 t[", the Puppeteer"]=", Кукловод"
-t[", the Pure"]=", Непорочная"
 end)();(function()
+t[", the Pure"]=", Непорочная"
 t[", the Purveyor"]=", Поставщик"
 t[", the Quickdraw"]=", Ретивая"
 t[", the Quickshot"]=", Задиристая"
@@ -3002,8 +3003,8 @@ t["A sigil of thaumaturgy graven in granite."]="Волшебный знак, ч�
 t["A sign for Kaom"]="знак для Каома"
 t["A sign of faithlessness through action."]="Этими деяниями мы выражаем своё безверие."
 t["A signal to keep away."]="Он просит не подходить"
-t["A simple exchange. Blood for power."]="Простой обмен. Кровь за власть."
 end)();(function()
+t["A simple exchange. Blood for power."]="Простой обмен. Кровь за власть."
 t["A single act of anger travels countless paths of destruction."]="Один акт гнева проходит сквозь бесчисленные пути разрушения."
 t["A single act of love and defiance"]="Один акт любви и непокорности"
 t["A single act of love and defiance\n may cascade destruction across the cosmos."]="Один акт любви и непокорности\n может повлечь разрушения по всему космосу."
@@ -4003,8 +4004,8 @@ t["Alva — The Vaal Omnitect"]="Альва — Всезодчий ваал"
 t["Alva's"]="Усиленный Альвой"
 t["Alva's Gift"]="Дар Альвы"
 t["Alva's Memory"]="Воспоминание Альвы"
-t["Alva, Master Explorer"]="Альва, Мастер исследований"
 end)();(function()
+t["Alva, Master Explorer"]="Альва, Мастер исследований"
 t["Always Angry"]="Вечно злой"
 t["Always Attack In-place"]="Всегда атаковать без движения"
 t["Always Attack Without Moving"]="Всегда атаковать без передвижения"
@@ -4279,6 +4280,7 @@ t["And dance with death in trine."]="и смертью, что приходит 
 t["And dance with death sublime."]="танцуй, заполнив сонм могил."
 t["And each sound tangled with pleas for mercy.\""]="И каждый звук перемежался мольбами о пощаде»."
 t["And even the immortal may fall."]="храм всех богов."
+t["And fled.\""]="И отступило»."
 t["And from the ashes he rose, like a black cloud."]="Он поднялся из пепла, чёрной туче подобный."
 t["And from the ashes he rose, like a black cloud.\nThe Sin of one became the Sin of many."]="Он поднялся из пепла, чёрной туче подобный.\nГрех одного стал грехом многих."
 t["And gave them the freedom to choose corruption for themselves."]="дав свободу самим избрать себе скверный путь."
@@ -5003,9 +5005,9 @@ t["As death arrives, so too does instinct."]="Когда приближаетс�
 t["As eyes weep,"]="но не падаешь ниц,"
 t["As foretold, the weapon was powerful beyond compare,"]="Как и было предсказано, мощь оружия была несравненна,"
 t["As if pulled by divine strings,"]="Словно влекомые нитями богов,"
+end)();(function()
 t["As if pulled by divine strings,\nthe powerful are drawn to the powerful,\nbreaking any morals and laws that might stand in the way."]="Словно влекомые нитями богов,\nмогущественные тянутся к себе подобным,\nпо пути попирая любые законы и нормы."
 t["As long as I maintain my Vigilance,"]="Пока я храню свою Бдительность,"
-end)();(function()
 t["As long as the soul is unfettered, so is the body."]="Пока свободен дух, не стеснено и тело."
 t["As man sins,"]="Грешит человек,"
 t["As man sins,\nGod weeps."]="Грешит человек,\nа рыдает Бог."
@@ -6004,9 +6006,9 @@ t["Beneath the frozen eye of Lunaris\na new world will be born.\nA crystalline, 
 t["Beneath the obvious lies the real treasure..."]="Под очевидным лежит настоящее сокровище..."
 t["Beneath the stars, the moondrops glowing."]="под звёздами услышит ли соперник?"
 t["Benevolent"]="Благодушный"
+end)();(function()
 t["Benevolent Fountain"]="Благословенный фонтан"
 t["Benevolent Ground"]="Щедрая земля"
-end)();(function()
 t["Benevolent Guardian"]="Благодушный опекун"
 t["Benumbing"]="Замораживающий"
 t["Bequeathed, betrayed...beloved. At last, I am the third."]="Не с тобой. Мной лишь били, теперь меня любят."
@@ -7005,9 +7007,9 @@ t["Brand Duration"]="Длительность клейм"
 t["Brand Equity"]="Равенство клейм"
 t["Brand Loyalty"]="Верность печатям"
 t["Brand Mastery"]="Мастерство клейм"
+end)();(function()
 t["Brand Range and Brand Recall Cooldown Recovery"]="Клеймо: дальность и скорость перезарядки Возврата клейм"
 t["Brand Recall"]="Возврат клейм"
-end)();(function()
 t["Brand Recall Cooldown Recovery"]="Время перезарядки Возврата клейм"
 t["Branded Kite Shield"]="Каплевидный щит с символом"
 t["Branded a heretic for your beliefs,"]="Признанный чужаком за убеждения,"
@@ -8006,9 +8008,9 @@ t["Casts an aura that blinds enemies in a radius."]="Сотворяет ауру
 t["Casts an aura that causes nearby enemies to take more physical damage."]="Герой окружает себя аурой, увеличивающей физический урон, который получают ближайшие враги."
 t["Casts an aura that causes taking elemental damage to heal you and nearby allies instead."]="Герой окружает себя аурой, которая исцеляет его и его союзников при получении урона от стихий."
 t["Casts an aura that curses all enemies in an area, lowering their fire resistance and giving them a chance to be ignited when hit."]="Окружает аурой, которая проклинает всех врагов в области, cнижая их сопротивление огню и повышая шанс поджечь их при ударе."
+end)();(function()
 t["Casts an aura that curses all enemies in an area, reducing their accuracy and making them deal less damage."]="Окружает аурой, которая проклинает всех врагов в области, снижая их меткость и заставляя их наносить меньше урона."
 t["Casts an aura that deals Chaos Damage over Time to nearby Enemies. This skill cannot be cast by Totems."]="Сотворяет ауру, наносящую постепенный урон хаосом врагам поблизости. Это умение не может использоваться тотемами."
-end)();(function()
 t["Casts an aura that grants accuracy and critical strike chance to you and your allies."]="Герой окружает себя аурой, которая даёт меткость и шанс критического удара. Аура действует как на героя, так и на его союзников."
 t["Casts an aura that grants accuracy and critical strike chance."]="Окружает аурой, которая даёт меткость и шанс критического удара."
 t["Casts an aura that grants added fire damage to attacks and spells."]="Окружает аурой, которая добавляет к атакам и чарам урон от огня."
@@ -9007,9 +9009,9 @@ t["Cold, miserable and alone... but alive."]="Жалок, простужен и 
 t["Cold-Blooded Killer"]="Хладнокровный убийца"
 t["Cold-attuned Buckler"]="Ледяной баклер"
 t["Cold:"]="Холод:"
+end)();(function()
 t["Colder and darker than death."]="чем в объятиях самой смерти»."
 t["Coldhearted Calculation"]="Холодный расчёт"
-end)();(function()
 t["Collapse Display"]="Свернуть статистику"
 t["Collapse Passive Tree to Left"]="Свернуть древо умений налево"
 t["Collapse Quest Groups"]="Свернуть группы заданий"
@@ -10008,9 +10010,9 @@ t["Coward's Legacy"]="Наследие труса"
 t["Cowardly - Mercenaries of Trarthus consider you Cowardly, since you refused a fight. More well geared Mercenaries will not bother with you, and only badly-equipped ones will show up to challenge you."]="«‎Трусливый» - Наёмники Тератны считают, что вы трусливы, поскольку вы отказались от боя. Хорошо снаряженные наёмники не будут тратить на вас время, и только плохо снаряженные будут появляться, чтобы бросить вам вызов."
 t["Cowardly - Mercenaries of Trarthus consider you Cowardly, since you refused a fight. More well geared Mercenaries will not bother with you, and only badly-equipped ones will show up to challenge you.\n\nFight any Mercenary (win or lose!) to remove this penalty."]="«‎Трусливый» - Наёмники Тератны считают, что вы трусливы, поскольку вы отказались от боя. Хорошо снаряженные наёмники не будут тратить на вас время, и только плохо снаряженные будут появляться, чтобы бросить вам вызов.\n\nСразитесь с любым наёмником (победите или проиграйте!), чтобы снять этот штраф."
 t["Cowards' Wail"]="Плач малодушных"
+end)();(function()
 t["Cowl"]="капюшон"
 t["Cowl of the Ceraunophile"]="Капюшон кераунофила"
-end)();(function()
 t["Cowl of the Cryophile"]="Капюшон криофила"
 t["Cowl of the Thermophile"]="Капюшон термофила"
 t["Crab Aspect"]="Дух краба"
@@ -11009,9 +11011,9 @@ t["Decree of Fury"]="Указ ярости"
 t["Decree of Inferno"]="Указ ада"
 t["Decree of Ire"]="Указ гнева"
 t["Decree of Light"]="Указ света"
+end)();(function()
 t["Decree of Reflection"]="Указ отражения"
 t["Decree of Spite"]="Указ злобы"
-end)();(function()
 t["Decree of Thunder"]="Указ грома"
 t["Decree of War"]="Указ войны"
 t["Decree of Winter"]="Указ зимы"
@@ -12010,9 +12012,9 @@ t["Disabled"]="Отключено"
 t["Disabled (Default)"]="Выключена (по умолчанию)"
 t["Disabled (Not Recommended)"]="Отключить (не рекомендуется)"
 t["Disabled Spectre"]="Отключенный призрак"
+end)();(function()
 t["Disabled by another applied visual effect"]="Отключено другим применённым визуальным эффектом"
 t["Disabled while a modification is selected, or the crafting item space is not empty."]="Выключено, пока выбрано изменение или гнездо под предмет не пустое."
-end)();(function()
 t["Disabled while the cursor or the crafting item space are not empty."]="Выключено, если курсор удерживает предмет или гнездо под предмет не пустое."
 t["Disables all possible instances of the game pausing."]="Отключает все возможные случаи постановки игры на паузу."
 t["Disables showing tutorials for characters you access. Tutorials cannot be re-enabled for a character once they are disabled."]="Отключает показ обучения на персонажах, которыми вы входите в игру. После отключения обучения повторно включить его для персонажа нельзя."
@@ -13011,9 +13013,9 @@ t["Eli"]="Эли"
 t["Elia"]="Элайя"
 t["Elida Blisterclaw"]="Элида Бугристый коготь"
 t["Eliminated"]="Выбыл"
+end)();(function()
 t["Eliminated on next loss"]="Выбывает при следующем поражении"
 t["Elite"]="Элитный"
-end)();(function()
 t["Elite Bodyguard"]="Элитный телохранитель"
 t["Elite Mercenary"]="Элитный наёмник"
 t["Elixir of Allure"]="Эликсир соблазна"
@@ -14012,9 +14014,9 @@ t["Explorer's"]="Исследовательский"
 t["Explorer's Reliquary"]="Реликварий исследователя"
 t["Explorer's Scouting Report"]="Исследовательский доклад разведки"
 t["Exploring Maps"]="Исследование карт"
+end)();(function()
 t["Exploring lands made of flesh and sorrow, we'll reap and plunder like there's no tomorrow."]="Исследуя земли из плоти и скорби, мы станем жать и разорять без оглядки на завтрашний день."
 t["Explosion Scorches"]="Взрыв Опаляет"
-end)();(function()
 t["Explosive"]="Взрывчатый"
 t["Explosive Abberath's Elite"]="Взрывной избранник Абберата"
 t["Explosive Archaeology"]="Взрывная археология"
@@ -15013,9 +15015,9 @@ t["Flashfire Blade"]="Вспышечный клинок"
 t["Flashing"]="Вспыхивающий"
 t["Flashpowder Keg"]="Бочка со взрывчаткой"
 t["Flask"]="Флакон"
+end)();(function()
 t["Flask Charge Nova"]="Кольцо зарядов флакона"
 t["Flask Charges Gained"]="Получение зарядов флакона"
-end)();(function()
 t["Flask Charges Used"]="Расход зарядов флакона"
 t["Flask Charges against Marked Enemy"]="Накопление зарядов против отмеченных врагов"
 t["Flask Drain"]="Осушение флаконов"
@@ -16014,9 +16016,9 @@ t["General Marceus Lioneye"]="Генерал Марк Львиный Глаз"
 t["General's"]="Генеральский"
 t["General's Brigandine"]="Бригандина легата"
 t["General's Cry"]="Клич полководца"
+end)();(function()
 t["General's Cry Support"]="Поддержка: Клич полководца"
 t["General's Head"]="Голова генерала"
-end)();(function()
 t["General's Helmet"]="Шлем генерала"
 t["Generals"]="Генералы"
 t["Generate an amulet or ring, alongside its Reflection. One copy may be kept and the other must be returned to the Mist."]="Создать амулет или кольцо вместе с его отражением. Только одна копия может быть сохранена, другая должна быть возвращена в туман."
@@ -17015,9 +17017,9 @@ t["Hair Trigger"]="Вспыльчивость"
 t["Hairy Bonecruncher"]="Лохматый костолом"
 t["Haki Karukaru"]="Хаки Карукару"
 t["Haku"]="Хаку"
+end)();(function()
 t["Haku's"]="Бронный"
 t["Haku's Trial begins in 30 seconds. It ends if you run away. Be prepared to die"]="Испытание Хаку начинается через 30 секунд. Приготовься умирать."
-end)();(function()
 t["Haku's Veiled"]="Завуалированный Хаку"
 t["Haku, Armourmaster"]="Хаку, мастер бронник"
 t["Haku, Warmaster"]="Хаку, Мастер войны"
@@ -18016,9 +18018,9 @@ t["Hurt as you would be hurt."]="Рань так, словно ранят теб
 t["Husk"]="остов"
 t["Hussar Brigandine"]="Бригандина всадника"
 t["Hustle"]="напор"
+end)();(function()
 t["Huts eventually collapsed, their occupants injured or dead."]="Крыши домишек рушились, раня и убивая людей."
 t["Hutt"]="Хатт"
-end)();(function()
 t["Hyaon's Fury"]="Ярость Хьяона"
 t["Hybrid"]="Гибридный режим"
 t["Hybrid Arachnid"]="Гибридный арахнид"
@@ -19017,9 +19019,9 @@ t["Input Sentinels must be the same Type"]="Часовые должны быть
 t["Input items must be the same Class"]="Предметы должны быть одного класса"
 t["Input method set to {0}"]="Метод ввода установлен на {0}"
 t["Inputs cannot be the same item."]="Нельзя использовать один и тот же предмет."
+end)();(function()
 t["Inquisitor"]="Инквизитор"
 t["Inquisitor's"]="Инквизиторский"
-end)();(function()
 t["Inquisitor's Claw"]="Коготь инквизитора"
 t["Inquisitor's Head"]="Голова инквизитора"
 t["Insane"]="Безумный"
@@ -20018,9 +20020,9 @@ t["Keyboard disconnected"]="Клавиатура отсоединена"
 t["Keystone"]="Ключевое умение"
 t["Keystone Oasis"]="Оазис"
 t["Keystone Passive Skill"]="Ключевое пассивное умение"
+end)();(function()
 t["Keystone:"]="Ключевое умение:"
 t["Keystones"]="Ключевые умения"
-end)();(function()
 t["Keyword \"{0}\" found outside of a rule block"]="Ключевое слово \"{0}\" найдено вне блока правил."
 t["Keyword \"{0}\" is not allowed for this type of Item Filter"]="Ключевое слово \"{0}\" не разрешено в этом типе фильтра предметов."
 t["Keyword \"{0}\" may only appear before the first rule block"]="Ключевое слово \"{0}\" может находиться только перед первым блоком правил."
@@ -21019,9 +21021,9 @@ t["Lightning Damage and Shock Chance"]="Урон от молнии и шанс �
 t["Lightning Damage and Shocking"]="Урон от молнии и шок"
 t["Lightning Damage from Hits is taken from this Aegis before your Life or Energy Shield. The Aegis will be restored to full value if you take no Lightning Damage from Hits for a while."]="Урон от молнии от ударов берётся сначала из Эгиды вместо вашего здоровья или энергетического щита. Эгида полностью восстановится, если вы некоторое время не будете получать урон от молнии от ударов."
 t["Lightning Damage from Mana Costs"]="Урон от молнии при расходе маны"
+end)();(function()
 t["Lightning Damage of nearby allies is Lucky"]="Урон от молнии ближайших союзников удачлив"
 t["Lightning Empowered"]="Разрешение молнии"
-end)();(function()
 t["Lightning Empowerment"]="Усиление молнией"
 t["Lightning Exposure"]="Восприимчивость к молнии"
 t["Lightning Golem"]="Голем молнии"
@@ -22020,9 +22022,9 @@ t["Marquess's"]="Маркизский"
 t["Marrik"]="Маррик"
 t["Marrowcrush"]="Костомел"
 t["Marshal of Divinity"]="Маршал божественности"
+end)();(function()
 t["Marshall's Brigandine"]="Бригандина маршала"
 t["Marshes Map"]="Карта болот"
-end)();(function()
 t["Mart-jan"]="Март-ян"
 t["Martial Artistry"]="Боевое искусство"
 t["Martial Experience"]="Боевой опыт"
@@ -23021,9 +23023,9 @@ t["Mushroom Grotto Memory"]="Воспоминание: Грибной грот"
 t["Mushroom Thicket"]="Грибная чаща"
 t["Music"]="Музыка"
 t["Music Volume"]="Громкость музыки"
+end)();(function()
 t["Musky \"Two-Eyes\" Grenn"]="Гренн «Двуглазый» Вонючка"
 t["Must be Linked to be powered"]="Для работы должен быть связан с владельцем"
-end)();(function()
 t["Must be Linked to be powered\n100% effects of Links on this"]="Для работы должен быть связан с владельцем\n100% усиление эффектов связи с владельцем"
 t["Must be Linked to be powered\n50% effects of Links on this"]="Для работы должен быть связан с владельцем\n50% усиление эффектов связи с владельцем"
 t["Must be in Kingsmarch"]="Необходимо находиться в Кингсмарше"
@@ -24022,9 +24024,9 @@ t["One Handed Attack Speed and Ailment Damage"]="Одноручное оружи
 t["One Handed Axe"]="Одноручный топор"
 t["One Handed Critical Strike Chance"]="Шанс критического удара одноручным оружием"
 t["One Handed Damage"]="Урон одноручным оружием"
+end)();(function()
 t["One Handed Mace"]="Одноручная булава"
 t["One Handed Melee Damage"]="Урон одноручным оружием в ближнем бою"
-end)();(function()
 t["One Handed Sword"]="Одноручный меч"
 t["One Handed Weapon"]="Одноручное оружие"
 t["One Hundred Snakes"]="Сотня змей"
@@ -25023,9 +25025,9 @@ t["Physical to Lightning"]="Физический урон в молнии"
 t["Physical to Lightning Support"]="Поддержка: Физический урон в молнии"
 t["Physical:"]="Физический:"
 t["Physician's"]="Терапевтический"
+end)();(function()
 t["Physique"]="Телосложение"
 t["Pick Up"]="Вырвать"
-end)();(function()
 t["Pick Up Blueprint"]="Подобрать чертёж"
 t["Pick Up Jewel"]="Подобрать самоцвет"
 t["Pick and choose which sacred tenets you prefer..."]="Сам выбирай, какие заповеди тебе больше по душе..."
@@ -26024,9 +26026,9 @@ t["PvP Arena"]="PvP 1-на-1 — Арена"
 t["PvP Blitz Arena"]="PvP — Блиц арена"
 t["PvP Capture the Flag"]="PvP 3-на-3 — Захват флага"
 t["PvP Challenge"]="Испытание PvP"
+end)();(function()
 t["PvP Matches"]="Матчи PvP"
 t["PvP is unavailable."]="PVP режим недоступен в данный момент"
-end)();(function()
 t["PvP-Only Characters"]="Только PvP"
 t["Pylon"]="Столб"
 t["Pyramid Apex"]="Вершина пирамиды"
@@ -27025,9 +27027,9 @@ t["Replicas or Experimented Items"]="Копии или эксперимента�
 t["Replicates on Death"]="Создает копию при смерти"
 t["Replicating Eshgraft"]="Реплицирующий нарост Иш"
 t["Report"]="Пожаловаться"
+end)();(function()
 t["Report Buyer"]="Пожаловаться на покупателя"
 t["Report Seller"]="Пожаловаться на продавца"
-end)();(function()
 t["Report sent."]="Жалоба отправлена"
 t["Repose"]="покой"
 t["Repository"]="Хранилище"
@@ -28026,9 +28028,9 @@ t["Saemus' Gift"]="Дар Сейма"
 t["Saemus' gift would influence the score"]="Дар Сейма был должен направить руку."
 t["Safe"]="сейф"
 t["Safeguard"]="Предосторожность"
+end)();(function()
 t["Safeguard's"]="Охраняемый"
 t["Safehouse"]="Укрытие"
-end)();(function()
 t["Saffell's Frame"]="Самоделка Саффелла"
 t["Saga"]="сага"
 t["Sage"]="Мудрец"
@@ -29027,9 +29029,9 @@ t["Shaped Shore Map"]="Изменённая карта берега"
 t["Shaped Spider Forest Map"]="Изменённая карта паучьего леса"
 t["Shaped Spider Lair Map"]="Изменённая карта паучьего логова"
 t["Shaped Strand Map"]="Изменённая карта взморья"
+end)();(function()
 t["Shaped Temple Map"]="Изменённая карта храма"
 t["Shaped Thicket Map"]="Изменённая карта чащи"
-end)();(function()
 t["Shaped Tower Map"]="Изменённая карта башни"
 t["Shaped Toxic Sewer Map"]="Изменённая карта клоаки"
 t["Shaped Tropical Island Map"]="Изменённая карта тропического острова"
@@ -30028,9 +30030,9 @@ t["Socketed Gems are Supported by Level {1} {0}"]="Размещённые кам
 t["Socketed Gems are Supported by {0}"]="Размещённые камни усилены камнем {0}"
 t["Sockets"]="Гнезда"
 t["Sockets and Defences not shown"]="Гнёзда и защита не показаны"
+end)();(function()
 t["Sockets not shown"]="Гнёзда не показаны"
 t["Softly night left her, alone and forlorn."]="одиноко оставив ночные крыла,"
-end)();(function()
 t["Solace"]="утешение"
 t["Solar"]="Солнечный"
 t["Solar Elemental"]="Солнечный элементаль"
@@ -31029,9 +31031,9 @@ t["String of Servitude"]="Узы служения"
 t["Strip"]="полоса"
 t["Strong Arm"]="Сильная рука"
 t["Strong Iron Net"]="Прочная железная сеть"
+end)();(function()
 t["Strong Rope Net"]="Прочная веревочная сеть"
 t["Strong Steel Net"]="Прочная стальная сеть"
-end)();(function()
 t["Strong as a tower of iron"]="Могуч, как бастион стальной."
 t["Strong-Willed"]="Прикрывающий"
 t["Strongbox"]="Ларцы"
@@ -32030,9 +32032,9 @@ t["Tattoo of the Hinekora Storyteller"]="Татуировка Сказителя
 t["Tattoo of the Hinekora Warmonger"]="Татуировка Зачинщика войны Хинекоры"
 t["Tattoo of the Hinekora Warrior"]="Татуировка Воина Хинекоры"
 t["Tattoo of the Kitava Blood Drinker"]="Татуировка Кровопийцы Китавы"
+end)();(function()
 t["Tattoo of the Kitava Heart Eater"]="Татуировка Пожирателя сердец Китавы"
 t["Tattoo of the Kitava Makanga"]="Татуировка Маканги Китавы"
-end)();(function()
 t["Tattoo of the Kitava Rebel"]="Татуировка Смутьяна Китавы"
 t["Tattoo of the Kitava Shaman"]="Татуировка Шамана Китавы"
 t["Tattoo of the Kitava Warrior"]="Татуировка Воина Китавы"
@@ -33031,9 +33033,9 @@ t["The Living Blade"]="Живой меч"
 t["The Long Con"]="Долгое собрание"
 t["The Long Watch"]="Долгий дозор"
 t["The Long Winter"]="Долгая зима"
+end)();(function()
 t["The Loom Chamber"]="Покои ткачей"
 t["The Lord in Black"]="Господин в чёрном"
-end)();(function()
 t["The Lord of Celebration"]="Владыка триумфа"
 t["The Lord of Chaos dreams as his Eye gazes, unblinking, at his prize. And soon, all shall tremble before his waking form."]="Повелитель Хаоса спит, пока его око не моргая смотрит на свой трофей. И скоро все содрогнутся пред его пробудившимся ликом."
 t["The Lord's Heart"]="Сердце Владыки"
@@ -34032,9 +34034,9 @@ t["The passive skill tree also contains jewel sockets. An allocated jewel socket
 t["The past shall serve the present."]="Былое сущему послужит"
 t["The patching server that should be patched from"]="Сервер, с которого должны устанавливаться патчи"
 t["The path to godhood is guided by the hand of sacrifice."]="По дороге на небеса необходимо приносить жертвы."
+end)();(function()
 t["The peasants overwhelmed the guards."]="Толпа крестьян смела стражников."
 t["The peasants wanted to take her wealth."]="Захотели в народе вернуть деньги вспять —"
-end)();(function()
 t["The perils told."]="избегать помогает."
 t["The pirates of Pondium know that full pockets have a tendency to sink."]="Пираты Пондия знают, что набитые карманы тянут тебя на дно."
 t["The portrait reflected his pain,"]="В его портрете сквозила"
@@ -35033,9 +35035,9 @@ t["Throws Physical Projectiles\n100% increased Impale Effect\nOwner gains 10% in
 t["Throws Poisonous Concoction"]="Бросает Ядовитую смесь"
 t["Throws Poisonous Concoction\n200% increased effect of flasks"]="Бросает Ядовитую смесь\n200% усиление эффекта флаконов"
 t["Throws Poisonous Concoction\n200% increased effect of flasks\nOwner gains 1 life flask charge every 3 seconds"]="Бросает Ядовитую смесь\n200% усиление эффекта флаконов\nВладелец получает 1 заряд флакона жизни каждые 3 секунды"
+end)();(function()
 t["Throws a bottle that explodes to deal unarmed attack damage in an area and has a chance to poison. Can consume charges from a Life flask to add further damage. Requires an empty main hand, and no off-hand weapon."]="Герой бросает бутылку со взрывной смесью, наносящей урон от атак без оружия по области с шансом отравить. Умение может поглощать заряды флакона жизни, добавляя дополнительный урон. Правая рука героя должна быть свободной, а в левой не должно быть оружия."
 t["Throws a bottle that explodes to deal unarmed attack damage in an area. Can consume charges from your Ruby, Sapphire, and Topaz flasks to add further damage. Requires an empty main hand, and no off-hand weapon."]="Герой бросает бутылку со взрывной смесью, наносящей урон от атак без оружия по области. Умение может поглощать заряды рубиновых, сапфировых и топазовых флаконов героя, добавляя дополнительный урон. Правая рука героя должна быть свободной, а в левой не должно быть оружия."
-end)();(function()
 t["Throws a mine that deals damage in an area when detonated, then launches fiery projectiles that rain down around it, each exploding to deal damage in a smaller area. Placed mines apply a fire exposure aura to nearby enemies."]="Герой бросает мину, при подрыве наносящую урон по области, а затем выпускающую огненные снаряды, которые дождём осыпаются вокруг. Каждый снаряд взрывается и наносит урон в небольшой области. Брошенные мины накладывают ауру восприимчивости к огню на ближайших врагов."
 t["Throws a mine that deals damage in an area when detonated."]="Герой бросает мину, которая наносит урон по области при взрыве."
 t["Throws a mine that fires projectiles around it when detonated. These projectiles quickly dissipate as they travel, before disappearing."]="Герой бросает мину, которая при взрыве выпускает кольцо снарядов. Во время полёта снаряды быстро разрушаются и вскоре исчезают."
@@ -36034,9 +36036,9 @@ t["Tuatara"]="Туатара"
 t["Tuatini, Rhoa Hunter"]="Туатини, охотник на роа"
 t["Tujen"]="Туджин"
 t["Tujen, the Haggler"]="Туджин, торгаш"
+end)();(function()
 t["Tujen, the Harbourmaster"]="Туджин, начальник порта"
 t["Tukohama"]="Тукохама"
-end)();(function()
 t["Tukohama Tattoo"]="Татуировка Тукохамы"
 t["Tukohama built a fire to cook the fish,"]="Тукохама разжёг огонь, чтобы приготовить рыбу,"
 t["Tukohama couldn't lose a fight in his fortress,"]="Тукохама знал, что не может проиграть бой в своей твердыне."
@@ -37035,9 +37037,9 @@ t["Vaal Glacial Hammer"]="Леденящий молот ваал"
 t["Vaal Grace"]="Грация ваал"
 t["Vaal Grace Aura"]="Аура грации ваал"
 t["Vaal Greatsword"]="Большой меч ваал"
+end)();(function()
 t["Vaal Greaves"]="Поножи ваал"
 t["Vaal Ground Slam"]="Сотрясение ваал"
-end)();(function()
 t["Vaal Haste"]="Спешка ваал"
 t["Vaal Haste Aura"]="Аура спешки ваал"
 t["Vaal Hatchet"]="Топорик ваал"
@@ -38036,9 +38038,9 @@ t["Waxed Garb"]="Лощёное облачение"
 t["Waxen Soul"]="Вощёная душа"
 t["Way of the Blade"]="Путь клинка"
 t["Way of the Warrior"]="Путь ратника"
+end)();(function()
 t["Waycarver"]="Проходчик"
 t["Waypoint"]="Портал"
-end)();(function()
 t["Waypoint:"]="Портал:"
 t["Waypoints"]="Порталы"
 t["Waypoints Discovered: {0}/{1}"]="Порталов найдено: {0}/{1}"
@@ -39037,9 +39039,9 @@ t["Woods Memory"]="Воспоминание: Леса"
 t["Woods Ursa"]="Лесной медведь"
 t["Woodsplitter"]="Колун"
 t["Wool Gloves"]="Шерстяные перчатки"
+end)();(function()
 t["Wool Shoes"]="Шерстяные башмаки"
 t["Word of Blades"]="Слово клинков"
-end)();(function()
 t["Word of Flames"]="Слово огня"
 t["Word of Force"]="Слово силы"
 t["Word of Frost"]="Слово холода"
@@ -40038,9 +40040,9 @@ t["You have increased Attack and Cast Speed."]="Ваши скорость ата
 t["You have increased Attack and Cast Speeds"]="Ваши скорость атаки и сотворения чар повышены"
 t["You have increased Attack speed, Cast speed and Character Size"]="У вас увеличены скорость атаки, скорость сотворения чар и размер персонажа"
 t["You have increased Attack, Cast and Movement Speed"]="Ваша скорость атаки, сотворения чар и передвижения повышена"
+end)();(function()
 t["You have increased Attack, Cast and Movement Speed and your Action Speed cannot be modified to below Base Value."]="Ваша скорость атаки, сотворения чар и передвижения повышена и скорость ваших действий не может быть уменьшена ниже базового значения."
 t["You have increased Attack, Cast and Movement Speed, and increased Damage."]="Ваша скорость атаки, сотворения чар и передвижения повышена. Вы наносите увеличенный урон."
-end)();(function()
 t["You have increased Attack, Cast and Movement Speed, have increased Area of Effect and Intimidate and Unnerve Enemies on Hit"]="У вас повышена скорость атаки, сотворения чар и передвижения, увеличена область действия и вы устрашаете и обескураживаете врагов при нанесении удара."
 t["You have increased Attack, Cast and Movement Speed, increased Damage and increased Critical Strike Chance."]="Ваш шанс критического удара и скорость атаки, сотворения чар и передвижения повышены. Вы наносите увеличенный урон."
 t["You have increased Attack, Cast and Movement Speed, increased Damage, increased Critical Strike Chance and increased Life Regeneration."]="Ваш шанс критического удара, регенерация здоровья, скорость атаки, сотворения чар и передвижения повышены. Вы наносите увеличенный урон."
@@ -41039,9 +41041,9 @@ t["and all of one we trust,"]="и все там будем. Живи не зря
 t["and another becomes the tallest.\""]="высочайшим станет другое дерево»."
 t["and bathed in fear and ferocity."]="окутаны страхом и полны дикости."
 t["and beg to return to her womb."]="чрево. Этот предмет можно улучшить Благословением Уул-Нетол"
+end)();(function()
 t["and bound up their wounds."]="в безопасное место и перевязала их раны."
 t["and break the chains of corruption,"]="и разорвать цепи порчи"
-end)();(function()
 t["and broke when they hit the ground."]="и разбиваются когда долетают до самого дна."
 t["and burned our sisters upon the pyre."]="кто сжёг наших сестёр на кострах."
 t["and came back changed, a sombre husk filled with unearthly arcana."]="и вернулся другим: мрачной скорлупой, наполненной потусторонней тайной."
@@ -42040,9 +42042,9 @@ t["ladder"]="ладдер"
 t["land full of mysteries and dangers. Lysanda sent"]="край, полный загадок и опасностей. Лисанда послала"
 t["lands of the Ezomytes of Myr slowly"]="земли эзомитов из Мир постепенно стали"
 t["lash"]="живорез"
+end)();(function()
 t["lasher"]="ирод"
 t["lashing our minds into agonised ecstasy."]="вгоняя наши умы в агонизирующий экстаз."
-end)();(function()
 t["lasted for a full month. The hunts were"]="длилось целый месяц. Охота была усердной,"
 t["laugh"]="хохотун"
 t["leaders until the others leapt to join his cause."]="до тех пор, пока оставшиеся не пошли за ним."
@@ -43041,9 +43043,9 @@ t["of Riker"]="Райкера"
 t["of Riker's Veil"]="вуали Райкера"
 t["of Rime"]="инея"
 t["of Rot"]="гниения"
+end)();(function()
 t["of Royalty"]="голубых кровей"
 t["of Ruin"]="катастрофы"
-end)();(function()
 t["of Ruination"]="разорения"
 t["of Ruins"]="руин"
 t["of Rumbling"]="дрожания"
@@ -44042,9 +44044,9 @@ t["splinter"]="заноза"
 t["splinters"]="щепка"
 t["spool"]="катушка"
 t["spray"]="прудник"
+end)();(function()
 t["spume"]="водомерка"
 t["squelch"]="бан"
-end)();(function()
 t["stale link"]="устаревшая ссылка"
 t["stalker"]="егерь"
 t["stands astride innocent bones."]="свершается на невинных костях."
@@ -45043,9 +45045,9 @@ t["{0} more Omniscience required"]="Требуется на {0} больше в�
 t["{0} more Strength required"]="Недостаточно силы, нужно еще {0}"
 t["{0} moves to {2}. {1} moves to {3}"]="{0} переходит в подразделение {2}. {1} переходит в подразделение {3}"
 t["{0} must be used with a Map, or with other Map Fragments from the same set"]="{0} необходимо использовать с картой или с другими фрагментами карты из того же набора"
+end)();(function()
 t["{0} must be used with other Map Fragments from the same set"]="{0} необходимо использовать с другими фрагментами карты из того же набора"
 t["{0} must survive. Remaining: {1}"]="Должно уцелеть: {0}. Осталось: {1}"
-end)();(function()
 t["{0} of 500 maximum items stored"]="Сохранено {0} из максимум 500 предметов"
 t["{0} on the skill gem to hold it on the cursor."]="Нажмите {0} на камень умений, чтобы удерживать его на указателе."
 t["{0} or {1}"]="{0} или {1}"
