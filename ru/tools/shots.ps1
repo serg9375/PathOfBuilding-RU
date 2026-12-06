@@ -1,7 +1,7 @@
 ﻿# Dev-only: снимает скриншоты экранов PoB без реального ввода (см. src/Russian/Shots.lua).
 # Запуск: powershell -File ru\tools\shots.ps1 <каталог для PNG> [имя сборки.xml]
 # PoB стартует свёрнутым без активации (SW_SHOWMINNOACTIVE), мышь и клавиатура не используются.
-param([Parameter(Mandatory)][string]$Out, [string]$Build = "", [int]$TimeoutSec = 240)
+param([Parameter(Mandatory)][string]$Out, [string]$Build = "", [int]$TimeoutSec = 240, [string]$Install = "")
 
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
 New-Item -ItemType Directory -Force $Out | Out-Null
@@ -54,7 +54,9 @@ $fg0 = [ShotsNative]::Fg(); $cur0 = [ShotsNative]::Cur()
 $deskName = "pob_ru_shots_$PID"
 $desk = [ShotsNative]::CreateDesktop($deskName, [IntPtr]::Zero, [IntPtr]::Zero, 0, 0x10000000, [IntPtr]::Zero)
 if ($desk -eq [IntPtr]::Zero) { throw "CreateDesktop failed" }
-$procId = [ShotsNative]::Start("$root\runtime\Path{space}of{space}Building.exe", "$root\runtime", $deskName)
+# -Install <папка>: снимать установленную или портативную сборку вместо исходников
+if ($Install) { $exe = "$Install\Path of Building.exe"; $exeDir = $Install } else { $exe = "$root\runtime\Path{space}of{space}Building.exe"; $exeDir = "$root\runtime" }
+$procId = [ShotsNative]::Start($exe, $exeDir, $deskName)
 $proc = Get-Process -Id $procId
 if (-not $proc.WaitForExit($TimeoutSec * 1000)) { $proc.Kill(); Write-Warning "Таймаут, PoB остановлен" }
 [void][ShotsNative]::CloseDesktop($desk)
