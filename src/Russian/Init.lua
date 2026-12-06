@@ -212,6 +212,9 @@ end
 -- your Presence") в клиенте бывает продолжением разных первых строк. Результат для таких строк не кешируем
 local prevStatKey
 russian.statContextUsed = false
+-- Для обёрток: пробный перевод строки не должен сбивать выбор варианта у следующей строки
+function russian.GetPrevStat() return prevStatKey end
+function russian.SetPrevStat(key) prevStatKey = key end
 
 local function translateStat(text)
 	local key, tokens = normalizeNumbers(text)

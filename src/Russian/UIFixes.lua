@@ -16,7 +16,14 @@ local t_insert = table.insert
 local t_concat = table.concat
 
 local names = LoadModule("Russian/Data/Names")
-local origTranslate = russian.Translate
+local baseTranslate = russian.Translate
+-- Результат зависит от контекста (предыдущая строка стата, выбранный аффикс): такие строки не кешируем
+local ctxUsed = false
+local function origTranslate(text)
+	local res = baseTranslate(text)
+	if russian.statContextUsed then ctxUsed = true end
+	return res
+end
 
 -- Ошибки правок интерфейса пишем в Errors.log один раз и возвращаемся к исходной функции
 local logged = { }
@@ -142,7 +149,10 @@ local function applyRules(line)
 			end
 		end
 	end
+	local savedPrev = russian.GetPrevStat and russian.GetPrevStat()
 	local orig = origTranslate(line)
+	-- Строка с вариантами по предыдущей строке не кешируется: итоговый вызов пересчитает её с верным контекстом
+	if russian.statContextUsed and russian.SetPrevStat then russian.SetPrevStat(savedPrev) end
 	if orig ~= line then return nil end
 	for _, rule in ipairs(rules) do
 		if rule[3] then
@@ -160,10 +170,15 @@ local function translateFixed(text)
 	if type(text) ~= "string" or text == "" then
 		return text
 	end
+	-- Заголовок предмета переводится в своём режиме: общий кеш им не пользуется и не пополняется
+	if russian.titleMode then
+		return origTranslate(text)
+	end
 	local cached = cache[text]
 	if cached then
 		return cached
 	end
+	ctxUsed = false
 	local result
 	local ok = false
 	local lines = { }
@@ -174,8 +189,10 @@ local function translateFixed(text)
 		local res = origTranslate(marked)
 		if res ~= marked and hasCyr(res) then
 			result = s_gsub(res, "9876500%d%d", "#")
-			cache[text] = result
-			cacheSize = cacheSize + 1
+			if not ctxUsed then
+				cache[text] = result
+				cacheSize = cacheSize + 1
+			end
 			return result
 		end
 	end
@@ -204,8 +221,11 @@ local function translateFixed(text)
 	if cacheSize > 50000 then
 		cache, cacheSize = { }, 0
 	end
-	cache[text] = result
-	cacheSize = cacheSize + 1
+	if not ctxUsed then
+		cache[text] = result
+		cacheSize = cacheSize + 1
+	end
+	russian.statContextUsed = ctxUsed
 	return result
 end
 
