@@ -1,0 +1,248 @@
+# Ручной перевод вкладки "Конфигурация" (подсказки), найденный проверкой покрытия. Формат как в ui_extra.tsv.
+Cortex Ground Degen	Урон от земли Коры
+This will enable the # buff.	Включает положительный эффект: #.
+This will enable the # buff on your minions.	Включает положительный эффект «#» у ваших приспешников.
+Sets the level of # to apply to the player.	Задаёт уровень умения «#», накладываемого на игрока.
+Sets the number of active #.	Задаёт количество активных существ: #.
+Total DPS calculation since # cannot inherently shotgun.	Для расчёта суммарного DPS, так как «#» не может поражать цель несколькими снарядами.
+Your # Skill Damage will not be scaled with Count setting.	Урон умения «#» не масштабируется настройкой количества.
+In high tier maps, 'of Elemental Weakness' applies level #.	На картах высоких тиров «Слабость к стихиям» накладывается на уровне #.
+In high tier maps, 'of Enfeeblement' applies level #.	На картах высоких тиров «Ослабление» накладывается на уровне #.
+In high tier maps, 'of Temporal Chains' applies level #.	На картах высоких тиров «Оковы времени» накладываются на уровне #.
+In high tier maps, 'of Vulnerability' applies level #.	На картах высоких тиров «Уязвимость» накладывается на уровне #.
+In mid tier maps, 'of Elemental Weakness' applies level #.	На картах средних тиров «Слабость к стихиям» накладывается на уровне #.
+In mid tier maps, 'of Enfeeblement' applies level #.	На картах средних тиров «Ослабление» накладывается на уровне #.
+In mid tier maps, 'of Temporal Chains' applies level #.	На картах средних тиров «Оковы времени» накладываются на уровне #.
+In mid tier maps, 'of Vulnerability' applies level #.	На картах средних тиров «Уязвимость» накладывается на уровне #.
+#% to enemy Chaos Resistance	#% к сопротивлению врага хаосу
+#% to enemy Elemental Resistances	#% к сопротивлениям врага стихиям
+#% increased Movement Speed per # Rampage	#% повышение скорости передвижения за каждые # ед. Буйства
+#% increased character size per stack.	#% увеличение размера персонажа за стак.
+#% increased Effect of Curses	#% увеличение эффекта проклятий
+#% increased Minion Attack and Cast Speed	#% повышение скорости атаки и сотворения чар приспешников
+#% more Minion Damage	#% больше урона приспешников
+#% of Physical Damage taken as Chaos Damage	#% получаемого физического урона превращается в урон хаосом
+#% reduced Life and Energy Shield Recovery Rate per stack	#% уменьшение скорости восстановления здоровья и энергетического щита за стак
+#% increased chance to be Critically Hit	#% повышение шанса получить критический удар
+#% of monster Damage total	#% от общего урона монстра
+#% of monster Evasion	#% от уклонения монстра
+#% of monster Damage of each type	#% от урона монстра каждого типа
+#% of monster Armour	#% от брони монстра
+#% Chance to Avoid all Damage from Hits	#% шанс избежать всего урона от ударов
+#% increased Damage per # Rampage	#% повышение урона за каждые # ед. Буйства
+#% reduced Action Speed per stack	#% уменьшение скорости действий за стак
+#% increased Attack, Cast and Movement Speed	#% повышение скорости атаки, сотворения чар и передвижения
+#% penetration	#% пробивания
+#% of Life Regenerated per second	#% здоровья регенерируется в секунду
+#% inc Damage Taken per stack	#% увеличение получаемого урона за стак
+Average: Damage Reduction from Defending with Double Armour is proportional to chance	Среднее: снижение урона от защиты двойной бронёй пропорционально шансу
+Average: Modifiers will grant one third of their value to Fire, Cold, and Lightning simultaneously	Среднее: свойства дают треть значения огню, холоду и молнии одновременно
+Average: damage is based on the average application	Среднее: урон рассчитывается по среднему наложению
+Average: damage is based on the average application, including both crits and non-crits	Среднее: урон рассчитывается по среднему наложению, включая крит. и обычные удары
+Average: includes burst regen, averaged based on uptime	Среднее: включает всплеск регенерации, усреднённый по времени действия
+Average: includes chance gains, averaged based on uptime	Среднее: включает шансовые приросты, усреднённые по времени действия
+Average: uses the Average of all typed damage types (except Damage Over Time and Untyped)	Среднее: берёт среднее по всем типам урона (кроме урона со временем и без типа)
+Avoidance Chance	Шанс избежать
+Blind applies the following effects.	Ослепление даёт следующие эффекты.
+Burst: includes full burst regen	Всплеск: включает полный всплеск регенерации
+Crits Only: damage is based solely on Ailments inflicted with crits	Только криты: урон рассчитывается только по состояниям, наложенным критами
+Diluting Touch: #% reduced Flask charges gained and #% reduced Flask Effect per stack	Разбавляющее касание: #% уменьшение получаемых зарядов флаконов и #% уменьшение эффекта флаконов за стак
+Each Magic enemy grants # Power	Каждый магический враг даёт # ед. влияния
+Each Normal enemy grants # Power	Каждый обычный враг даёт # ед. влияния
+Each Rare enemy grants # Power	Каждый редкий враг даёт # ед. влияния
+Each Unique enemy grants # Power	Каждый уникальный враг даёт # ед. влияния
+Eroding Touch: #% inc Damage Taken per stack	Разъедающее касание: #% увеличение получаемого урона за стак
+Explosive Toad has an additional #% chance to Trigger when you kill an Enemy	У Взрывной жабы дополнительный шанс срабатывания при убийстве врага: #%
+Max Effect: always ignores if you have any chance	Макс. эффект: всегда игнорирует, если шанс есть
+Max Effect: damage is based on maximum effect	Макс. эффект: урон рассчитывается по максимальному эффекту
+Maximum: always Defend with Double Armour	Максимум: всегда защита двойной бронёй
+Maximum: treats all chances as certain	Максимум: все шансы считаются гарантированными
+Minimum: does not include burst regen	Минимум: не включает всплеск регенерации
+Minimum: does not include chances	Минимум: не включает шансы
+Minimum: never Defend with Double Armour	Минимум: никогда не защищается двойной бронёй
+Minimum: never ignores unless chance is at least #%	Минимум: никогда не игнорирует, если шанс не ниже #%
+Most monsters and the players' character are this size.	Таков размер большинства монстров и персонажей игроков.
+Paralysing Touch: #% reduced Action Speed per stack	Парализующее касание: #% уменьшение скорости действий за стак
+This is the size of most humanoid bosses (i.e. The Maven; The Shaper; Izaro)	Таков размер большинства гуманоидных боссов (Мейвен, Создатель, Изаро)
+This is the size of some larger bosses (i.e. King Kaom; Vaal Oversoul)	Таков размер некоторых крупных боссов (король Каом, Сверхдуша ваал)
+This is the size of some of the largest bosses (i.e. Nucleus of the Maven; Tsoagoth, The Brine King)	Таков размер самых крупных боссов (Ядро Мейвен, Цоагот, Морской король)
+Wasting Touch: #% reduced Life and Energy Shield recovery rate per stack	Иссушающее касание: #% уменьшение скорости восстановления здоровья и энергетического щита за стак
+#% less to enemy Damage taken	#% меньше получаемого врагом урона
+Fire / Cold / Lightning: Modifiers will grant their full value as the specified element	Огонь / Холод / Молния: свойства дают полное значение указанной стихии
+eg at #% the enemy deals its maximum damage	например, при #% враг наносит максимальный урон
+(#% chance to apply Wither on Hit)	(#% шанс наложить Увядание при ударе)
+(Grants #% of Physical Damage converted to Chaos Damage)	(Дарует #% физического урона, превращённого в урон хаосом)
+(Grants #% of the skill's mana cost as Physical Damage and causes you to take physical damage over time equal to a percentage of the skill's mana cost.)	(Дарует #% расхода маны умения как физический урон и наносит вам физический урон со временем, равный проценту от расхода маны умения.)
+(Grants #% of Physical Damage as Extra Chaos Damage)	(Дарует #% физического урона как дополнительный урон хаосом)
+(When you cast a Spell, Sacrifice all Mana to gain Added Maximum Lightning Damage	(При сотворении чар приносит в жертву всю ману и даёт добавленный максимальный урон от молнии
+#% increased effect of Flasks	#% повышение эффекта флаконов
+#% faster start of Energy Shield Recharge,	#% быстрее начало перезарядки энергетического щита,
+#% increased effect of Lightning and Cold Ailments on them and	#% повышение эффекта состояний от молнии и холода на них и
+#% maximum Life (#% with the Low Life mastery), accounting for reservation.	#% максимума здоровья (#% с искусностью малого здоровья) с учётом удержания.
+A more realistic value would be to match your Arcane Cloak spend %.	Более реалистичное значение - равное доле вашей траты на Колдовской плащ.
+Affects the DPS of Perforate in Blood Stance.	Влияет на DPS Пронзания в Стойке крови.
+Allows you to manually set the Stack Potential value for a skill.	Позволяет вручную задать потенциал стаков для умения.
+An explicit value, including 0, overrides this assumption.	Явное значение, включая 0, отменяет это допущение.
+At #% effect:	При эффекте #%:
+Average: Averages out Warcry usage with cast time, attack speed and warcry cooldown.	Среднее: усредняет использование боевых кличей с учётом времени сотворения, скорости атаки и перезарядки клича.
+Average: Averages the effect based on Pact uptime.	Среднее: усредняет эффект по времени действия Договора.
+Blank assumes full unreserved Life, or Petrified Blood's non-flask recovery limit:	Пусто - полное неудержанное здоровье или предел невосполнения от флаконов Окаменевшей крови:
+Bonfires fire an additional projectile at a target for each burning debuff on it after the first.	Костры выпускают дополнительный снаряд в цель за каждый горящий эффект на ней после первого.
+Bosses' armour and evasion multiplier are calculated using the average of the boss type	Множители брони и уклонения боссов рассчитываются по среднему для типа босса
+Bosses' damage is monster damage scaled to an average damage of their attacks	Урон боссов - урон монстра, масштабированный до среднего урона их атак
+Buff affects the player and allies	Эффект действует на игрока и союзников
+Buff affects the player, allies and enemies in a small radius	Эффект действует на игрока, союзников и врагов в малом радиусе
+Buff has a base duration of #s with a #s Cooldown	Базовая длительность эффекта - #с, перезарядка - #с
+By default it multiplies both minion count and skill hit count which leads to incorrect	По умолчанию множит и число приспешников, и число ударов умения, что приводит к неверному
+Channelling Spells deal #% more Damage and	Подготавливаемые чары наносят на #% больше урона и
+Channelling Spells have #% more Cost	Подготавливаемые чары расходуют на #% больше ресурсов
+Configure the radius of an enemy hitbox which is used in calculating some area multi-hitting (shotgunning) effects.	Радиус хитбокса врага, используемый при расчёте некоторых эффектов многократного попадания по области.
+Consecrated Ground grants #% Life Regeneration to players and allies.	Освящённая земля даёт игрокам и союзникам регенерацию здоровья: #%.
+Controls how life regeneration is calculated:	Определяет, как рассчитывается регенерация здоровья:
+Controls how modifiers which choose a random element will function.	Определяет, как работают свойства со случайной стихией.
+Controls which types of damage the EHP calculation uses:	Определяет, какие типы урона использует расчёт эффективного здоровья:
+Corpse must be the same type as the monster you're fighting.	Труп должен быть того же типа, что и монстр, с которым вы сражаетесь.
+Corrosion has no stack limit	У коррозии нет предела стаков
+Corrosion lasts # seconds and refreshes the duration of existing Corrosion stacks	Коррозия длится # с и обновляет длительность существующих стаков коррозии
+Default is #; maximum is #.	По умолчанию #; максимум #.
+Delirium scales enemy 'less Damage Taken' as well as enemy 'increased Damage dealt'	Делириум масштабирует «меньше получаемого урона» врагов и «повышение наносимого урона» врагов
+Do not enable if you use Spell Totem support, Spell Cascade support or similar supports	Не включайте, если используете поддержку «Колдующий тотем», «Каскад чар» или подобные
+Does not change other Full/Low Life settings.	Не меняет другие настройки полного/малого здоровья.
+Each instance of Barnacles lasts # seconds and can be inflicted up to # times)	Каждое наложение Моллюсков длится # с и накладывается до # раз)
+Each stack causes the enemy to take #% increased Damage over Time.	Каждый стак увеличивает получаемый врагом урон со временем на #%.
+Enables additional damage given to Lingering Blades	Включает дополнительный урон Задерживающихся клинков
+Enemies Deal #% Increased Damage	Враги наносят на #% больше урона
+Enemies on your Brine Ground have	Враги на вашей Морской земле имеют
+Enemies take #% Less Damage	Враги получают на #% меньше урона
+Enemy Maximum resistance is increased by the resistance configurations	Максимум сопротивлений врага повышается настройками сопротивлений
+Ensnared enemies always count as moving, and have less movement speed while trying to break the snare.	Опутанные враги всегда считаются движущимися и имеют сниженную скорость передвижения, пока пытаются вырваться.
+For recovery scaling per missing unreserved Life.	Для масштабирования восстановления за недостающее неудержанное здоровье.
+For reference, a level # monster has # base life, and a level # monster has #.	Для справки: у монстра #-го уровня # базового здоровья, у монстра #-го уровня - #.
+Grants your Sentinel Minion as Aura that grants	Дарует вашему приспешнику-часовому ауру, которая даёт
+Guardian / Pinnacle Boss adds the following modifiers:	Страж / верховный босс добавляет следующие свойства:
+Has a default cap of # stacks.	По умолчанию предел - # стаков.
+Herald of Ash's base Burning damage is equal to #% of Overkill damage.	Базовый урон от горения Вестника пепла равен #% излишнего урона.
+Hits against Brittle enemies have up to #% Critical Strike Chance.	Удары по хрупким врагам имеют до #% к шансу критического удара.
+Huge sets the radius to #.	Огромный задаёт радиус #.
+Hunger of Ghorr periodically triggers Fleshrend, whose debuff stacks up to # times.	Голод Горра периодически вызывает Разрывание плоти, эффект которого суммируется до # раз.
+If a modifier chooses between just two elements, the full value can only be given as those two elements.	Если свойство выбирает лишь между двумя стихиями, полное значение даётся только этим двум стихиям.
+If a specific damage type is selected, that will be the only type used.	Если выбран конкретный тип урона, будет использоваться только он.
+If you have a guaranteed source of Elusive, the strongest one will apply.	Если у вас есть гарантированный источник Неуловимости, применяется самый сильный.
+Ignore the effects of things which disable items, like Bringer of Rain	Игнорировать эффекты, отключающие предметы, например Приносящего дождь
+Ignores values outside the ## range, defaults to #% if not specified.	Игнорирует значения вне диапазона ##; если не задано, берётся #%.
+In addition to allowing 'against Blinded Enemies' modifiers to apply,	Помимо применения свойств «против ослеплённых врагов»,
+In addition to allowing any 'against Shocked Enemies' modifiers to apply,	Помимо применения любых свойств «против врагов под шоком»,
+In addition to allowing any 'while Elusive' modifiers to apply,	Помимо применения любых свойств «пока вы Неуловимы»,
+In addition to allowing any 'while on Consecrated Ground' modifiers to apply,	Помимо применения любых свойств «на освящённой земле»,
+In addition to allowing any 'while you have Arcane Surge' modifiers to apply,	Помимо применения любых свойств «пока действует Колдовской выброс»,
+In addition to allowing any 'while you have Onslaught' modifiers to apply,	Помимо применения любых свойств «пока действует Боевой раж»,
+In addition to allowing any 'while you have Tailwind' modifiers to apply,	Помимо применения любых свойств «пока действует Попутный ветер»,
+In addition to allowing any 'while your minions have Onslaught' modifiers to apply,	Помимо применения любых свойств «пока у ваших приспешников Боевой раж»,
+Large sets the radius to #.	Большой задаёт радиус #.
+Leave blank for default calculation.	Оставьте пустым для расчёта по умолчанию.
+Mana Burn Applies a #% of mana degen per stack	Сжигание маны даёт #% потери маны за стак
+Max Hit: Applies the full effect to one Empowered spell.	Макс. удар: полный эффект применяется к одним усиленным чарам.
+Max Hit: Shows maximum hit for lining up all warcries.	Макс. удар: показывает максимальный удар при совмещении всех боевых кличей.
+Maximum # stacks	Максимум # стаков
+Maximum is limited by the number of Spikes of Perforate.	Максимум ограничен числом шипов Пронзания.
+Medium sets the radius to #.	Средний задаёт радиус #.
+Molten Shell reflects damage to the enemy,	Расплавленный панцирь отражает урон врагу,
+Power determines how strong your Warcry buffs will be, and is based on the total strength of nearby enemies.	Влияние определяет силу эффектов боевых кличей и зависит от суммарной силы врагов рядом.
+Power is assumed to be # if your target is a Boss, but you can override it here if necessary.	Влияние считается равным #, если цель - босс, но здесь его можно изменить.
+Recently refers to the past # seconds.	«Недавно» означает последние # с.
+Sets current number of Bleeds on the enemy if using the Crimson Dance keystone.	Задаёт текущее число кровотечений на враге при ключевом умении «Багровый танец».
+Sets the EHP calc to not apply gain on block, suppress or Defiance of Destiny effects	Расчёт ЭЗ не будет применять эффекты получения при блоке, подавлении или Вызова судьбе
+Sets the EHP calc to pretend its unlucky and reduce the effects of random events such as	Расчёт ЭЗ будет считать, что вам не везёт, и снизит эффекты случайных событий, таких как
+Sets the blade count for Blade Vortex skills used by spectres.	Задаёт число клинков для умений «Вихрь клинков», используемых призраками.
+Sets the maximum life of the target corpse for Detonate Dead and similar skills.	Задаёт максимум здоровья целевого трупа для «Подрыва трупа» и подобных умений.
+Sets the maximum life of the target minion for Communion.	Задаёт максимум здоровья целевого приспешника для «Причастия».
+Small sets the radius to #.	Малый задаёт радиус #.
+Stack Potential equates to the number of times you are able to inflict a Bleed on an enemy before the duration of your first Bleed expires	Потенциал стаков равен числу раз, которое вы можете наложить кровотечение на врага до истечения первого кровотечения
+Stack Potential equates to the number of times you are able to inflict an Ignite on an enemy before the duration of your first Ignite expires	Потенциал стаков равен числу раз, которое вы можете наложить поджог на врага до истечения первого поджога
+Standard Boss adds the following modifiers:	Обычный босс добавляет следующие свойства:
+Steel Wards are gained from using Shattering Steel of Ammunition with at least # Steel Shards.	Стальные барьеры даются за использование «Дробящей стали» с боеприпасами не менее чем с # стальными осколками.
+The base maximum number of Spectral Tigers is #.	Базовый максимум призрачных тигров - #.
+The base maximum number of Spectral Wolves is #.	Базовый максимум призрачных волков - #.
+The base maximum number of Spiders is #.	Базовый максимум пауков - #.
+The debuff is short, so # stacks is a peak rather than a sustained value.	Эффект короткий, поэтому # стака - пик, а не устойчивое значение.
+The default calculation assumes enabled gems in skill socket groups fill the item in socket order disregarding gem colour.	В расчёте по умолчанию включённые камни в группах гнёзд заполняют предмет по порядку гнёзд без учёта цвета камня.
+The default is # times the enemy's base damage, which is the same value	По умолчанию - # базового урона врага, это то же значение,
+The default level for normal enemies and standard bosses is #.	Уровень по умолчанию для обычных врагов и обычных боссов - #.
+The default level for pinnacle bosses is #, and the default level for uber pinnacle bosses is #.	Уровень по умолчанию для верховных боссов - #, для убер верховных боссов - #.
+The effect of Elusive decays over time.	Эффект Неуловимости со временем ослабевает.
+The enemy will automatically be considered to be Cursed if you have at least one curse enabled,	Враг автоматически считается проклятым, если включено хотя бы одно проклятие,
+The enemy will automatically be considered to be Unique if they are a Boss,	Враг автоматически считается уникальным, если он босс,
+The exact weapon is unknown but should be similar to Glass Shank	Точное оружие неизвестно, но должно быть похоже на Стеклянный кинжал
+The percentage of the roll range the enemy hits for	Процент диапазона урона, которым бьёт враг
+Their default level is capped by your character level.	Их уровень по умолчанию ограничен уровнем вашего персонажа.
+Their default level is not capped by your character level.	Их уровень по умолчанию не ограничен уровнем вашего персонажа.
+This also applies Weeping Wounds if the Keystone is Allocated	Также накладывает Кровоточащие раны, если выбран ключевой пассив
+This also implies that the enemy is Bleeding.	Это также подразумевает, что враг кровоточит.
+This also implies that you have a Totem summoned.	Это также подразумевает, что у вас установлен тотем.
+This also implies that you have used a Skill Recently..	Это также подразумевает, что вы недавно использовали умение.
+This is automatically enabled if you have a flask active,	Включается автоматически, если у вас действует флакон,
+This is automatically enabled if you have a tincture active,	Включается автоматически, если у вас действует настойка,
+This is divided by # to represent # damage types + some (#% as much) chaos	Делится на #, что соответствует # типам урона и ещё части (#%) урона хаосом
+This is for low tolerance, but will limit you to only applying poison a single time	Для низкой переносимости, но позволит наложить яд только один раз
+This locks it at the default value	Фиксирует значение по умолчанию
+This multiplies the damage of a given skill in pvp, for instance any with damage multiplier specific to pvp (from skill or support or item like sire of shards)	Множит урон умения в PvP, например умений с множителем урона, действующим только в PvP (от умения, поддержки или предмета вроде Повелителя осколков)
+This option allows you to override the default calculation for the number of Empty White Sockets.	Позволяет заменить расчёт по умолчанию числа пустых белых гнёзд.
+This option allows you to override the default calculation for the number of Empty Blue Sockets.	Позволяет заменить расчёт по умолчанию числа пустых синих гнёзд.
+This option allows you to override the default calculation for the number of Empty Green Sockets.	Позволяет заменить расчёт по умолчанию числа пустых зелёных гнёзд.
+This option allows you to override the default calculation for the number of Empty Red Sockets.	Позволяет заменить расчёт по умолчанию числа пустых красных гнёзд.
+This option enables Manastorm's Lightning Damage Buff.	Включает усиление урона молнией от Бури маны.
+This option prevents EE from being reset by the hit damage of your main skill.	Не даёт Стихийному равновесию сбрасываться уроном от ударов основного умения.
+This option will also allow you to input the effect of Brittle.	Также позволяет задать эффект Хрупкости.
+This option will also allow you to input the effect of Scorched.	Также позволяет задать эффект Опаления.
+This overrides the default damage amount used to estimate your damage reduction from armour.	Заменяет размер урона по умолчанию, по которому оценивается снижение урона бронёй.
+This overrides the default enemy level used to estimate your hit and evade chance.	Заменяет уровень врага по умолчанию, по которому оцениваются шансы попасть и уклониться.
+This setting has no effect if you have #% chance to Defend with Double Armour.	Эта настройка не действует, если у вас #% шанс защититься двойной бронёй.
+This will affect all 'per Summoned Totem' modifiers, even for non-Totem skills.	Влияет на все свойства «за каждый установленный тотем», даже для умений, не являющихся тотемами.
+Tvalue in milliseconds. This overrides the Tvalue of a given skill, for instance any with fixed Tvalues, or modified Tvalues	Значение T в миллисекундах. Заменяет значение T умения, например с фиксированными или изменёнными значениями T
+Uber Pinnacle Boss adds the following modifiers:	Убер верховный босс добавляет следующие свойства:
+Use this option to disable the skill reservation factoring into eHP calculations	Отключает учёт удержания умений в расчёте эффективного здоровья
+Vaal Molten Shell reflects damage to the enemy,	Расплавленный панцирь ваал отражает урон врагу,
+When enabled, the mana spent by Arcane Cloak used at full mana	Если включено, мана, потраченная Колдовским плащом при полной мане,
+While ensnared, enemies take increased Projectile Damage from Attack Hits	Опутанные враги получают повышенный урон снарядов от ударов атак
+You can change this to see various buff values	Можно менять, чтобы увидеть значения разных эффектов
+You can have up to # Steel Wards, and each grants #% chance to Block Projectile Attack Damage.	У вас может быть до # стальных барьеров, каждый даёт #% к шансу блокировать урон снарядов от атак.
+You lose # Rage every second if you have not been Hit or gained Rage in the last # seconds.	Вы теряете # ед. Свирепости каждую секунду, если вас не ударяли и вы не получали Свирепость последние # с.
+You lose Rampage if you do not get a Kill within # seconds.	Вы теряете Буйство, если не совершаете убийство в течение # с.
+You will automatically be considered to be Channeling if your main skill is a channelled skill,	Вы автоматически считаетесь подготавливающим умение, если основное умение подготавливаемое,
+You will automatically be considered to be on Low Mana if you have at least #% mana reserved,	Вы автоматически считаетесь на малой мане, если удержано не менее #% маны,
+You will automatically be considered to be on Low Energy Shield if you have at least #% ES reserved,	Вы автоматически считаетесь на малом энергетическом щите, если удержано не менее #% ЭЩ,
+You will automatically be considered to have Attacked Recently if your main skill is an attack,	Вы автоматически считаетесь недавно атаковавшим, если основное умение - атака,
+You will automatically be considered to have Cast a Spell Recently if your main skill is a spell,	Вы автоматически считаетесь недавно сотворившим чары, если основное умение - чары,
+You will automatically be considered to have Hit Recently if your main skill Hits and is self-cast,	Вы автоматически считаетесь недавно нанёсшим удар, если основное умение бьёт и применяется вами,
+You will automatically be considered to have Summoned a Totem Recently if your main skill is a Totem,	Вы автоматически считаетесь недавно установившим тотем, если основное умение - тотем,
+You will automatically be considered to have a Totem if your main skill is a Totem,	Вы автоматически считаетесь имеющим тотем, если основное умение - тотем,
+You will automatically be considered to have unbroken Ward if you have Olroth's Resolve active or	Вы автоматически считаетесь имеющим неразрушенный барьер, если действует Решимость Олрота или
+You will automatically be considered to have used a Minion skill Recently if your main skill is a Minion skill,	Вы автоматически считаетесь недавно использовавшим умение приспешников, если основное умение - умение приспешников,
+You will automatically be considered to have used a Movement skill Recently if your main skill is a movement skill,	Вы автоматически считаетесь недавно использовавшим умение передвижения, если основное умение - передвижение,
+You will automatically be considered to have used a Vaal skill Recently if your main skill is a Vaal skill,	Вы автоматически считаетесь недавно использовавшим умение ваал, если основное умение - умение ваал,
+(Enemies affected by Barnacles Convert #% of Physical Damage to Cold and have #% increased duration of Chill and Freeze on them.	(Враги под действием Моллюсков превращают #% физического урона в урон холодом, и длительность охлаждения и заморозки на них увеличена на #%.
+Scorched enemies have lowered elemental resistances, up to #%.	У врагов в состоянии опаления снижены сопротивления стихиям, до #%.
+an Iron Flask with enough Flask Charges gained on Ward Break.	Железный флакон с достаточным числом зарядов, полученных при разрушении барьера.
+based on the amount of damage it has mitigated in the last second.	в зависимости от величины урона, смягчённого за последнюю секунду.
+based on the amount of damage it has mitigated.	в зависимости от величины смягчённого урона.
+but you can use this option to force it if necessary.	но эту опцию можно использовать, чтобы включить его принудительно.
+equal to #% of Sacrificed Mana for # seconds)	равный #% принесённой в жертву маны в течение # с)
+have #% reduced Armour and Evasion Rating.	имеют на #% меньше брони и уклонения.
+the strongest one will apply instead unless this option would apply a stronger Sap.	вместо этого применяется сильнейший, если только эта опция не наложит более сильное истощение.
+the strongest one will apply instead unless this option would apply a stronger Shock.	вместо этого применяется сильнейший, если только эта опция не наложит более сильный шок.
+this will allow you to input the effect of the Shock applied to the enemy.	здесь можно задать эффект шока, наложенного на врага.
+this will enable the Arcane Surge buff itself. (Grants #% increased cast speed and #% increased Mana Regeneration rate)	включает сам эффект «Колдовской выброс». (Даёт #% повышение скорости сотворения чар и #% повышение скорости регенерации маны)
+this will enable the Elusive buff itself:	включает сам эффект «Неуловимость»:
+this will enable the Onslaught buff itself. (Grants #% increased Attack, Cast, and Movement Speed)	включает сам эффект «Боевой раж». (Даёт #% повышение скорости атаки, сотворения чар и передвижения)
+this will enable the Tailwind buff itself. (Grants #% increased Action Speed)	включает сам эффект «Попутный ветер». (Даёт #% повышение скорости действий)
+up to #% more damage over time to the skills it supports.	до #% больше урона со временем для поддерживаемых умений.
+used in-game to calculate the estimate shown on the character sheet.	используется в игре для расчёта оценки на листе персонажа.
+will be added to the value provided in # of Mana spent Recently.	будет добавлено к значению из «Потрачено маны недавно».
+
+Sets the number of active Spectral Tigers.	Задаёт число активных призрачных тигров.
+Sets the number of active Spectral Wolves.	Задаёт число активных призрачных волков.
+Sets the number of active Spiders.	Задаёт число активных пауков.
+Cruelty is a buff provided by Cruelty Support which grants	Злость - эффект от поддержки «Злость», который даёт
+Maelstrom Staff	Посох бури
+Doppelganger Guise	Облик двойника
+Summon Chaos Golem of the Maelstrom	Призыв голема хаоса бури

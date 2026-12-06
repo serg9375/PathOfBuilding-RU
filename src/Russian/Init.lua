@@ -14,7 +14,7 @@ local main = ...
 
 -- Тесты (HeadlessWrapper.lua) сравнивают английские тексты подсказок, а перевод подставляется
 -- уже при переносе строк, поэтому в headless-режиме слой перевода не подключаем.
-if _G.__callbackTable__ then
+if _G.__callbackTable__ and not _G.RU_COVERAGE then
 	return { }
 end
 
@@ -58,6 +58,10 @@ local function normalizeNumbers(text)
 	local len = #text
 	while pos <= len do
 		local s, e = s_find(text, "[%+%-]?%(%-?%d+%.?%d*%-%-?%d+%.?%d*%)", pos)
+		local sTo, eTo = s_find(text, "[%+%-]?%(%-?%d+%.?%d*%s+to%s+%-?%d+%.?%d*%)", pos)
+		if sTo and (not s or sTo < s) then
+			s, e = sTo, eTo
+		end
 		local s2, e2 = s_find(text, "[%+%-]?%d+", pos)
 		if s2 and (not s or s2 < s) then
 			s, e = s2, e2
@@ -72,7 +76,7 @@ local function normalizeNumbers(text)
 		end
 		t_insert(out, s_sub(text, pos, s - 1))
 		t_insert(out, "#")
-		t_insert(tokens, s_sub(text, s, e))
+		t_insert(tokens, (s_gsub(s_sub(text, s, e), "%s+to%s+", "-")))
 		pos = e + 1
 	end
 	t_insert(out, s_sub(text, pos))
@@ -137,10 +141,32 @@ local function formatTemplate(template, shown)
 	end))
 end
 
+-- Названия без учёта регистра и диакритики ("Bound by Destiny"/"Bound By Destiny", "Mjolner"/"Mjölner")
+local foldMap = {
+	["\195\182"] = "o", ["\195\188"] = "u", ["\195\169"] = "e", ["\195\161"] = "a", ["\195\173"] = "i",
+	["\195\179"] = "o", ["\195\186"] = "u", ["\195\162"] = "a", ["\195\180"] = "o", ["\195\164"] = "a",
+}
+local function foldKey(text)
+	return (s_gsub(text:lower(), "\195[\128-\191]", foldMap))
+end
+local namesFold = { }
+for key, value in pairs(names) do
+	local folded = foldKey(key)
+	if namesFold[folded] == nil or key == folded then
+		namesFold[folded] = value
+	end
+end
+
+-- Регистр в строках PoB местами отличается от клиентского ("radius"/"Radius")
+local statKeysLower = { }
+for key in pairs(statDescriptions) do
+	statKeysLower[key:lower()] = key
+end
+
 local function translateStat(text)
 	local key, tokens = normalizeNumbers(text)
 	key = s_gsub(key, "[%+%-]#", "#")
-	local variants = statDescriptions[key]
+	local variants = statDescriptions[key] or statDescriptions[statKeysLower[key:lower()] or ""]
 	if not variants then
 		return nil
 	end
@@ -187,48 +213,360 @@ local function noteMissing(text)
 	end
 end
 
-local translateSegment
+local lookup
 
--- Перевод фрагмента без цветовых кодов
-translateSegment = function(text)
-	local lead, body, trail = text:match("^(%s*)(.-)(%s*)$")
-	if body == "" or not body:match("%a") then
-		return text
+-- Строки интерфейса с числами: в словаре записаны с "#" или "{0}" на месте чисел ("Downloading #/#")
+local function templateLookup(body)
+	local key, tokens = normalizeNumbers(body)
+	if #tokens == 0 then
+		return nil
 	end
-	local result = uiStrings[body] or names[body] or translateStat(body)
-	if not result then
-		-- Строки интерфейса с числами: в словаре записаны с "#" на месте чисел ("Downloading #/#")
-		local key, tokens = normalizeNumbers(body)
-		local template = #tokens > 0 and uiStrings[key]
-		if template then
-			local index = 0
-			result = s_gsub(template, "#", function()
-				index = index + 1
-				return tokens[index] or "#"
-			end)
-		end
+	local template = uiStrings[key] or names[key]
+	if template then
+		local index = 0
+		return (s_gsub(template, "#", function()
+			index = index + 1
+			return tokens[index] or "#"
+		end))
 	end
-	if not result then
-		-- "Подпись: значение"
-		local label, sep, value = body:match("^(.-)(:%s*)(.*)$")
-		if label and label ~= "" then
-			local trLabel = uiStrings[label] or names[label]
-			if trLabel then
-				result = trLabel .. sep .. (value ~= "" and translateSegment(value) or "")
+	local index = -1
+	local braced = s_gsub(key, "#", function()
+		index = index + 1
+		return "{" .. index .. "}"
+	end)
+	template = uiStrings[braced] or names[braced]
+	if template then
+		return (s_gsub(template, "{(%d+)}", function(i)
+			return tokens[tonumber(i) + 1] or "{" .. i .. "}"
+		end))
+	end
+end
+
+
+-- Многие моды в клиенте содержат название умения/пассивки/предмета параметром ("Allocates {0} if..."),
+-- в словаре статов такая строка записана с "#" на месте названия. Подменяем известное название
+-- (подпоследовательность слов, которая есть в Names) числовой меткой и переводим как обычный стат.
+local NAME_MARK = "987654321"
+local function translateStatNamed(body)
+	local words = { }
+	for word in body:gmatch("%S+") do
+		t_insert(words, word)
+	end
+	for len = math.min(7, #words), 1, -1 do
+		for first = 1, #words - len + 1 do
+			if words[first]:match("^[%u]") then
+				local span = t_concat(words, " ", first, first + len - 1)
+				local trimmed = span:gsub("[,%.]$", "")
+				local ru = names[trimmed]
+				if ru and #trimmed >= 4 then
+					local rest = { }
+					for i = 1, first - 1 do t_insert(rest, words[i]) end
+					t_insert(rest, NAME_MARK .. (span:match("[,%.]$") or ""))
+					for i = first + len, #words do t_insert(rest, words[i]) end
+					local joined = t_concat(rest, " ")
+					local result = translateStat(joined) or templateLookup(joined)
+					if result then
+						return (s_gsub(result, NAME_MARK, function() return ru end))
+					end
+				end
 			end
 		end
 	end
-	if not result then
-		noteMissing(body)
-		return text
+end
+
+-- Первая буква русской строки в нижний регистр (для вставки после "Пока ..., ")
+local function lowerFirst(s)
+	local b1, b2 = s:byte(1, 2)
+	if b1 == 0xD0 and b2 and b2 >= 0x90 and b2 <= 0x9F then
+		return "\208" .. string.char(b2 + 32) .. s_sub(s, 3)
+	elseif b1 == 0xD0 and b2 and b2 >= 0xA0 and b2 <= 0xAF then
+		return "\209" .. string.char(b2 - 32) .. s_sub(s, 3)
 	end
-	return lead .. result .. trail
+	return s
+end
+
+-- Верхний регистр кириллицы (UTF-8): а-п = D0 B0-BF, р-я = D1 80-8F, ё = D1 91
+local function upperCyr(s)
+	return (s_gsub(s, "([\208\209])([\128-\191])", function(a, b)
+		local c1, c2 = a:byte(), b:byte()
+		if c1 == 0xD0 and c2 >= 0xB0 then
+			return "\208" .. string.char(c2 - 32)
+		elseif c1 == 0xD1 and c2 <= 0x8F then
+			return "\208" .. string.char(c2 + 32)
+		elseif c1 == 0xD1 and c2 == 0x91 then
+			return "\208\129"
+		end
+	end))
+end
+
+-- Название умения/камня; у камней поддержки в строках модов нет слова "Support" в клиентском тексте
+local function skillName(name)
+	local base = name:match("^(.-) Support$")
+	local ru = (base and names[base]) or names[name]
+	if not ru then
+		-- В клиенте у поддержек название вида "Поддержка: Усилитель": слово "Поддержка" не нужно
+		local support = names[name .. " Support"]
+		ru = support and support:gsub("^[^:]+:%s*", "")
+	end
+	return ru
+end
+
+-- Строки модов, собираемые из шаблона и названия умения (в клиенте название подставляется
+-- отдельным параметром, поэтому в словаре статов такие строки не находятся по тексту)
+local compositeRules = {
+	{ "^Socketed Gems are Supported by [Ll]evel (%S+) (.+)$", function(lvl, gem)
+		local ru = skillName(gem)
+		return ru and ("Размещённые камни усилены камнем " .. ru .. " " .. lvl .. " уровня")
+	end },
+	{ "^Skills Socketed in your (.-) are Supported by [Ll]evel (%S+) (.+)$", function(slot, lvl, gem)
+		local ru, ruSlot = skillName(gem), names[slot]
+		return ru and ruSlot and ("Умения в слоте «" .. ruSlot .. "» усилены камнем " .. ru .. " " .. lvl .. " уровня")
+	end },
+	{ "^Skills granted by your Passive Tree are Supported by [Ll]evel (%S+) (.+)$", function(lvl, gem)
+		local ru = skillName(gem)
+		return ru and ("Умения от древа пассивных умений усилены камнем " .. ru .. " " .. lvl .. " уровня")
+	end },
+	{ "^([%+%-]?%S+) to Level of all (.+) Gems$", function(num, gem)
+		local ru = names[gem]
+		return ru and (num .. " к уровню всех камней умения " .. ru)
+	end },
+	{ "^Grants Level (%S+) (.+)$", function(lvl, gem)
+		local ru = names[gem]
+		return ru and ("Дарует умение " .. ru .. " " .. lvl .. " уровня")
+	end },
+	{ "^Grants Summon (.+)$", function(gem)
+		local ru = names["Summon " .. gem] or names[gem]
+		return ru and ("Дарует умение " .. ru)
+	end },
+}
+
+-- Условия-приставки вида "While a Unique Enemy is in your Presence, {0}": ключи словаря с "{0}" в конце
+local prefixRules = { }
+for _, dict in ipairs({ uiStrings, names }) do
+	for key, value in pairs(dict) do
+		local prefix = key:match("^([^{}]+, )%{0%}$")
+		local ruPrefix = prefix and value:match("^(.-)%{0%}$")
+		if ruPrefix then
+			t_insert(prefixRules, { prefix, ruPrefix })
+		end
+	end
+end
+
+-- Составные строки; возвращает перевод или nil
+local function translateComposite(body)
+	for _, rule in ipairs(compositeRules) do
+		local r = { body:match(rule[1]) }
+		if r[1] then
+			local res = rule[2](unpack(r))
+			if res then
+				return res
+			end
+		end
+	end
+	for _, rule in ipairs(prefixRules) do
+		if s_sub(body, 1, #rule[1]) == rule[1] then
+			local rest = lookup(s_sub(body, #rule[1] + 1))
+			if rest then
+				return rule[2] .. lowerFirst(rest)
+			end
+		end
+	end
+	-- "Подпись (+1.2%)": изменение характеристик в подсказках дерева и предметов
+	local withoutParen, paren = body:match("^(.-) (%([%+%-]?[%w%.,]+%%%))$")
+	if withoutParen then
+		local ru = lookup(withoutParen)
+		if ru then
+			return ru .. " " .. paren
+		end
+	end
+	-- "+1,234.5 Подпись", "+inf Подпись"
+	local num, label = body:match("^([%+%-]?[%d,]*%.?%d+%%?) (%a.-)$")
+	if not num then
+		num, label = body:match("^([%+%-]?inf) (%a.-)$")
+		num = num and num:gsub("inf", "\226\136\158")
+	end
+	if num then
+		local ru = lookup(label)
+		if ru then
+			return num .. " " .. ru
+		end
+	end
+	-- "Maxarius (Transcendence)": части в скобках переводятся отдельно
+	local outer, inner = body:match("^([^%(]-)%s+%(([^%)]+)%)$")
+	if outer and not s_find(inner, "%d") then
+		local ruOuter, ruInner = lookup(outer), lookup(inner)
+		if ruOuter and ruInner then
+			return ruOuter .. " (" .. ruInner .. ")"
+		end
+	end
+	-- Названия свойств-зачарований: "Enchantment A and B"
+	local enchantBody = body:match("^Enchantment (.+)$")
+	if enchantBody then
+		local out = { }
+		for part in (enchantBody .. " and "):gmatch("(.-) and ") do
+			local ru = lookup(part)
+			if not ru then
+				out = nil
+				break
+			end
+			t_insert(out, ru)
+		end
+		if out then
+			return "Зачарование: " .. t_concat(out, " и ")
+		end
+	end
+	-- "Строка 1/Строка 2": строки мода-зачарования, склеенные PoB в одну
+	if s_find(body, "/", 1, true) and not s_find(body, "%s/%s") then
+		local out = { }
+		for part in (body .. "/"):gmatch("(.-)/") do
+			local ru = lookup(part)
+			if not ru then
+				out = nil
+				break
+			end
+			t_insert(out, ru)
+		end
+		if out then
+			return t_concat(out, "/")
+		end
+	end
+	-- "Summon Chaos Golem of the Maelstrom": база и суффикс "of ..." переводятся отдельно
+	local prefixPart, suffixPart = body:match("^(.-) (of .+)$")
+	if prefixPart and names[prefixPart] and names[suffixPart] then
+		return names[prefixPart] .. " " .. names[suffixPart]
+	end
+	-- Название камня без слова "Support"/вариант "Vaal X of Y"
+	local supportName = names[body .. " Support"]
+	if supportName then
+		return supportName
+	end
+	local vaalBase, vaalAlt = body:match("^Vaal (.-) of (.+)$")
+	if vaalBase and names[vaalBase .. " of " .. vaalAlt] then
+		return names[vaalBase .. " of " .. vaalAlt] .. " ваал"
+	end
+	-- Подписи из Data/ModMap.lua: "Короткая подпись<много пробелов>описание обрезки<Название>"
+	local first, rest = body:match("^(.-)%s%s%s%s%s%s%s%s+(.*)$")
+	if first then
+		local ruFirst = lookup(first)
+		if ruFirst then
+			for i = 1, #rest do
+				local prev, cur = rest:sub(i - 1, i - 1), rest:sub(i, i)
+				if i == 1 or (prev:match("%l") and (cur:match("%u") or rest:sub(i, i + 2) == "of ")) then
+					local ruName = lookup(rest:sub(i))
+					if ruName then
+						return ruFirst .. " (" .. ruName .. ")"
+					end
+				end
+			end
+			return ruFirst
+		end
+	end
+	-- ВЕРХНИЙ РЕГИСТР ("RARE", "COLD"): переводим как обычное слово и поднимаем регистр
+	if #body >= 3 and body == body:upper() and body:match("^%u[%u%s]+$") then
+		local ru = uiStrings[body:sub(1, 1) .. body:sub(2):lower()] or names[body:sub(1, 1) .. body:sub(2):lower()]
+		if ru then
+			return upperCyr(ru)
+		end
+	end
+	-- Название предмета: "Имя, База" (имя редкого предмета - текст игры, переводим базу)
+	-- и магический "Приставка База суффикс"
+	local itemName, itemBase = body:match("^(.-), ([^,]+)$")
+	if itemBase and data and data.itemBases and data.itemBases[itemBase] and names[itemBase] then
+		return (uiStrings[itemName] or names[itemName] or namesFold[foldKey(itemName)] or itemName) .. ", " .. names[itemBase]
+	end
+	if data and data.itemBases and not s_find(body, "[%d%(%)%%:]") then
+		local words = { }
+		for word in body:gmatch("%S+") do
+			t_insert(words, word)
+		end
+		for len = math.min(5, #words), 2, -1 do
+			for first = 1, #words - len + 1 do
+				local base = t_concat(words, " ", first, first + len - 1)
+				if data.itemBases[base] and names[base] then
+					local before = t_concat(words, " ", 1, first - 1)
+					local after = t_concat(words, " ", first + len)
+					local ruBefore = before == "" and "" or (names[before] and (names[before] .. " "))
+					local ruAfter = after == "" and "" or (names[after] and (" " .. names[after]))
+					if ruBefore and ruAfter then
+						return ruBefore .. names[base] .. ruAfter
+					end
+				end
+			end
+		end
+	end
+	-- "Огонь, Холод": перечисления названий и тегов
+	if s_find(body, ", ", 1, true) then
+		local out = { }
+		for part in (body .. ", "):gmatch("(.-), ") do
+			local ru = lookup(part)
+			if not ru then
+				return nil
+			end
+			t_insert(out, ru)
+		end
+		return t_concat(out, ", ")
+	end
+end
+
+-- Перевод фрагмента без пробелов по краям и без цветовых кодов; nil, если не нашли
+lookup = function(body)
+	if body == "" or not body:match("%a") then
+		return nil
+	end
+	local result = uiStrings[body] or names[body] or namesFold[foldKey(body)]
+	if not result then
+		result = translateStat(body)
+		if result and not s_find(result, "[\208\209]") then
+			result = nil
+		end
+		result = result or translateStatNamed(body)
+	end
+	result = result or templateLookup(body)
+	if not result then
+		-- "Подпись: значение"
+		local label, sep, value = body:match("^(.-)(:%s*)(.*)$")
+		if label and label ~= "" and not s_find(value, "%s%s%s%s%s%s%s%s") then
+			local trLabel = lookup(label)
+			if trLabel then
+				result = trLabel .. sep .. (value ~= "" and (lookup(value) or value) or "")
+			end
+		end
+	end
+	return result or translateComposite(body)
+end
+
+-- Перевод фрагмента без цветовых кодов; quiet - не записывать промахи в Missing.txt
+local translateSegment
+translateSegment = function(text, quiet)
+	local lead, body, trail = text:match("^(%s*)(.-)(%s*)$")
+	if body == "" or not body:match("%a") then
+		return text, true
+	end
+	local result = lookup(body)
+	if not result and s_find(body, "\n", 1, true) then
+		-- Многострочный текст (подсказки, сообщения): каждая строка отдельно
+		local lines, allOk = { }, true
+		for line in (body .. "\n"):gmatch("([^\n]*)\n") do
+			local ru, ok = translateSegment(line, quiet)
+			t_insert(lines, ru)
+			allOk = allOk and ok
+		end
+		return lead .. t_concat(lines, "\n") .. trail, allOk
+	end
+	if not result then
+		if not quiet then
+			noteMissing(body)
+		end
+		return text, false
+	end
+	return lead .. result .. trail, true
 end
 
 local cache = { }
 local cacheSize = 0
 
 -- Переводит строку целиком, сохраняя цветовые коды ^7 и ^xRRGGBB
+local translate
 function russian.Translate(text)
 	if type(text) ~= "string" or text == "" then
 		return text
@@ -238,11 +576,17 @@ function russian.Translate(text)
 		return cached
 	end
 	local result
-	if s_find(text, "[\208\209]") or not s_find(text, "%a") then
+	local head, tail = text:match("^(.-)(%s*%([^()]*[\208\209][^()]*%))$")
+	if head and head ~= "" and not s_find(head, "[\208\209]") then
+		-- Английская фраза с русской припиской в скобках
+		result = translate(head) .. tail
+	elseif s_find(text, "[\208\209]") or not s_find(text, "%a") then
 		-- Уже по-русски или без слов
 		result = text
 	else
 		local parts = { }
+		local segments = { }
+		local allOk = true
 		local pos = 1
 		while true do
 			local s, e = s_find(text, "%^x%x%x%x%x%x%x", pos)
@@ -253,12 +597,46 @@ function russian.Translate(text)
 			if not s then
 				break
 			end
-			t_insert(parts, translateSegment(s_sub(text, pos, s - 1)))
+			local seg, ok = translateSegment(s_sub(text, pos, s - 1), true)
+			t_insert(segments, s_sub(text, pos, s - 1))
+			t_insert(parts, seg)
+			allOk = allOk and ok
 			t_insert(parts, s_sub(text, s, e))
 			pos = e + 1
 		end
-		t_insert(parts, translateSegment(s_sub(text, pos)))
+		local seg, ok = translateSegment(s_sub(text, pos), true)
+		t_insert(segments, s_sub(text, pos))
+		t_insert(parts, seg)
+		allOk = allOk and ok
 		result = t_concat(parts)
+		local lettered = 0
+		for _, segment in ipairs(segments) do
+			if s_find(segment, "%a%a%a") then
+				lettered = lettered + 1
+			end
+		end
+		if lettered >= 2 then
+			-- "Herald of Ash's base ^xB97123Burning ^7damage": по сегментам получится мешанина
+			local plain = s_gsub(s_gsub(text, "%^x%x%x%x%x%x%x", ""), "%^%d", "")
+			local wholeResult, wholeOk = translateSegment(plain, true)
+			if wholeOk then
+				result = (text:match("^(%^x%x%x%x%x%x%x)") or text:match("^(%^%d)") or "") .. wholeResult
+				allOk = true
+			end
+		end
+		if not allOk then
+			-- Цветовой код может разрезать фразу ("^x7070FFМана ^7spent Recently"): переводим
+			-- строку без кодов и оставляем только код в начале
+			local plain = s_gsub(s_gsub(text, "%^x%x%x%x%x%x%x", ""), "%^%d", "")
+			local wholeResult, wholeOk = translateSegment(plain, true)
+			if wholeOk and wholeResult ~= plain then
+				result = (text:match("^(%^x%x%x%x%x%x%x)") or text:match("^(%^%d)") or "") .. wholeResult
+			else
+				for _, segment in ipairs(segments) do
+					translateSegment(segment, false)
+				end
+			end
+		end
 	end
 	if cacheSize > 50000 then
 		cache = { }
@@ -269,7 +647,7 @@ function russian.Translate(text)
 	return result
 end
 
-local translate = russian.Translate
+translate = russian.Translate
 russian.NormalizeNumbers = normalizeNumbers
 russian.FormatTemplate = formatTemplate
 

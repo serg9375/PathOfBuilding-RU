@@ -1,0 +1,168 @@
+# Ручной перевод строк, найденных проверкой покрытия (ru/tools/coverage.lua). Терминология клиента PoE.
+# Формат: английский<TAB>русский. "#" - число (в переводе подставляется на место "#").
+# Конфигурация: подписи с числом
+# Carrion Golem = # Chaos Golem:	# Трупный голем = # Голем хаоса:
+# Chaos Golem = # Stone Golem:	# Голем хаоса = # Каменный голем:
+# Stone Golem = # Carrion Golem:	# Каменный голем = # Трупный голем:
+# of Active Arrows:	Активных стрел:
+# of Active Spectral Tigers:	Активных призрачных тигров:
+# of Active Spectral Wolves:	Активных призрачных волков:
+# of Barkskin Stacks:	Стаков дубовой кожи:
+# of Bleeds on enemy (if not maximum):	Кровотечений на враге (если не макс.):
+# of Blitz Charges (if not maximum):	Зарядов разгона (если не макс.):
+# of Blood Charges (if not maximum):	Зарядов крови (если не макс.):
+# of Bloodsoaked Banner stacks on enemy	Стаков Окровавленного знамени на враге
+# of Blooms nearby (if not maximum):	Цветков рядом (если не макс.):
+# of Brands attached to enemy (if not maximum):	Клейм на враге (если не макс.):
+# of Brine Charges (if not maximum):	Морских зарядов (если не макс.):
+# of Casts currently waiting:	Ожидающих сотворений чар:
+# of Challenger Charges (if not maximum):	Зарядов претендента (если не макс.):
+# of Cinderflame stacks on enemy:	Стаков Угольного пламени на враге:
+# of Corpses Consumed Recently:	Поглощено трупов недавно:
+# of Corrosion Stacks:	Стаков коррозии:
+# of Corrupting Cry stacks on enemy	Стаков Оскверняющего клича на враге
+# of Crab Barriers (if not maximum):	Крабовых барьеров (если не макс.):
+# of Empty White Sockets	Пустых белых гнёзд
+# of Empty Blue Sockets	Пустых синих гнёзд
+# of Empty Green Sockets	Пустых зелёных гнёзд
+# of Empty Red Sockets	Пустых красных гнёзд
+# of Endurance Charges (if not maximum):	Зарядов выносливости (если не макс.):
+# of Endurance Charges lost Recently:	Потеряно зарядов выносливости недавно:
+# of Enemies Killed Recently:	Убито врагов недавно:
+# of Enemies Killed by Minions Recently:	Убито врагов приспешниками недавно:
+# of Enemies Killed by Totems Recently:	Убито врагов тотемами недавно:
+# of Enemies affected:	Затронуто врагов:
+# of Ensnare Stacks:	Стаков западни:
+# of Fleshrend stacks on enemy:	Стаков Разрывания плоти на враге:
+# of Fortification Stacks (if not maximum):	Стаков укрепления (если не макс.):
+# of Fragile Regrowth Stacks:	Стаков Хрупкого восстановления:
+# of Frenzy Charges (if not maximum):	Зарядов ярости (если не макс.):
+# of Gale Force:	Силы шторма:
+# of Ghost Shrouds (if not maximum):	Призрачных покровов (если не макс.):
+# of Grasping Vines affecting enemy:	Цепких лоз на враге:
+# of Hits Suppressed Recently:	Подавлено ударов недавно:
+# of Impales on enemy (if not maximum):	Проколов на враге (если не макс.):
+# of Inspiration Charges (if not maximum):	Зарядов вдохновения (если не макс.):
+# of Intensity:	Напряжённости:
+# of Lunar Protection:	Лунной защиты:
+# of Lunar Resistance:	Лунного сопротивления:
+# of Mania Stacks	Стаков мании
+# of Mines Detonated Recently:	Взорвано шахт недавно:
+# of Mines per throw:	Шахт за бросок:
+# of Minion Soul Eater Stacks:	Стаков Пожирателя душ у приспешников:
+# of Momentum (if not average):	Импульса (если не среднее):
+# of Nearby Allies:	Союзников рядом:
+# of Nearby Bleeding Enemies:	Кровоточащих врагов рядом:
+# of Nearby Corpses:	Трупов рядом:
+# of Nearby Non-Golem Minions:	Приспешников-не-големов рядом:
+# of Non-Instant Spells Cast Recently:	Сотворено неммгновенных чар недавно:
+# of Non-Shocked Enemies Shocked Recently:	Не поражённых шоком врагов, поражённых шоком недавно:
+# of Otherworldly Pressure Stacks:	Стаков Потустороннего натиска:
+# of Overlapping Beams:	Перекрывающихся лучей:
+# of Overlapping Pods:	Перекрывающихся коконов:
+# of Overlapping Spikes:	Перекрывающихся шипов:
+# of Overloaded Intensity:	Перегруженной интенсивности:
+# of Permanent Minions (if not maximum):	Постоянных приспешников (если не макс.):
+# of Poison on You:	Ядов на вас:
+# of Poison on enemy:	Ядов на враге:
+# of Poisons applied Recently:	Наложено ядов недавно:
+# of Power Charges (if not maximum):	Зарядов энергии (если не макс.):
+# of Rampage Kills:	Убийств Буйства:
+# of Recently Applied Ailments:	Недавно наложенных состояний:
+# of Rupture stacks?	Стаков Разрывания?
+# of Sextants affecting the area	Секстантов, влияющих на область
+# of Shotgunning Projectiles:	Снарядов-дроби:
+# of Siphoning Charges (if not maximum):	Зарядов переливания (если не макс.):
+# of Skills Used Recently:	Использовано умений недавно:
+# of Snipe stages:	Стадий Прицельного выстрела:
+# of Soul Eater Stacks:	Стаков Пожирателя душ:
+# of Spider's Web Stacks:	Стаков Паучьей паутины:
+# of Spiders:	Пауков:
+# of Spirit Charges:	Зарядов духа:
+# of Spirit Infusions:	Насыщений духом:
+# of Summoned Minions (if not maximum):	Призванных приспешников (если не макс.):
+# of Summoned Totems (if not maximum):	Установленных тотемов (если не макс.):
+# of Sunscald Stacks:	Стаков Солнечного ожога:
+# of Traps Triggered Recently:	Сработало ловушек недавно:
+# of Traps per throw:	Ловушек за бросок:
+# of Trauma Stacks:	Стаков травмы:
+# of Vaal Skills used in the past 8 Seconds:	Умений ваал за последние 8 секунд:
+# of Virulence Stacks:	Стаков заразности:
+# of Warcries Used Recently:	Использовано боевых кличей недавно:
+# of Weeping Black stacks on enemy:	Стаков Чёрного Плача на враге:
+# of Withered Stacks on you:	Стаков истощения на вас:
+# of Withered Stacks:	Стаков истощения:
+# of Freeze / Shock / Ignite on enemy:	Заморозка / Шок / Поджог на враге (#):
+# of Mana spent Recently:	Потрачено маны недавно:
+# of Shocked Enemies Killed Recently:	Убито поражённых шоком врагов недавно:
+# of Ignites applied Recently:	Наложено поджогов недавно:
+# of Life spent Recently:	Потрачено здоровья недавно:
+# of active Brands:	Активных клейм:
+# of burning debuffs on enemy:	Горящих эффектов на враге:
+# of linked Targets:	Связанных целей:
+# of nearby Enemies:	Врагов рядом:
+# of nearby Rare or Unique Enemies:	Редких и уникальных врагов рядом:
+# of non-vaal skill Summoned Minions:	Приспешников от умений не ваал:
+# of seconds Affected by a Warcry Buff:	Секунд под действием боевого клича:
+# of times Skill has Chained:	Раз умение цепляло:
+# of times Skill has Forked:	Раз умение раздваивалось:
+# of times Skill has Pierced:	Раз умение пронзало:
+# of times you have been Hit Recently:	Раз вас ударили недавно:
+# of times your Attacks have Crit Recently:	Раз ваши атаки критовали недавно:
+#% of Curse Expired on enemy:	% проклятия истекло на враге:
+Consumed 8 Steel Shards Recently?	Потрачено 8 стальных осколков недавно?
+Count Skill Reservation towards eHP?	Учитывать удержание умений в эффективном здоровье?
+Custom PvP Damage multiplier percent:	Свой множитель урона PvP, %:
+Disable EHP gain when hit:	Отключить прирост ЭЗ при ударе:
+Do you use Brine Charges?	Используете морские заряды?
+EHP calc unlucky:	Расчёт ЭЗ (невезение):
+Eater Beam	Луч Пожирателя
+Exarch Ball	Шар Экзарха
+Gamblesprint Movement Speed	Скорость передвижения (Дух азарта)
+Have you used a Retaliation Skill Recently?	Использовали умение возмездия недавно?
+Include in Mana spent Recently?	Учитывать в потраченной недавно мане?
+Maven Fireball	Огненный шар Мейвен
+Maven Memory Game	Игра на память Мейвен
+Missing unreserved Life % (override):	Недостающее неудержанное здоровье, % (своё):
+PvP Tvalue override (ms):	Своё значение T для PvP (мс):
+PvP damage scaling in effect	Действует масштабирование урона PvP
+Shaper Ball	Шар Создателя
+Shaper Beam	Луч Создателя
+Shaper Slam	Удар Создателя
+Sirus Meteor	Метеор Сируса
+# of Mana spent Recently	Потрачено маны недавно
+# of Life spent Recently	Потрачено здоровья недавно
+# of Warcries Used Recently	Использовано боевых кличей недавно
+# of Summoned Totems (if not maximum)	Установленных тотемов (если не макс.)
+Explosion (# of fuses)	Взрыв (запалов: #)
+-X% maximum Res	-X% макс. сопр.
+Boss Inc Damage / Speed	Босс: ув. урон / скорость
+Cannot Leech	Нельзя похищать
+Cannot Regen	Нет регенерации
+Elemental Ailments on Hit	Стихийные состояния при ударе
+Enemy Cannot Be Slowed	Врага нельзя замедлить
+Enemy Critical Strike	Крит врага
+Enemy Impale	Прокол врага
+Enemy Inc Damage	Враг: ув. урон
+Enemy Inc Speed	Враг: ув. скорость
+Enemy Phys As Chaos	Враг: физ. как хаос
+Enemy Phys As Cold	Враг: физ. как холод
+Enemy Phys As Fire	Враг: физ. как огонь
+Enemy Phys As Lightning	Враг: физ. как молния
+Enemy Phys D R	Враг: физ. снижение урона
+Enemy Resist	Сопротивления врага
+Enemy has inc. Accuracy: / Players have to amount of Suppressed Spell Damage Prevented	Меткость врага ув. / Игроки: меньше подавленного урона чар
+Enemy is Hexproof?	Враг защищён от порчи?
+Enemy takes red. Extra Crit Damage:	Враг получает ум. доп. крит. урона:
+Hits always Ignites	Удары всегда поджигают
+Less Accuracy	Меньше меткости
+Less Area of Effect:	Меньше области действия:
+Less Cooldown Recovery	Меньше восст. перезарядки
+Less Curse effect	Меньше эффекта проклятий
+Less Recovery Rate of Life and Energy Shield:	Меньше скорости восст. здоровья и ЭЩ:
+Poison On Hit	Яд при ударе
+Reduced Aura Effect	Ум. эффект аур
+Reduced Block Chance / less Armour:	Ум. шанс блока / меньше брони:
+avoid Elemental Ailments:	Избегание стихийных состояний:
+avoid Poison and Bleed:	Избегание яда и кровотечения:
+reduced Flask Charges	Ум. заряды флаконов

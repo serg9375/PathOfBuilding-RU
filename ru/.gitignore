@@ -4,3 +4,4 @@ ui_tr/*.txt
 local.json
 .client_state
 __pycache__/
+tools/coverage_out.tsv

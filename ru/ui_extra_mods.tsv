@@ -1,0 +1,194 @@
+# Свойства предметов/умений, которых нет в описаниях статов клиента. Формат как в ui_extra.tsv, "#" - число.
+# to number of Sacred Wisps Summoned	# к числу призываемых Священных огоньков
+#% chance to Avoid Elemental Damage from Hits during Soul Gain Prevention	#% шанс избежать стихийного урона от ударов во время предотвращения получения душ
+#% chance to gain an Frenzy Charge on Kill	#% шанс получить заряд ярости при убийстве
+#% chance to gain an Power Charge on Kill	#% шанс получить заряд энергии при убийстве
+#% increased Mine Laying Speed	#% повышение скорости установки мин
+#% chance that if you would gain Endurance Charges, you instead gain up to your maximum number of Endurance Charges	#% шанс, что при получении зарядов выносливости вы получите их до максимума
+#% chance that if you would gain Power Charges, you instead gain up to your maximum number of Power Charges	#% шанс, что при получении зарядов энергии вы получите их до максимума
+#% increased Critical Strike Chance for Spells	#% повышение шанса критического удара чарами
+#% reduced Reflected Damage taken during Effect	#% уменьшение получаемого отражённого урона во время действия эффекта
+# to Weapon Range	# м к дальности оружия
+#% increased Movement Speed for you and nearby Allies	#% повышение скорости передвижения у вас и союзников рядом
+#% less Effect of Curses from Socketed Hex Skills	#% меньше эффекта проклятий от умений порчи в гнёздах
+Action Speed cannot be Slowed below Base Value if you've cast Temporal Chains in the past # seconds	Скорость действий не может быть снижена ниже базового значения, если вы накладывали Путы времени за последние # с
+Attack skills can have # additional Totem Summoned at a time	Умения атак могут иметь на # тотем больше, одновременно установленный
+Bathed in the blood of # sacrificed in the name of Doryani	Омыто кровью # жертв, принесённых во имя Дориани
+Bathed in the blood of # sacrificed in the name of Mazcotl	Омыто кровью # жертв, принесённых во имя Мазкотля
+Bathed in the blood of # sacrificed in the name of Xibaqua	Омыто кровью # жертв, принесённых во имя Шибаквы
+Bathed in the blood of # sacrificed in the name of Zerphi	Омыто кровью # жертв, принесённых во имя Зерфи
+Can Consume # Uncorrupted Support Gems	Может поглотить неосквернённых камней поддержки: #
+Carved to glorify # new faithful converted by High Templar Dominus	Высечено во славу # новых верующих, обращённых верховным жрецом Владыкой
+Carved to glorify # new faithful converted by High Templar Maxarius	Высечено во славу # новых верующих, обращённых верховным жрецом Макерием
+Carved to glorify # new faithful converted by High Templar Avarius	Высечено во славу # новых верующих, обращённых верховным жрецом Аварием
+Commissioned # coins to commemorate Caspiro	Заказано # монет в память о Каспиро
+Commissioned # coins to commemorate Chitus	Заказано # монет в память о Хитусе
+Commissioned # coins to commemorate Victario	Заказано # монет в память о Викторио
+Commissioned # coins to commemorate Cadiro	Заказано # монет в память о Кадиро
+Denoted service of # dekhara in the akhara of Asenath	Засвидетельствована служба # дехара в акхаре Асенат
+Denoted service of # dekhara in the akhara of Deshret	Засвидетельствована служба # дехара в акхаре Дешрет
+Denoted service of # dekhara in the akhara of Nasima	Засвидетельствована служба # дехара в акхаре Насимы
+Duelist: # to Melee Strike Range	Дуэлянт: # к дальности ударов в ближнем бою
+Enemies killed explode dealing #% of their Life as Fire Damage	Убитые враги взрываются, нанося урон огнём в размере #% их здоровья
+Gain an Endurance Charge every second if you've been Hit Recently	Вы получаете заряд выносливости каждую секунду, если вас недавно ударили
+Has not Consumed any Gems	Не поглотил ни одного камня
+Minions Convert #% of their Maximum Life to Maximum Energy Shield per #% Chaos Resistance they have	Приспешники превращают #% максимума здоровья в максимум энергетического щита за каждые #% сопротивления хаосу
+Passives in radius are Conquered by the Templars	Пассивные умения в радиусе завоёваны Жрецами
+Projectiles Return to you from final target	Снаряды возвращаются к вам от последней цели
+Projectiles from Attacks have #% chance to Maim on Hit while you have a Bestial Minion	Снаряды атак с шансом #% накладывают Увечье при ударе, пока у вас есть Звериный приспешник
+Projectiles from Attacks have #% chance to Poison on Hit while you have a Bestial Minion	Снаряды атак с шансом #% отравляют при ударе, пока у вас есть Звериный приспешник
+Projectiles from Attacks have #% chance to inflict Bleeding on Hit while you have a Bestial Minion	Снаряды атак с шансом #% накладывают кровотечение при ударе, пока у вас есть Звериный приспешник
+Regenerate # Life over # second for each Spell you Cast	Восстанавливает # здоровья за # с за каждые сотворённые чары
+Requires Level #	Требуется уровень #
+Shock nearby Enemies for # Seconds when you Focus	Поражает шоком врагов рядом на # с при использовании Фокуса
+Socketed Gems have #% reduced Mana Reservation Efficiency	Камни в гнёздах имеют на #% меньше эффективности удержания маны
+Socketed Gems have #% reduced Mana Cost	Камни в гнёздах имеют на #% меньше расхода маны
+Socketed Lightning Spells deal #% increased Spell Damage if Triggered	Чары молнии в гнёздах наносят на #% больше урона чарами, если вызваны
+Strike if Intelligence is your highest Attribute	удар, если интеллект - ваш высший атрибут
+Subjugating # souls in the thrall of Amanamu	Покорено # душ в рабстве у Аманаму
+Subjugating # souls in the thrall of Kurgal	Покорено # душ в рабстве у Кургала
+Subjugating # souls in the thrall of Tecrod	Покорено # душ в рабстве у Текрода
+Subjugating # souls in the thrall of Ulaman	Покорено # душ в рабстве у Уламана
+Templar: #% Chance to Block Attack and Spell Damage	Жрец: #% к шансу блокировать урон от атак и чар
+Trigger Socketed Spells when you Focus	Вызывает чары в гнёздах при использовании Фокуса
+When you Kill a Shocked Enemy, inflict an equivalent Shock on each nearby Enemy	При убийстве врага под шоком накладывает такой же шок на каждого врага рядом
+Witch: #% of Mana Regenerated per second	Ведьма: #% маны регенерируется в секунду
+With a Ghastly Eye Jewel Socketed, Minions have #% chance to gain Unholy Might on Hit with Spells	Если в гнезде Самоцвет призрачного глаза, приспешники с шансом #% получают Нечестивое могущество при ударе чарами
+With at least # Strength in Radius, Heavy Strike has a	При наличии не менее # силы в радиусе Тяжёлый удар имеет
+wielding a Bow, with a # second Cooldown	с луком в руках, перезарядка # с
+you inflict Poison with this weapon	вы накладываете яд этим оружием
+#% Chance to Block Attack and Spell Damage	#% к шансу блокировать урон от атак и чар
+#% of Mana Regenerated per second	#% маны регенерируется в секунду
+#% of Life Regenerated per second	#% здоровья регенерируется в секунду
+Karui Stone Hook	Каруйский каменный крюк
+Passive Skills in radius of # can be allocated without being connected to your tree	Пассивные умения в радиусе «#» могут быть выбраны без связи с остальным деревом
+Only affects Passives in #	Влияет только на пассивные умения в «#»
+Allocates # if you have the matching modifier on Forbidden Flame	Дарует умение «#», если у вас есть аналогичное свойство на Запретном пламени
+Allocates # if you have the matching modifier on Forbidden Flesh	Дарует умение «#», если у вас есть аналогичное свойство на Запретной плоти
+Avian Twins Talisman (Cold-To-Fire)	Талисман пернатых близнецов (холод в огонь)
+Avian Twins Talisman (Cold-To-Lightning)	Талисман пернатых близнецов (холод в молнию)
+Avian Twins Talisman (Fire-To-Cold)	Талисман пернатых близнецов (огонь в холод)
+Avian Twins Talisman (Fire-To-Lightning)	Талисман пернатых близнецов (огонь в молнию)
+Avian Twins Talisman (Lightning-To-Cold)	Талисман пернатых близнецов (молния в холод)
+Avian Twins Talisman (Lightning-To-Fire)	Талисман пернатых близнецов (молния в огонь)
+Monkey Paw Talisman (Frenzy)	Талисман обезьяньей лапы (ярость)
+Monkey Paw Talisman (Power)	Талисман обезьяньей лапы (энергия)
+Two-Stone Ring (Fire/Cold)	Кольцо с двумя камнями (огонь/холод)
+Two-Stone Ring (Cold/Lightning)	Кольцо с двумя камнями (холод/молния)
+Two-Stone Ring (Fire/Lightning)	Кольцо с двумя камнями (огонь/молния)
+Players have minus #% to all maximum Resistances	У игроков минус #% ко всем максимальным сопротивлениям
+Players have minus #% to amount of Suppressed Spell Damage Prevented	У игроков минус #% к доле предотвращённого подавлением урона от чар
+i.e. Hits before death should be more than # to survive	т.е. для выживания число ударов до смерти должно быть больше #
+It is three separate hits, and has a large DoT effect.  Neither is taken into account here.	Это три отдельных удара с сильным эффектом урона со временем. Здесь ни то, ни другое не учитывается.
+#% increased Movement Speed for each Enemy within # metres, up to #%	#% повышение скорости передвижения за каждого врага в радиусе # м, до #%
+#% additional Physical Damage Reduction for each Enemy within # metres, up to #%	#% дополнительного снижения физического урона за каждого врага в радиусе # м, до #%
+#% additional Physical Damage Reduction while there is only one Enemy within # metres	#% дополнительного снижения физического урона, пока в радиусе # м только один враг
+#% reduced Elemental Damage taken if you haven't been Hit Recently	#% уменьшение получаемого стихийного урона, если вас недавно не ударяли
+You cannot be Stunned if you've been Stunned or Blocked a Stunning Hit in the past # seconds	Вас нельзя оглушить, если вы были оглушены или блокировали оглушающий удар за последние # с
+Atziri Flameblast: The Uber variant has # Fire penetration (Applied on Pinnacle And Uber)	Огненный взрыв Атзири: у убер-варианта # пробивания огня (применяется на верховном и убер)
+Cortex Ground Degen: Damage Over Time skill	Урон от земли Коры: умение урона со временем
+Eater Beam: Allocating Insatiable Appetite causes the beam to always shock for at least #%	Луч Пожирателя: при выбранном «Ненасытном аппетите» луч всегда шокирует не менее чем на #%
+Exarch Ball: Spawns ## waves of balls depending on which fight and which ball phase, Cannot be Blocked, Dodged, or Suppressed	Шар Экзарха: создаёт ## волн шаров в зависимости от боя и фазы; нельзя блокировать, уклониться или подавить
+Maven Fireball: Allocating Throw the Gauntlet increases Damage by a further #% (Applied on Uber) and causes the fireball to have # Fire penetration (Applied on Uber)	Огненный шар Мейвен: при выбранном «Брошенном вызове» урон дополнительно повышается на #% (на убер), а шар получает # пробивания огня (на убер)
+Maven Memory Game: Cannot be Blocked, Dodged, or Suppressed.	Игра на память Мейвен: нельзя блокировать, уклониться или подавить.
+Shaper Ball: Allocating Cosmic Wounds increases the penetration to #% (Applied on Uber) and adds # projectiles	Шар Создателя: при выбранных «Космических ранах» пробивание повышается до #% (на убер) и добавляется # снаряда
+Shaper Beam: Damage Over Time skill	Луч Создателя: умение урона со временем
+Shaper Slam: Cannot be Evaded.  Allocating Cosmic Wounds increases Damage by a further #% (Applied on Uber) and cannot be blocked or dodged	Удар Создателя: нельзя уклониться. При выбранных «Космических ранах» урон дополнительно повышается на #% (на убер), нельзя блокировать или уклониться
+Sirus Meteor: Earlier ones with less walls do less damage. Allocating The Perfect Storm increases Damage by a further #% (Applied on Uber)	Метеор Сируса: ранние метеоры с меньшим числом стен наносят меньше урона. При выбранной «Идеальной буре» урон дополнительно повышается на #% (на убер)
+raising up to #% as they stay in the Aura for # seconds	повышаясь до #% по мере пребывания в ауре # с
+Animated Weapons are transformed into random Unique	Живое оружие превращается в случайные уникальные
+Attacks Exerted by this Skill cannot be Exerted by other Skills	Атаки, усиленные этим умением, не могут быть усилены другими умениями
+Consumes # Charge per Projectile Fired from # Flask of each valid type, if possible	Расходует # заряд за каждый выпущенный снаряд из # флакона каждого подходящего типа, если возможно
+Creates # caught Projectiles per second	Создаёт # пойманных снарядов в секунду
+Creates up to # caught Projectiles immediately	Сразу создаёт до # пойманных снарядов
+Enemies on the Cursed Ground from a Supported Skill are Cursed with that Hex	Враги на проклятой земле от поддерживаемого умения получают эту порчу
+Final Burst cannot Knockback	Финальный взрыв не отбрасывает
+Final Burst has #% more Radius	Финальный взрыв имеет на #% больше радиуса
+Gain # Momentum every # seconds while Channelling a Supported Skill	Вы получаете # Импульс каждые # с, подготавливая поддерживаемое умение
+Hexes from Supported Skills have no Duration	Порчи от поддерживаемых умений не имеют длительности
+Lose a Blood Charge when an Enemy Dies while affected by this Skill's Debuff	Теряет заряд крови, когда умирает враг под действием отрицательного эффекта этого умения
+Lose all Momentum if you Move	Вы теряете весь Импульс, если двигаетесь
+Trauma lasts # seconds	Травма длится # с
+Weapons with Level Requirement between # and #	Оружие с требованием уровня от # до #
+When taking Damage from Hits, #% of Life loss below half Life is Prevented, then #% of Life loss prevented this way is lost over # seconds	При получении урона от ударов предотвращается #% потери здоровья ниже половины, затем #% предотвращённой потери теряется в течение # с
+radius of # metres of the first Enemy struck	радиусе # м от первого поражённого врага
+Can Store # Use (# Souls)	Может хранить использований: # (# душ)
+Use (# Souls)	использований (# душ)
+Cost: # Mana, # Life, # Energy Shield	Расход: # маны, # здоровья, # энергетического щита
+No changes from allocating this node.	Выбор этого узла ничего не меняет.
+#m AoE Radius	# м радиуса области действия
+#s Totem Placement Time	# с времени установки тотема
+inf Chaos Max Hit	∞ максимальный удар хаосом
+(Elemental Ailments are Ignited, Scorched, Chilled, Frozen, Brittled, Shocked, and Sapped)	(Стихийные состояния: поджог, опаление, охлаждение, заморозка, хрупкость, шок и ослабление)
+Non-Damaging Elemental Ailments you inflict spread to nearby enemies within # metres	Безуронные стихийные состояния, которые вы накладываете, распространяются на врагов в радиусе # м
+Maxarius (Transcendence)	Макерий (Непостижимость)
+Mazcotl (Immortal Ambition)	Мазкотль (Бессмертные амбиции)
+Medved (The Unbreaking Circle)	Медведь (Неразмыкаемый круг)
+Nasima (Second Sight)	Насима (Ясновидение)
+Rakiata (Tempered by War)	Ракиата (Закалённые войной)
+Uhtred (Celestial Mathematics)	Утред (Небесная математика)
+Ulaman (Weighted Exchange)	Уламан (Взвешенный обмен)
+Victario (Supreme Grandstanding)	Викторио (Величайшее тщеславие)
+Vorana (Black Scythe Training)	Ворана (Подготовка Чёрной косы)
+Xibaqua (Divine Flesh)	Шибаква (Божественная плоть)
+Variant: Maxarius (Transcendence)	Вариант: Макерий (Непостижимость)
+Variant: Mazcotl (Immortal Ambition)	Вариант: Мазкотль (Бессмертные амбиции)
+Variant: Medved (The Unbreaking Circle)	Вариант: Медведь (Неразмыкаемый круг)
+Variant: Nasima (Second Sight)	Вариант: Насима (Ясновидение)
+Variant: Rakiata (Tempered by War)	Вариант: Ракиата (Закалённые войной)
+Variant: Uhtred (Celestial Mathematics)	Вариант: Утред (Небесная математика)
+Variant: Ulaman (Weighted Exchange)	Вариант: Уламан (Взвешенный обмен)
+Variant: Victario (Supreme Grandstanding)	Вариант: Викторио (Величайшее тщеславие)
+Variant: Vorana (Black Scythe Training)	Вариант: Ворана (Подготовка Чёрной косы)
+Variant: Xibaqua (Divine Flesh)	Вариант: Шибаква (Божественная плоть)
+(Guard)	(защита)
+# to #	# - #
+Active	Активное
+(Active)	(Активно)
+All of these effects can be found in the Calcs tab	Все эти эффекты можно найти во вкладке «Расчёты»
+Auras with the highest effect will take priority, your curses will take priority over a support's	Ауры с наибольшим эффектом имеют приоритет, ваши проклятия приоритетнее проклятий поддержки
+Socket ##	Гнездо #
+Inspiration Charges	Заряды вдохновения
+Chaos Max Hit	макс. удар хаосом
+To import a build it must be exported with "Export support" enabled in the import/export tab	Чтобы импортировать билд, он должен быть экспортирован с включённым «Поддержка экспорта» во вкладке импорта/экспорта
+Additional Crafted Modifier	доп. созданное свойство
+Additional Crafting Modifier	доп. свойство создания
+Ailment Modifier Effect	эффект свойств состояний
+Attribute Modifier Effect	эффект свойств атрибутов
+Attribute Requirement	требование атрибутов
+Attribute Requirements	требования атрибутов
+Attribute Requirement Penalty	штраф к требованиям атрибутов
+Attribute Requirements Penalty	штраф к требованиям атрибутов
+Caster Damage Modifier Effect	эффект свойств урона чарами
+Chaos Modifier Effect	эффект свойств хаоса
+Cold Modifier Effect	эффект свойств холода
+Critical Modifier Effect	эффект свойств критов
+Critical Modifier Effect Penalty	штраф к эффекту свойств критов
+Damage Modifier Effect Penalty	штраф к эффекту свойств урона
+Decaying Capacity	вместимость распада
+Decaying Duration	длительность распада
+Decaying Effect	эффект распада
+Decaying Efficiency	эффективность распада
+Defence Modifier Effect	эффект свойств защиты
+Defence Modifier Effect Penalty	штраф к эффекту свойств защиты
+Fire Modifier Effect	эффект свойств огня
+Life Modifier Effect	эффект свойств здоровья
+Life Modifier Effect Penalty	штраф к эффекту свойств здоровья
+Lightning Modifier Effect	эффект свойств молнии
+Mana Modifier Effect	эффект свойств маны
+No Blue Sockets	без синих гнёзд
+No Green Sockets	без зелёных гнёзд
+No Red Sockets	без красных гнёзд
+Only Blue Sockets	только синие гнёзда
+Only Green Sockets	только зелёные гнёзда
+Only Red Sockets	только красные гнёзда
+Physical Modifier Effect	эффект свойств физики
+Resistance Modifier Effect	эффект свойств сопротивлений
+Resistance Modifier Effect Penalty	штраф к эффекту свойств сопротивлений
+Socket Penalty	штраф к гнёздам
+Sockets Are Linked	гнёзда связаны
+Speed Modifier Effect	эффект свойств скорости
+Speed Modifier Effect Penalty	штраф к эффекту свойств скорости
+White Socket	белое гнездо
+White Sockets	белые гнёзда
+Enchantment	Зачарование

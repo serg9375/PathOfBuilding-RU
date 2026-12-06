@@ -1,0 +1,239 @@
+# Строки интерфейса из исходников PoB, не попавшие в ui_tr (в т.ч. с многоточием в конце). Формат как в ui_extra.tsv.
+Manage...	Управление...
+Craft item...	Создать предмет...
+Create custom...	Свой предмет...
+Import...	Импорт...
+Act	Акт
+Questpoints	Квестовые очки
+Extra Skillpoints	Доп. очки умений
+Arm	Рука
+Body	Тело
+Leg	Нога
+Front	Спереди
+Ring2	Кольцо 2
+Ring3	Кольцо 3
+Bosses	Боссы
+Supports	Поддержки
+Spawns	Появления
+Reason	Причина
+Sockets.	Гнёзда.
+Blightcore	Ядро Скверны
+Maxroll	Maxroll
+HC SSF	HC SSF
+Corpse Only	Только трупы
+Damage Buff.	Усиление урона.
+Damage taken	Получаемый урон
+Reservation Eff.	Эфф. удержания
+Base Movement Speed	Базовая скорость передвижения
+Effective "Health" Pool	Эффективный пул «здоровья»
+Charges/s	Зарядов/с
+Score Breakdown	Разбор оценки
+Minion Stats	Характеристики приспешника
+Monster Stats	Характеристики монстра
+Stat Tester	Проверка характеристик
+Usage Tips	Советы по использованию
+Available Items	Доступные предметы
+Estimated Progress	Ожидаемый прогресс
+Current Path	Текущий путь
+New/Copy Custom	Новый / копия
+Keep regular + presence	Оставить обычные + присутствие
+More Recovery Rate	Больше скорости восстановления
+Missing unreserved Life % (override)	Недостающее неудержанное здоровье, % (своё)
+Notable positions (relative to entrance)	Расположение выдающихся умений (относительно входа)
+Offensive power shows as	Сила нападения показывается как
+Whisper for	Шёпот для
+POE ERROR	ОШИБКА POE
+Path of Building Community Fork v	Path of Building Community Fork v
+Load]	Загрузка]
+Manage	Управление
+Manage Loadouts	Управление наборами
+Copy Config Set	Копировать набор конфигурации
+Copy Item Set	Копировать набор предметов
+Copy Loadout	Копировать набор
+Copy Skill Set	Копировать набор умений
+Copy from Config Set	Копировать из набора конфигурации
+Copy from Item Set	Копировать из набора предметов
+Copy from Skill Set	Копировать из набора умений
+Copy from Tree	Копировать из древа
+Create Config Set	Создать набор конфигурации
+Create Custom Loadout	Создать свой набор
+Create Item Set	Создать набор предметов
+Create Skill Set	Создать набор умений
+Delete Loadout	Удалить набор
+Delete Skill Set	Удалить набор умений
+Rename Config Set	Переименовать набор конфигурации
+Rename Item Set	Переименовать набор предметов
+Rename Loadout	Переименовать набор
+Rename Skill Set	Переименовать набор умений
+New Config Set	Новый набор конфигурации
+New Item Set	Новый набор предметов
+New Skill Set	Новый набор умений
+Enter name for new config set	Введите название нового набора конфигурации
+Enter name for new item set	Введите название нового набора предметов
+Enter name for new skill set	Введите название нового набора умений
+Sort by Attack Speed	Сортировать по скорости атаки
+Sort by Base Damage	Сортировать по базовому урону
+Sort by Life + ES	Сортировать по здоровью + ЭЩ
+Sort by Movement Speed	Сортировать по скорости передвижения
+Sort by Names	Сортировать по названию
+Sort by Chaos Resistance	Сортировать по сопротивлению хаосу
+Sort by Cold Resistance	Сортировать по сопротивлению холоду
+Sort by Fire Resistance	Сортировать по сопротивлению огню
+Sort by Lightning Resistance	Сортировать по сопротивлению молнии
+Sort by Total Resistance	Сортировать по суммарному сопротивлению
+Convert will replace your current tree.	«Конвертировать» заменит текущее древо.
+Copy + Convert will backup your current tree.	«Копировать + конвертировать» сохранит копию текущего древа.
+You can switch back to the old tree using the tree selector at the bottom left.	Вернуться к старому древу можно через выбор древа внизу слева.
+Note that some or all of the passives may have been de-allocated due to changes in the tree.	Учтите: часть или все пассивные умения могли быть сняты из-за изменений в древе.
+some or all of the passives may be de-allocated due to changes in the tree.	часть или все пассивные умения могут быть сняты из-за изменений в древе.
+The build you are trying to load uses an unrecognised version of the passive skill tree.	Загружаемый билд использует неизвестную версию древа пассивных умений.
+You may need to update the program before loading this build.	Возможно, перед загрузкой этого билда программу нужно обновить.
+Are you sure you want to delete it?	Вы уверены, что хотите удалить это?
+Are you sure you want to delete folder	Вы уверены, что хотите удалить папку
+This build has unsaved changes.	В этом билде есть несохранённые изменения.
+Do you want to save them	Хотите сохранить их
+This cannot be undone.	Это действие нельзя отменить.
+This will not delete any items used by the set.	Предметы, используемые в наборе, удалены не будут.
+resetting your passive tree or removing all tattoos cannot be undone.	сброс древа пассивных умений или удаление всех татуировок нельзя отменить.
+will reset your passive tree.	сбросит ваше древо пассивных умений.
+Press CTRL + C to copy error text.	Нажмите CTRL + C, чтобы скопировать текст ошибки.
+Press Enter/Escape to dismiss, F4 to return to build selection, or F5 to restart the application.	Enter/Escape - закрыть, F4 - к выбору билда, F5 - перезапустить приложение.
+No update available	Обновлений нет
+You are running the latest version.	У вас последняя версия.
+An update has been downloaded and is ready	Обновление загружено и готово
+Couldn't download version manifest.	Не удалось загрузить манифест версий.
+One or more files couldn't be downloaded.	Не удалось загрузить один или несколько файлов.
+Check your internet connectivity,	Проверьте подключение к интернету,
+Check your internet connectivity.	Проверьте подключение к интернету.
+or try again later.	или повторите попытку позже.
+If you are using a proxy, specify it in Options.	Если вы используете прокси, укажите его в настройках.
+Cannot read file.	Не удаётся прочитать файл.
+URL is malformed	Некорректный URL
+Please re-authenticate	Выполните авторизацию заново
+Error fetching league list, default league will be used	Не удалось получить список лиг, будет использована лига по умолчанию
+World area not found	Область мира не найдена
+Make sure the save folder exists and is writable.	Убедитесь, что папка сохранения существует и доступна для записи.
+Make sure	Убедитесь
+If this location is managed by OneDrive, navigate to that folder and manually try	Если это расположение управляется OneDrive, откройте эту папку и вручную попробуйте
+The default location is	Расположение по умолчанию:
+Overrides the default save location for builds.	Заменяет расположение сохранения билдов по умолчанию.
+Overrides Windows DPI scaling inside Path of Building.	Заменяет масштабирование DPI Windows внутри Path of Building.
+Choose a percentage between 100% and 250% or revert to the system default.	Выберите значение от 100% до 250% или вернитесь к системному.
+Overrides the default hex colour for highlighting nodes in passive tree search.	Заменяет hex-цвет подсветки узлов при поиске по древу пассивных умений.
+Overrides the default hex colour for negative values in breakdowns.	Заменяет hex-цвет отрицательных значений в расчётах.
+Overrides the default hex colour for positive values in breakdowns.	Заменяет hex-цвет положительных значений в расчётах.
+Expected format is 0x000000.	Ожидаемый формат: 0x000000.
+Below are some common color codes PoB uses	Ниже приведены часто используемые цветовые коды PoB
+Do not edit any boxes unless you know what you are doing, use copy/paste or import instead	Не меняйте поля, если не уверены в своих действиях; используйте копирование/вставку или импорт
+This shows the advanced info like what stats each aura/curse etc are adding, as well as enables the ability to edit them without a re-export	Показывает расширенную информацию (какие характеристики добавляет каждая аура, проклятие и т. д.) и позволяет менять их без повторного экспорта
+Currently Links Skills do not export	Сейчас умения Связей не экспортируются
+Use "rebuild all" to apply the effects again	Используйте «Перестроить всё», чтобы применить эффекты снова
+Removes the effects of the supports, without removing the data	Убирает эффекты поддержек, не удаляя данные
+After you finish importing a character, make sure you update the bandit choice,	После импорта персонажа не забудьте обновить выбор бандитов,
+as it can only be imported by logging in above.	так как его можно импортировать только после входа выше.
+Only one imbued support is allowed per item.	На предмет допускается только одна воплощённая поддержка.
+"Socketed in" item must be set in order to add an imbued support.	Чтобы добавить воплощённую поддержку, необходимо указать предмет «Вставлено в».
+By default only recommended Spectres are shown.	По умолчанию показываются только рекомендуемые иллюзорные существа.
+Enable this box to show all Spectres.	Включите, чтобы показывать всех иллюзорных существ.
+Hide Spectres found in Acts or Maps and only show	Скрыть существ из актов и карт и показывать только
+Itemised Corpses obtainable through trade or Rituals.	Трупы-предметы, получаемые через торговлю или ритуалы.
+You cannot delete this group, but it will disappear if you lose the above sources.	Эту группу нельзя удалить, но она исчезнет, если вы потеряете указанные выше источники.
+which comes from the following sources	которая происходит из следующих источников
+Scroll Down = Move left	Прокрутка вниз = влево
+Scroll Up = Move right	Прокрутка вверх = вправо
+This is the list of items that have been added to this build.	Список предметов, добавленных в этот билд.
+This is a list of items that will be shared between all of	Список предметов, общих для всех
+This is a list of item sets that will be shared	Список наборов предметов, общих для всех
+between all of your builds.	ваших билдов.
+your builds.	ваших билдов.
+You can add items to this list by dragging them from	Добавлять предметы в этот список можно, перетаскивая их из
+You can add sets to this list by dragging them	Добавлять наборы в этот список можно, перетаскивая их из
+one of the other lists.	одного из других списков.
+one of the other lists, or by clicking 'Add to build' when	одного из других списков или нажатием «Добавить в билд» при
+also clone an item within Path of Building by	также можно клонировать предмет внутри Path of Building,
+viewing an item.	просматривая предмет.
+from the build's set list.	из списка наборов билда.
+not typed manually.	не вводимые вручную.
+Destination for Import/clear	Куда импортировать / очистить
+To import a build it must be exported with "Export support" enabled in the import/export tab	Чтобы импортировать билд, он должен быть экспортирован с включённым «Поддержка экспорта» во вкладке импорта/экспорта
+Generate a code to share this build with other Path of Building users	Создайте код, чтобы поделиться этим билдом с другими пользователями Path of Building
+if the account name contains non-ASCII characters it must be pasted into the textbox,	если имя аккаунта содержит символы не из ASCII, его нужно вставить в текстовое поле,
+Creates a weighted search to find the highest Stat Value items for this slot.	Создаёт взвешенный поиск предметов с наибольшей ценностью характеристик для этого слота.
+Includes corruption implicit modifiers in the weighted sum.	Включает осквернённые неявные свойства во взвешенную сумму.
+This option searches up to 180 or 60 seeds at once if you don't care about the sorting.	Эта опция ищет до 180 или 60 зёрен за раз, если порядок сортировки неважен.
+By default, this tool only searches for 4 or 10 (depending on conqueror) seeds at once to preserve sorting.	По умолчанию инструмент ищет только 4 или 10 зёрен за раз (в зависимости от завоевателя), чтобы сохранить сортировку.
+Adding this mod will give	Добавление этого свойства даст
+Additional post filtering options can be done these include	Дополнительная постфильтрация возможна, она включает
+Note that there is a maximum search filter count which means this might cause other weights to not be included.	Учтите, что число фильтров поиска ограничено, поэтому некоторые веса могут не войти в запрос.
+Note that even if you are authenticated, you can click this button again to show the search link.	Даже если вы авторизованы, можно снова нажать эту кнопку, чтобы показать ссылку поиска.
+Logout from Path of Exile API	Выйти из API Path of Exile
+Specify maximum number of item pages to retrieve per search from PoE Trade.	Укажите максимальное число страниц предметов за один поиск на PoE Trade.
+Aura and buff skills apply. This is equivalent to standing in your hideout with auras and buffs turned on.	Действуют умения аур и усиления. Равносильно нахождению в убежище с включёнными аурами и усилениями.
+Charges and combat buffs such as Onslaught will also apply. This will show your character sheet stats in combat.	Также действуют заряды и боевые усиления вроде Боевого ража. Показывает характеристики листа персонажа в бою.
+Curses and enemy properties (such as resistances and status conditions) will also apply. This estimates your true DPS.	Также действуют проклятия и свойства врага (сопротивления, состояния). Оценивает ваш реальный DPS.
+No auras, buffs, or other support skills or effects will apply. This is equivalent to standing in town.	Ауры, усиления и прочие поддерживающие умения и эффекты не действуют. Равносильно нахождению в городе.
+When enabled, an estimate of the offensive and defensive strength of	Если включено, оценка наступательной и оборонительной силы
+each unallocated passive is calculated and displayed visually.	каждого невыбранного пассивного умения рассчитывается и показывается на древе.
+Prefix your search with "oil	Начните поиск с «oil
+To search for multiple terms	Чтобы искать по нескольким терминам
+Whisper for	Шёпот для
+- You can generate and perform searches for the private leagues you are participating.	- Можно создавать и выполнять поиск для частных лиг, в которых вы участвуете.
+- You can search, compare, and quickly import items without leaving Path of Building.	- Можно искать, сравнивать и быстро импортировать предметы, не выходя из Path of Building.
+- You can select an item and search it directly.	- Можно выбрать предмет и сразу искать его.
+(ailment threshold is about equal to life, except on bosses that have specific ailment thresholds)	(порог состояний примерно равен здоровью, кроме боссов с особыми порогами состояний)
+(the above table shows that when the enemy has X ailment threshold, you	(таблица выше показывает, что при пороге состояний врага X вы
+(MH impale damage multiplier)	(множитель урона прокола основной рукой)
+(crit every 6th use)	(крит каждое 6-е использование)
+(non-repeated casts per second)	(неповторяющихся сотворений в секунду)
+(refunded every second use)	(возврат каждое второе использование)
+(repeated attacks/casts do not count)	(повторные атаки/сотворения не считаются)
+seconds per attack	с на атаку
+seconds per throw	с на бросок
+single poison damage per second	урон одного яда в секунду
+source rate)	исходная скорость)
+summoned per trigger)	призывается за срабатывание)
+, capped at 100% resistance	, ограничено 100% сопротивления
+At #% effect	При эффекте #%
+Applies the full effect to one Empowered spell.	Применяет полный эффект к одним усиленным чарам.
+Shows maximum hit for lining up all warcries.	Показывает максимальный удар при совмещении всех боевых кличей.
+Averages out Warcry usage with cast time, attack speed and warcry cooldown.	Усредняет использование боевых кличей с учётом времени сотворения, скорости атаки и перезарядки клича.
+Averages the effect based on Pact uptime.	Усредняет эффект по времени действия Договора.
+Blank assumes full unreserved Life, or Petrified Blood's non-flask recovery limit	Пусто - полное неудержанное здоровье или предел невосполнения от флаконов Окаменевшей крови
+Damage Reduction from Defending with Double Armour is proportional to chance	Снижение урона от защиты двойной бронёй пропорционально шансу
+always Defend with Double Armour	всегда защита двойной бронёй
+never Defend with Double Armour	никогда не защищаться двойной бронёй
+always ignores if you have any chance	всегда игнорирует, если шанс есть
+treats all chances as certain	считает все шансы гарантированными
+never ignores unless chance is at least #%	никогда не игнорирует, если шанс не ниже #%
+does not include burst regen	не включает всплеск регенерации
+does not include chances	не включает шансы
+includes full burst regen	включает полный всплеск регенерации
+includes burst regen, averaged based on uptime	включает всплеск регенерации, усреднённый по времени действия
+includes chance gains, averaged based on uptime	включает шансовые приросты, усреднённые по времени действия
+damage is based on maximum effect	урон рассчитывается по максимальному эффекту
+damage is based on the average application	урон рассчитывается по среднему наложению
+damage is based on the average application, including both crits and non-crits	урон рассчитывается по среднему наложению, включая крит. и обычные удары
+damage is based solely on Ailments inflicted with crits	урон рассчитывается только по состояниям, наложенным критами
+uses the Average of all typed damage types (except Damage Over Time and Untyped)	берёт среднее по всем типам урона (кроме урона со временем и без типа)
+: Modifiers will grant their full value as the specified element	: свойства дают полное значение указанной стихии
+Rare DB unrecognised item	Нераспознанный предмет редкой базы
+Viscera DB unrecognised item	Нераспознанный предмет базы внутренностей
+Return type is not a table	Возвращаемый тип - не таблица
+socket colour	цвет гнезда
+global modifiers	глобальные свойства
+spent Recently	потрачено недавно
+spent Recently.	потрачено недавно.
+spent Recently?	потрачено недавно?
+to be applied.	чтобы применить.
+relevant for generating search weights.	имеет значение при создании весов поиска.
+weights are generated and implicits are kept. Not	веса создаются, неявные свойства сохраняются. Не
+weights are generated and implicits are kept, but conditional	веса создаются, неявные свойства сохраняются, но условные
+eldritch implicits are removed and ignored in the search.	неявные свойства Древних удаляются и игнорируются при поиске.
+implicits in weights are skipped and augments are replaced with the	неявные свойства в весах пропускаются, а улучшения заменяются на
+similar or better items for this build	похожие или лучшие предметы для этого билда
+you can add them, copy the link here, and press "Price Item" to evaluate the items.	их можно добавить, скопировать сюда ссылку и нажать «Оценить предмет» для оценки предметов.
+starting nodes to your tree.	стартовых узлов в ваше древо.
+suffix modifiers? allowed	суффиксы разрешены?
+This can be avoided by connecting one of the	Этого можно избежать, соединив один из
+The trade site will filter out listings with other currencies,	Торговый сайт отфильтрует лоты с другими валютами,
+if anything other than "Chaos Orb Equivalent" is chosen and a maximum is specified.	если выбрано что-либо кроме «эквивалента сфер хаоса» и задан максимум.

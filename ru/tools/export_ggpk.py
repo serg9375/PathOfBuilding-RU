@@ -110,7 +110,34 @@ def read_dat(path, cols):
 # При расхождении перевода одной английской строки побеждает таблица с меньшим номером.
 # Слова-аффиксы (words) согласуются по роду и для общих терминов не годятся.
 TABLE_PRIORITY = {"clientstrings": 0, "activeskills": 1, "baseitemtypes": 1, "passiveskills": 2,
-	"stats": 3, "words": 9}
+	"stats": 3, "mods": 8, "words": 9}
+
+
+def split_paragraph(en, ru):
+	"""Многострочный английский текст -> пары (строка, русская строка). Если строк по-русски
+	столько же, берутся как есть, иначе русский текст режется по словам пропорционально длине
+	английских строк."""
+	enLines = en.split("\n")
+	if len(enLines) < 2 or "{" in ru:
+		return []
+	ruLines = ru.split("\n")
+	if len(ruLines) != len(enLines):
+		words = " ".join(ruLines).split()
+		total = sum(len(l) for l in enLines)
+		ruLines, pos = [], 0
+		for k, line in enumerate(enLines):
+			if k == len(enLines) - 1:
+				ruLines.append(" ".join(words[pos:]))
+				break
+			target = round(len(" ".join(words)) * len(line) / total)
+			end = pos
+			while end < len(words) - (len(enLines) - k - 1) and len(" ".join(words[pos:end + 1])) < target:
+				end += 1
+			end = max(end, pos + 1)
+			ruLines.append(" ".join(words[pos:end]))
+			pos = end
+	return [(e.strip(), r.strip()) for e, r in zip(enLines, ruLines)
+		if len(e.strip()) >= 12 and " " in e.strip() and r.strip()]
 
 
 def build_names(ruTables, spec):
@@ -130,13 +157,16 @@ def build_names(ruTables, spec):
 				continue
 			for e, r in zip(enVals, ru[col]):
 				for ev, rv in (zip(e, r) if isinstance(e, tuple) else [(e, r)]):
-					if "<if:" in rv:
+					if "<if:" in rv and table != "mods":
 						# Прилагательные для имён редких предметов, согласуемые по роду
 						continue
 					ev, rv = clean_markup(ev).strip(), clean_markup(rv).strip()
 					if ev and rv and ev != rv and re.search("[А-Яа-яЁё]", rv) and "Metadata/" not in ev:
 						pairs[ev][TABLE_PRIORITY.get(table, 5)][rv] += 1
 						reverse[rv][TABLE_PRIORITY.get(table, 5)][ev] += 1
+						# PoB выводит многострочные тексты (цитаты, описания) построчно
+						for enLine, ruLine in split_paragraph(ev, rv):
+							pairs[enLine][7][ruLine] += 1
 	pick = lambda byPrio: byPrio[min(byPrio)].most_common(1)[0][0]
 	return {e: pick(p) for e, p in pairs.items()}, {r: pick(p) for r, p in reverse.items()}
 
@@ -248,6 +278,31 @@ def lua_limits(limits):
 	return "{" + ",".join("{" + ",".join(lua_str(v) if isinstance(v, str) else str(v) for v in l) + "}" for l in limits) + "}"
 
 
+def split_lines(ruText, enParts, partSets):
+	"""Делит русский вариант на столько же строк, сколько в английском: PoB выводит строки
+	многострочного мода отдельно. Если число строк разное, а в английском их две, русская
+	строка режется по пробелу так, чтобы {n} каждой половины были в её английской строке.
+	Если резать нельзя, вся фраза идёт в первую строку, остальные не переводятся (None)."""
+	n = len(enParts)
+	if ruText.count("\n") == n - 1:
+		return ruText.split("\n")
+	whole = [ruText] + [None] * (n - 1)
+	if "\n" in ruText or n != 2 or len(enParts[1].split()) < 3:
+		return whole
+	if re.search(r"\{(?::[^}]*)?\}", ruText):  # безымянные {} - нумерацию не знаем
+		return whole
+	phs = lambda t: {int(m) for m in re.findall(r"\{(\d+)(?::[^}]*)?\}", t)}
+	target = len(enParts[0]) / (len(enParts[0]) + len(enParts[1]))
+	best = None
+	for m in re.finditer(" ", ruText):
+		a, b = ruText[:m.start()], ruText[m.end():]
+		if phs(a) <= partSets[0] and phs(b) <= partSets[1]:
+			score = abs(len(a) / len(ruText) - target)
+			if best is None or score < best[0]:
+				best = (score, [a, b])
+	return best[1] if best else whole
+
+
 def write_stat_descriptions(descs):
 	entries = {}
 	for d in descs:
@@ -260,11 +315,13 @@ def write_stat_descriptions(descs):
 			# PoB выводит многострочный мод построчно: если у русских вариантов столько же
 			# строк, сколько у английского, сопоставляем строки по порядку
 			enParts = en.split("\n")
-			if len(enParts) > 1 and all(t.count("\n") == len(enParts) - 1 for _, t in ru):
+			if len(enParts) > 1:
+				partSets = [set(x for x in normalize_template(part)[1] if x is not None) for part in enParts]
+				pieces = [split_lines(t, enParts, partSets) for _, t in ru]
 				for j, part in enumerate(enParts):
 					partKey, partSlots = normalize_template(part)
-					if partKey.strip():
-						ruPart = tuple((l, t.split("\n")[j]) for l, t in ru)
+					if partKey.strip() and all(p[j] is not None for p in pieces):
+						ruPart = tuple((l, p[j]) for (l, _), p in zip(ru, pieces))
 						entries.setdefault(partKey, {})[(i, len(d["en"]), tuple(map(tuple, limits)), ruPart)] = partSlots
 	items = []
 	for key in sorted(entries):
