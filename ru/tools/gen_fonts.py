@@ -233,6 +233,14 @@ def render_block(cfg, img, height, lines):
 				w = gm.gmBlackBoxX if rows else 0
 				cell = [[0] * w for _ in range(height)]
 				yo = baseline - gm.gmptGlyphOrigin.y
+				if yo < 0:
+					# Знак над буквой (Й, Ё) не влезает в ячейку: убираем пустые строки между знаком и буквой,
+					# низ глифа (базовая линия) остаётся на месте
+					first = next((i for i, row in enumerate(rows) if any(row)), 0)
+					gap = [i for i in range(first, len(rows)) if not any(rows[i])]
+					for i in reversed(gap[:-yo]):
+						del rows[i]
+						yo += 1
 				for r, row in enumerate(rows):
 					if 0 <= yo + r < height:
 						cell[yo + r] = row
