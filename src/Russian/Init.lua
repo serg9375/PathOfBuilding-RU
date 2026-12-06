@@ -12,6 +12,12 @@
 --
 local main = ...
 
+-- Тесты (HeadlessWrapper.lua) сравнивают английские тексты подсказок, а перевод подставляется
+-- уже при переносе строк, поэтому в headless-режиме слой перевода не подключаем.
+if _G.__callbackTable__ then
+	return { }
+end
+
 local pairs = pairs
 local ipairs = ipairs
 local tonumber = tonumber
