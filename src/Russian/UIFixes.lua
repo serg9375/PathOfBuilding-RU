@@ -272,6 +272,11 @@ local modTagNames = {
 	resource = "Ресурс", dot_multi = "Множитель урона со временем",
 }
 
+-- Ресурсы в родительном падеже для предупреждений "You do not have enough X to use"
+local poolGenitive = {
+	Life = "здоровья", Mana = "маны", Rage = "свирепости", ["Energy Shield"] = "энергетического щита",
+	["Energy Shield and Mana"] = "энергетического щита и маны",
+}
 -- Правила для целой строки (без цветовых кодов в начале): { шаблон, функция(захваты) -> перевод | nil, late }
 -- late: применять только если обычный перевод ничего не изменил
 local rules = {
@@ -327,6 +332,24 @@ local rules = {
 	{ "^([%d,%.]+)/s$", function(n) return n .. "/с" end },
 	{ "^Level (%d+) (.+)$", function(lvl, class) return "Уровень " .. lvl .. " " .. name(class) end },
 	{ "^(%d+) %(Tier (%d+)%): (.+)$", function(lvl, tier, pct) return lvl .. " (тир " .. tier .. "): " .. pct end },
+	-- Предупреждения билда (Build.lua): нехватка ресурса, лишние камни в слоте, лимит самоцветов
+	{ "^You do not have enough (.+) to use: (.+)$", function(pool, list)
+		local gen = poolGenitive[pool]
+		if not gen then return nil end
+		return "Вам не хватает " .. gen .. " для использования: " .. (translateList(list, ", ", "(.-), ") or list)
+	end },
+	{ "^You do not have enough Unreserved (%a+)%% to use: (.+)$", function(pool, list)
+		local gen = ({ life = "свободного здоровья", Mana = "свободной маны" })[pool]
+		if not gen then return nil end
+		return "Вам не хватает " .. gen .. ", %, для использования: " .. (translateList(list, ", ", "(.-), ") or list)
+	end },
+	{ "^You do not meet the (%a+) requirement of (.+)$", function(attr, src)
+		local ru = ({ Strength = "силе", Dexterity = "ловкости", Intelligence = "интеллекту", Omniscience = "всезнанию" })[attr]
+		if not ru then return nil end
+		return "Вы не соответствуете требованию по " .. ru .. ": " .. name(src)
+	end },
+	{ "^You have too many gems in your (.+) slot$", function(slot) return "У вас слишком много камней в слоте «" .. name(slot) .. "»" end },
+	{ "^You are exceeding jewel limit with the jewel (.+)$", function(j) return "Вы превышаете лимит самоцветов с самоцветом " .. name(j) end },
 	{ "^Experience multiplier:$", function() return "Множитель опыта:" end },
 	{ "^Anoint (.+)$", function(node) return "Помазать: " .. name(node) end, true },
 	{ "^Remove (.+)$", function(node) return "Убрать: " .. name(node) end, true },
