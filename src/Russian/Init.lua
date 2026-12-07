@@ -804,6 +804,7 @@ local compositeRules = {
 	end },
 	-- "[+7 (+0.0%) per point]" в подсказках узлов древа
 	{ "^%[(.-) per point%]$", function(inner)
+		inner = inner:gsub("^([%+%-][%d%.,]+)s", "%1 с"):gsub("^([%+%-][%d%.,]+)m ", "%1 м ")
 		return "[" .. inner .. " за единицу]"
 	end },
 	{ "^%(replacing (.+)%)$", function(name)

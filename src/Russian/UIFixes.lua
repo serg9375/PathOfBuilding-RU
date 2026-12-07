@@ -168,12 +168,42 @@ local function diffLine(n, unit, rest)
 	local ruTail = tail
 	local body = tail:match("^%s*(.-)$")
 	if body ~= "" then ruTail = " " .. origTranslate(body) end
-	return n .. (unit == "s" and " с" or unit == "m" and " м" or "") .. " " .. name(best) .. ruTail
+	local label = name(best)
+	-- Подпись идёт после числа, а не в начале строки: первая буква строчная (аббревиатуры вроде "DPS ..." не трогаем)
+	local first = label:match("^(\208[\144-\175])")
+	if first and not label:match("^\208[\144-\175]\208[\144-\175]") then
+		label = lowerWord(first) .. label:sub(3)
+	end
+	return n .. (unit == "s" and " с" or unit == "m" and " м" or "") .. " " .. label .. ruTail
 end
+
+-- Названия тегов свойств предметов (Tags.dat клиента; теги без названия в клиенте - по словарю терминов)
+local modTagNames = {
+	ailment = "Состояние", armour = "Броня", attack = "Атака", attribute = "Характеристика", aura = "Аура",
+	caster = "Чародейский", chaos = "Хаос", cold = "Холод", critical = "Критический", curse = "Проклятие",
+	damage = "Урон", defences = "Защита", drop = "Выпадение", elemental = "Стихийный", energy_shield = "Энергетический щит",
+	evasion = "Уклонение", fire = "Огонь", gem = "Камень", life = "Здоровье", lightning = "Молния", mana = "Мана",
+	minion = "Приспешник", physical = "Физический", resistance = "Сопротивление", speed = "Скорость", vaal = "Ваал",
+	bleed = "Кровотечение", block = "Блок", body_armour = "Нательный доспех", caster_damage = "Чародейский урон",
+	chaos_damage = "Урон хаосом", elemental_damage = "Стихийный урон", physical_damage = "Физический урон",
+	flat_life_regen = "Регенерация здоровья", life_flask = "Флакон здоровья", mana_flask = "Флакон маны", flask = "Флакон",
+	endurance_charge = "Заряд выносливости", frenzy_charge = "Заряд ярости", power_charge = "Заряд энергии",
+	poison = "Отравление", shield = "Щит", skill = "Умение", support = "Поддержка", support_gem = "Камень поддержки",
+	resource = "Ресурс", dot_multi = "Множитель урона со временем",
+}
 
 -- Правила для целой строки (без цветовых кодов в начале): { шаблон, функция(захваты) -> перевод | nil, late }
 -- late: применять только если обычный перевод ничего не изменил
 local rules = {
+	-- Подсказка выбора аффикса: число уровней и теги (в клиенте теги берутся из Tags.dat)
+	{ "^(%d+) Tiers$", function(n) return "Уровней: " .. n end },
+	{ "^Tags: (.+)$", function(list)
+		local out = { }
+		for tag in (list .. ", "):gmatch("(.-), ") do
+			t_insert(out, modTagNames[tag] or tag)
+		end
+		return "Теги: " .. t_concat(out, ", ")
+	end },
 	{ "^Active Skill #(%d+):$", function(n) return "Активное умение #" .. n .. ":" end },
 	{ "^Active Skill #(%d+)'s Main Minion Skill:$", function(n) return "Основное умение приспешника активного умения #" .. n .. ":" end },
 	{ "^Implicit #(%d+):$", function(n) return "Свойство #" .. n .. ":" end },
@@ -302,6 +332,36 @@ local rules = {
 	{ "^%(the above table shows that when the enemy has X ailment threshold, you %^8(%a+) for Y%)$", function(ail)
 		local r = name(ail:sub(1, 1):upper() .. ail:sub(2))
 		return "(таблица выше показывает: при пороге состояний врага X вы накладываете «" .. lowerWord(r) .. "» на Y)"
+	end },
+	-- Название уникального предмета, обрезанное апстримом по ширине ("Daresso's Defiance, Full Dragonscale..."):
+	-- переводим название и базу, результат режем до прежнего числа символов
+	{ "^([^,89]+), ([^89]-)%.%.%.$", function(tpl, frag)
+		local ruTpl = russian.TranslateTitle and russian.TranslateTitle(tpl) or tpl
+		if ruTpl == tpl or not hasCyr(ruTpl) then return end
+		local ruBase = frag
+		local bases = data and data.itemBases
+		if bases and #frag >= 3 then
+			local found
+			for baseName in pairs(bases) do
+				if baseName:sub(1, #frag) == frag then
+					if found then found = false break end
+					found = baseName
+				end
+			end
+			if found then ruBase = name(found) end
+		end
+		local full = ruTpl .. ", " .. ruBase
+		local limit = #tpl + 2 + #frag
+		local count, cut = 0, #full
+		for pos = 1, #full do
+			local b = full:byte(pos)
+			if b < 0x80 or b >= 0xC0 then
+				count = count + 1
+				if count > limit then cut = pos - 1 break end
+			end
+		end
+		if cut < #full then return (full:sub(1, cut):gsub("[%s,]+$", "")) .. "..." end
+		return full .. "..."
 	end },
 	-- Название шаблона редкого предмета, база уже по-русски: "+5 Chaos Staff, Гальванический посох"
 	{ "^([^,\208\209]+), (.-[\208\209].*)$", function(tpl, base)
@@ -633,6 +693,7 @@ DrawString = guard("DrawString", function(left, top, align, height, font, text)
 			end
 		end
 	end
+
 	return prevDrawString(left, top, align, height, font, text)
 end, prevDrawString)
 
@@ -850,6 +911,27 @@ do
 	end
 end
 
+-- Окно библиотеки иллюзий: заголовок рамки статов монстра центрируется по ширине подписи,
+-- русский текст шире английского и сдвигает рамку влево, к кнопке "Добавить"
+LoadModule("Classes/PopupDialog")
+do
+	local popClass = common.classes.PopupDialog
+	local popDraw = popClass.Draw
+	function popClass:Draw(...)
+		local label = self.controls and self.controls.minionNameLabel
+		if label and not label.ruFixed and self.title == "Spectre Library" then
+			label.ruFixed = true
+			russian.suspend = russian.suspend + 1
+			local ok, w = pcall(DrawStringWidth, 18, "VAR", "Minion Stats")
+			russian.suspend = russian.suspend - 1
+			if ok then label.width = w end
+			-- Рамка вплотную к кнопке "Добавить" (подпись кнопки шире английской): сдвигаем вправо, в запас справа
+			if type(label.x) == "number" then label.x = label.x + 14 end
+		end
+		return popDraw(self, ...)
+	end
+end
+
 -- Подсказки рисуются поверх подписей: фон делаем непрозрачным
 LoadModule("Classes/Tooltip")
 do
@@ -864,6 +946,34 @@ do
 		local ok, err = pcall(ttDraw, self, ...)
 		SetDrawColor = prev
 		if not ok then error(err, 0) end
+	end
+end
+
+-- Подсказка рисуется изнутри Draw кнопки или списка: ограничение ширины подписи (ужатие шрифта кнопки)
+-- на неё не распространяется. Init.PatchAffixTooltips перезагружает класс Tooltip в первом кадре,
+-- поэтому обёртку ставим на актуальный класс после него.
+do
+	local patchAffix = russian.PatchAffixTooltips
+	local function patchFit()
+		local ttClass = common.classes.Tooltip
+		if ttClass and not rawget(ttClass, "ruFitReset") then
+			ttClass.ruFitReset = true
+			local draw = ttClass.Draw
+			ttClass.Draw = function(self, ...)
+				local prevFit, prevBounds = russian.fitWidth, bounds
+				russian.fitWidth, bounds = nil, nil
+				local res = { pcall(draw, self, ...) }
+				russian.fitWidth, bounds = prevFit, prevBounds
+				if not res[1] then error(res[2], 0) end
+				return unpack(res, 2)
+			end
+		end
+	end
+	russian.PatchAffixTooltips = function(...)
+		local res = { pcall(patchAffix, ...) }
+		patchFit()
+		if not res[1] then error(res[2], 0) end
+		return unpack(res, 2)
 	end
 end
 
@@ -953,6 +1063,7 @@ function russian.PatchTabs()
 	afterCtor("PartyTab", function(self)
 		local c = self.controls
 		if c.appendNotReplace then c.appendNotReplace.x = 175 end
+		if c.removeEffects then c.removeEffects.width = 210 end
 		if c.ShowAdvanceTools then c.ShowAdvanceTools.x = 300 end
 		if c.editAurasLabel then c.editAurasLabel.x = -250 end
 		-- Примечание не должно заходить под правую колонку: ужимаем шрифт
@@ -962,8 +1073,30 @@ function russian.PatchTabs()
 	end)
 	-- Конфигурация: списки с длинными русскими подписями ("Хранитель/верховный босс")
 	afterCtor("ConfigTab", function(self)
+		-- Заголовок подсказки аффикса карты: название в словаре строчное ("коагуляции"), в списке оно с большой буквы
+		for var, c in pairs(self.varControls or { }) do
+			if type(var) == "string" and var:match("^Map[PS]") and type(c.tooltipFunc) == "function" and not c.ruTitleFix then
+				local orig = c.tooltipFunc
+				c.ruTitleFix = true
+				c.tooltipFunc = function(tooltip, mode, index, value, ...)
+					local ret = orig(tooltip, mode, index, value, ...)
+					local first = tooltip and tooltip.lines and tooltip.lines[1]
+					if first and type(first.text) == "string" and type(value) == "table" and type(value.val) == "string" then
+						local ru = name(value.val)
+						if hasCyr(ru) and first.text == "^7" .. value.val then
+							first.text = "^7" .. upperFirstCyr(ru)
+						end
+					end
+					return ret
+				end
+			end
+		end
 		for _, c in pairs(self.varControls or { }) do
-			if c._className == "DropDownControl" then growDropDown(c, 260) end
+			if c._className == "DropDownControl" then
+				-- Раздел конфигурации шириной 360: поле не должно выходить за рамку (длинная подпись ужимается шрифтом)
+				local room = type(c.x) == "number" and (352 - c.x) or 260
+				growDropDown(c, math.max(c.width or 0, math.min(room, 260)))
+			end
 		end
 	end)
 	-- Вкладка сравнения: кнопки подвкладок и импорта шире английских ("Общая информация")
@@ -977,6 +1110,26 @@ function russian.PatchTabs()
 			end
 		end
 	end)
+	-- Списки сортировки баз предметов и самоцветов: одинаковая форма "Сортировка: ..." у всех строк
+	-- (в списке иллюзий те же английские строки переводятся короче: "По здоровью")
+	for _, className in ipairs({ "ItemDBControl", "NotableDBControl" }) do
+		LoadModule("Classes/" .. className)
+		local cls = common.classes[className]
+		local orig = cls and rawget(cls, "BuildSortOrder")
+		if orig then
+			cls.BuildSortOrder = function(self, ...)
+				local ret = orig(self, ...)
+				for _, e in ipairs(self.sortDropList or { }) do
+					local rest = type(e.label) == "string" and e.label:match("^Sort by (.+)$")
+					if rest then
+						local full = name("Sort by " .. rest)
+						e.label = full:find("^Сортировка: ") and full or ("Сортировка: " .. name(rest))
+					end
+				end
+				return ret
+			end
+		end
+	end
 	-- Выпадающий список татуировок: названия с описанием длиннее стандартных 300 пикселей
 	do
 		LoadModule("Classes/TreeTab")
@@ -1015,7 +1168,7 @@ do
 			-- Вторая колонка сдвинута на 50 пикселей: строки справки переносим уже
 			local wrap = main.WrapString
 			main.WrapString = function(s, str, height, width)
-				if width == 620 then width = 555 end
+				if width == 620 then width = 530 end
 				return wrap(s, str, height, width)
 			end
 			local okAbout, ret = pcall(about, self, ...)
@@ -1038,6 +1191,25 @@ do
 		main.OpenPopup = function(self, width, height, title, controls, ...)
 			local ret = open(self, width, height, title, controls, ...)
 			local pop = self.popups and self.popups[1]
+			if title == "Craft Item" and controls then
+				-- Подписи не задают цвет сами и берут цвет предыдущего поля (цвет редкости): рисуем их белыми
+				for _, c in pairs(controls) do
+					if type(c) == "table" and c._className == "LabelControl" and not c.ruWhite then
+						local draw = c.Draw
+						c.ruWhite = true
+						c.Draw = function(ctl, ...) SetDrawColor(1, 1, 1) return draw(ctl, ...) end
+					end
+				end
+			end
+			if title == "Reset Tree/Tattoos" and controls and controls.removeTattoo and controls.reset and controls.cancel and pop then
+				-- Русские подписи кнопок и предупреждения длиннее английских
+				local popW = width + 190
+				controls.removeTattoo.width = 200
+				controls.reset.width, controls.cancel.width = 150, 150
+				controls.reset.x, controls.cancel.x = -(100 + 8 + 75), 100 + 8 + 75
+				pop.width = popW
+				pop.x = function() return math.floor((main.screenW - popW) / 2) end
+			end
 			if title == "Craft Item" and controls and controls.rarityLabel and controls.rarityLabel.x == 50 and pop then
 				local grow = 30
 				for _, name in ipairs({ "rarityLabel", "typeLabel", "baseLabel" }) do controls[name].x = controls[name].x + grow end
