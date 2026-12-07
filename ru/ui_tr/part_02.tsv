@@ -141,7 +141,7 @@ Damage\n\tSkeletons are summoned to you	Урон\n\tК вам призывают
 Damage\nequal to 50% of Sacrificed	Урон\nравный 50% от принесённого в жертву
 Damageable Minion	Приспешник, способный получать урон
 Damaging Hits	Наносящие урон удары
-Deactivating this flask will give you	Эта фляга даст вам следующее при деактивации
+Deactivating this flask will give you	Этот флакон даст вам следующее при деактивации
 Deactivating this tincture will give you	Эта микстура даст вам следующее при деактивации
 Debilitated	Ослабленный
 Debilitated enemies deal 10% less damage.	Ослабленные враги наносят на 10% меньше урона.
@@ -240,7 +240,7 @@ Do you have Tailwind?	Есть ли у вас Попутный ветер?
 Do you have Unholy Might?	Есть ли у вас Нечестивое могущество?
 Do you have Vaal Arc's Lucky Buff?	Есть ли у вас везучий бафф Дуги Вааль?
 Do you have Wild Savagery?	Есть ли у вас Дикая жестокость?
-Do you have a Flask active?	Активна ли у вас фляга?
+Do you have a Flask active?	Активен ли у вас флакон?
 Do you have a Tincture active?	Активна ли у вас микстура?
 Do you have a Totem summoned?	Призван ли у вас тотем?
 Do you have unbroken	Есть ли у вас непрерванные
@@ -331,7 +331,7 @@ Effective Impact	Эффективное воздействие
 Effective Recharge rate	Эффективная скорость перезарядки
 Effective Trigger Rate	Эффективная частота триггера
 Effective \"Health\" Pool	Эффективный пул «здоровья»
-Effective flask stats	Эффективные характеристики фляги
+Effective flask stats	Эффективные характеристики флакона
 Effective life from Mind over Matter	Эффективное здоровье с Разумом над материей
 Effective resistance	Эффективное сопротивление
 Effective source rate	Эффективная частота источника
@@ -530,9 +530,9 @@ Flask 2	Фляга 2
 Flask 3	Фляга 3
 Flask 4	Фляга 4
 Flask 5	Фляга 5
-Flask effect duration	Длительность эффекта фляги
-Flask effect modifier	Модификатор эффекта фляги
-Flask uptime	Время работы фляги
+Flask effect duration	Длительность эффекта флакона
+Flask effect modifier	Модификатор эффекта флакона
+Flask uptime	Время работы флакона
 Flasks gain 1 Charges every 3 seconds	Фляги получают 1 заряд каждые 3 секунды
 Flasks gain a Charge every 3 seconds	Фляги получают заряд каждые 3 секунды
 For Effective DPS	Для эффективного DPS

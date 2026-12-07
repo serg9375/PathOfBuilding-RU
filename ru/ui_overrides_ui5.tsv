@@ -1,0 +1,229 @@
+# Правки по визуальному обзору (ui4): строки, которые апстрим склеивает на лету, и спорные формулировки.
+# Слова клиента проверены по выгрузке клиента (Лабиринт, Горнило, Преобразовать, Хранитель, Верховный босс, масла).
+Rename Build	Переименовать билд
+Copy Build	Копировать билд
+Rename Folder	Переименовать папку
+Copy Folder	Копировать папку
+Enter the new name for this build:	Введите новое название билда:
+Enter the new name for this folder:	Введите новое название папки:
+If this location is managed by OneDrive, navigate to that folder and manually try	Если это место управляется OneDrive, откройте эту папку и вручную попробуйте
+to open Settings.xml in a text editor before re-opening Path of Building	открыть Settings.xml в текстовом редакторе, прежде чем снова запускать Path of Building
+Otherwise, specify a new location for your Settings.xml:	Иначе укажите новое место для файла Settings.xml:
+For Rare and Unique items, the first 2 lines must be the title and base name. E.g.:	Для редких и уникальных предметов первые 2 строки должны быть названием и базовым типом. Например:
+For Normal and Magic items, the base name must be somewhere in the first line. E.g.:	Для обычных и волшебных предметов базовый тип должен быть где-то в первой строке. Например:
+Add Crucible mod...	Доб. мод Горнила...
+Add Crucible Modifier to Item	Добавить мод Горнила к предмету
+Eternal Labyrinth	Вечный Лабиринт
+Merciless Labyrinth	Безжалостный Лабиринт
+Cruel Labyrinth	Жестокий Лабиринт
+Normal Labyrinth	Обычный Лабиринт
+EnemyConditions	Состояния врага
+EnemyMods	Свойства врага
+Dismiss	Закрыть
+Player is cursed by:	Проклятие на игроке:
+Guardian/Pinnacle Boss	Хранитель/верховный босс
+Uber Pinnacle Boss	Убер верховный босс
+Guardian / Pinnacle Boss adds the following modifiers:	Хранитель / верховный босс добавляет следующие свойства:
+Uber Pinnacle Boss adds the following modifiers:	Убер верховный босс добавляет следующие свойства:
+Effective flask stats:	Эффективные характеристики флакона:
+This item can be anointed by Cassia	Этот предмет можно обработать маслами у Кассии
+This Item can be Anointed by Cassia	Этот предмет можно обработать маслами у Кассии
+Convert	Преобразовать
+Convert all to Version	Преобразовать всё в версию
+Convert all trees to	Преобразовать все древа в
+Convert to	Преобразовать в
+Convert to Version	Преобразовать в версию
+Convert will replace all trees that are not Version	«Преобразовать» заменит все древа, не относящиеся к версии
+Convert will replace your current tree.	«Преобразовать» заменит текущее древо.
+Copy + Convert will backup your current tree.	«Копировать + преобразовать» сохранит копию текущего древа.
+Copy + Convert	Копировать + преобразовать
+New Loadout	Новый набор
+No Loadouts	Нет наборов
+Chaos Max Hit	Макс. удар хаосом
+Total Net Recovery	Чистое восстановление
+Total Degen	Общая деградация
+Removes the effects of the supports, without removing the data	Убирает эффекты поддержек, не удаляя данные
+Seed	Семя
+Seeds that do not meet the minimum weight threshold for a desired node are excluded from the search results.	Семена, не достигающие минимального порога веса для нужного узла, исключаются из результатов поиска.
+Crimson	Алое
+Teal	Бирюзовое
+Opalescent	Перламутровое
+Explosion (Maximum Sustainable Fuses)	Взрыв (макс. устойчивых запалов)
+Click Import... above	Нажмите «Импорт...» выше
+Disable autosave for Dev	Отключить автосохранение в ветке Dev
+points to node	очков до узла
+Beam Implosion	Схлопывание луча
+Explosion	Взрыв
+All Projectiles	Все снаряды
+Initial impact	Начальный удар
+Aftershock	Подземный толчок
+1 Wave	1 волна
+Both Waves	Обе волны
+Channel & Release	Накопление и выпуск
+No Flask	Без флакона
+Storm Explosion	Взрыв бури
+Minion Explosion	Взрыв приспешника
+One Bolt	Один разряд
+All Bolts in Range	Все разряды в радиусе
+Half Bolts Hitting	Половина разрядов попадает
+All Bolts Hitting	Все разряды попадают
+Manual Stacks	Заряды вручную
+Maximum Sustainable Stacks	Макс. устойчивых зарядов
+Convert to fire	Преобразование в огонь
+Convert to cold	Преобразование в холод
+Convert to lightning	Преобразование в молнию
+Self Explosion	Самоподрыв
+Blade Hits Per Cast	Ударов лезвий за применение
+Blade Hits Per Sec	Ударов лезвий в секунду
+Corpse Explosion	Взрыв трупа
+Thorn Arrows	Шипастые стрелы
+Cone AoE	Область: конус
+One wave hitting	Попадает одна волна
+Average waves hitting configured size enemy	В среднем попадает волн по врагу заданного размера
+All waves hitting	Попадают все волны
+Average active traps, one wave	Среднее число активных ловушек, одна волна
+Average active traps, average waves	Среднее число активных ловушек, среднее число волн
+Average active traps, all waves	Среднее число активных ловушек, все волны
+Cone	Конус
+Channelling, No Stages	Накопление, без стадий
+Channelling, Max Stages	Накопление, макс. стадий
+Unimproved	Без улучшений
+1 Improvement	1 улучшение
+Single Projectile Hit	Попадание одного снаряда
+All Projectiles Hit	Попадание всех снарядов
+Cast on Player	Применено к игроку
+Cast on Skeleton	Применено к скелету
+Max Ruin	Макс. разрушение
+Melee Hit	Удар в ближнем бою
+Debuff Explosion - 1 Stack	Взрыв ослабления - 1 заряд
+Debuff Explosion - 6 Stacks	Взрыв ослабления - 6 зарядов
+Fire Attack	Атака огнём
+Fire AoE	Область огня
+Cold Attack	Атака холодом
+Cold AoE	Область холода
+Lightning Attack	Атака молнией
+Lightning AoE	Область молнии
+AoE Explosion	Взрыв по области
+This Source Only	Только этот источник
+This Source Only, Ignoring Chance	Только этот источник, без учёта шанса
+Average Of All Sources	Среднее по всем источникам
+Rage Storm	Буря свирепости
+Primary Debuff	Основное ослабление
+Secondary Debuff	Дополнительное ослабление
+Energy Pulse	Энергетический импульс
+Max Pulse per Brand	Макс. импульсов на клеймо
+Maim Shockwave	Ударная волна увечья
+Shockwave Repeat	Повтор ударной волны
+Initial hit	Начальный удар
+All Primary Projectiles	Все основные снаряды
+Maximum Hits	Макс. ударов
+First Wave Area	Область первой волны
+Final Wave Area	Область последней волны
+Shockwaves	Ударные волны
+Single Target	Одна цель
+Multi Target	Несколько целей
+Melee hit	Удар в ближнем бою
+Icy blades	Ледяные лезвия
+Initial Bursts	Начальные всплески
+Final Burst	Последний всплеск
+Area Hit	Удар по области
+Pulse	Импульс
+Magma Balls	Магматические шары
+Average Balls Hitting	В среднем попадает шаров
+Magma Balls (5th attack)	Магматические шары (5-я атака)
+Average Balls (5th attack)	В среднем шаров (5-я атака)
+Total Weighted Ball Average	Взвешенное среднее по шарам
+Wave	Волна
+Target	Цель
+Outgoing Projectile	Летящий вперёд снаряд
+Returning Projectile	Возвращающийся снаряд
+Ground DoT	Урон со временем на земле
+Manual Stages	Стадии вручную
+Maximum Stages	Макс. стадий
+Ring + Nova	Кольцо + кольцевая волна
+One slash	Один взмах
+Both slashes	Оба взмаха
+First Form, 1 Projectile	Первая форма, 1 снаряд
+Second Form, 1 Projectile	Вторая форма, 1 снаряд
+First Form, All Projectiles	Первая форма, все снаряды
+Second Form, All Projectiles	Вторая форма, все снаряды
+1 Orb Tick	1 такт сферы
+Max Channelled Orbs	Макс. поддерживаемых сфер
+Max Duration Explode	Взрыв по окончании макс. длительности
+Explosions	Взрывы
+Autopulse (Frozen)	Автоимпульс (заморожен)
+Autopulse (Shocked)	Автоимпульс (шок)
+Autopulse (Frozen & Shocked)	Автоимпульс (заморожен и шок)
+Cast (No Ailment)	Применение (без состояния)
+Cast (Frozen & Shocked)	Применение (заморожен и шок)
+Average DPS	Средний DPS
+Normal pulse	Обычный импульс
+Stronger pulse	Усиленный импульс
+Wait for max charges	Ожидание макс. зарядов
+First Impact	Первый удар
+Subsequent Impacts	Последующие удары
+Fire hit	Удар огнём
+Fire explosion	Взрыв огня
+Lightning hit	Удар молнией
+Cold hit	Удар холодом
+Icy wave	Ледяная волна
+Self Cast	Применение на себя
+One trap (good placement)	Одна ловушка (хорошее размещение)
+One trap (bad placement)	Одна ловушка (плохое размещение)
+Average # traps (good placement)	Среднее число ловушек (хорошее размещение)
+Average # traps (bad placement)	Среднее число ловушек (плохое размещение)
+First Hammer	Первый молот
+Other Hammers	Остальные молоты
+One explosion hitting	Попадает один взрыв
+Average explosions hitting	В среднем попадает взрывов
+All explosions hitting	Попадают все взрывы
+Holy Hammer	Святой молот
+First Hit	Первый удар
+Second Hit	Второй удар
+Third Hit	Третий удар
+No Flasks	Без флаконов
+Sapphire + Topaz	Сапфировый + топазовый
+Sapphire + Ruby	Сапфировый + рубиновый
+Topaz + Ruby	Топазовый + рубиновый
+All Flasks	Все флаконы
+Beams	Лучи
+Single Projectile	Один снаряд
+Combined Average Projectiles	Среднее по всем снарядам
+Ground Fissure	Трещина в земле
+2 Overlapping Waves	2 перекрывающиеся волны
+0 Blades	0 лезвий
+5 Blades	5 лезвий
+10 Blades	10 лезвий
+Use "rebuild all" to apply the effects again	Используйте «Пересобрать всё», чтобы применить эффекты снова
+Ok	ОК
+EHP calc unlucky:	Расчёт эфф. здоровья (невезение):
+Disable EHP gain when hit:	Отключить прирост эфф. здоровья при ударе:
+%Inc Armour from Tree	Броня от древа, %
+%Inc ES from Tree	ЭЩ от древа, %
+%Inc Evasion from Tree	Уклонение от древа, %
+%Inc Life from Tree	Здоровье от древа, %
+%Inc Mana from Tree	Мана от древа, %
+Life Cost per second	Затраты здоровья/с
+Mana Cost per second	Затраты маны/с
+ES Cost per second	Затраты ЭЩ/с
+Rage Cost per second	Затраты свирепости/с
+Elemental Resist	Сопротивление стихиям
+Totem Elemental Resist	Сопротивление стихиям тотема
+Physical Degen	Физическая деградация
+Physical Damage Life Leech	Похищение здоровья от физического урона
+Guard Absorb Rate	Скорость поглощения щитом
+Guard Absorb Limit	Предел поглощения щитом
+Gem Global Level	Глобальный уровень камней
+Fire Resist Max	Макс. сопротивление огню
+Elemental Ailment Immune	Иммунитет к стихийным состояниям
+Avoid Bleed	Избежание кровотечения
+Base Physical Damage Taken:	Базовый получаемый физический урон:
+Condition: Main Hand Attack	Условие: атака основной рукой
+Copy Eldritch Implicits onto Display Item	Копировать неявные свойства Древних на предмет
+Do your minions have Unholy Might?	Нечестивое могущество у приспешников?
+Recharge started past 2 seconds?	Перезарядка начата за 2 сек.?
+ENERGY SHIELD	ЭЩ
+RESISTS	СОПРОТ.
+Monster Stats	Статы монстра
+Available Spectres	Доступные иллюзии
+Corpse Only	Трупы

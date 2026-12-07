@@ -11,7 +11,7 @@ Your unreserved Mana is negative	Ваша свободная мана отриц
 \n10% increased Action Speed\nBuff affects the player and allies\nBuff has a base duration of 8s with a 10s Cooldown	\n10% повышение скорости действий\nЭффект действует на игрока и союзников\nБазовая длительность эффекта 8 с, перезарядка 10 с
 \n10% increased Action Speed\nBuff affects the player, allies and enemies in a small radius\nBuff has a base duration of 8s with a 20s Cooldown	\n10% повышение скорости действий\nЭффект действует на игрока, союзников и врагов в малом радиусе\nБазовая длительность эффекта 8 с, перезарядка 20 с
 \n15% faster start of Energy Shield Recharge, \nChannelling Spells deal 5% more Damage and \nChannelling Spells have 10% more Cost\nMaximum 10 stacks	\n15% более быстрое начало восстановления энергетического щита, \nКанализируемые чары наносят на 5% больше урона и \nКанализируемые чары требуют на 10% больше затрат\nМаксимум 10 зарядов
-\n20% increased Flask Charges gained\n10% increased effect of Flasks	\n20% повышение получаемых зарядов фляги\n10% повышение эффекта фляг
+\n20% increased Flask Charges gained\n10% increased effect of Flasks	\n20% повышение получаемых зарядов флакона\n10% повышение эффекта фляг
 \nAdding this mod will give	\nДобавление этого свойства даст
 \nAuthorization is invalid. Please Re-Log and reset	\nАвторизация недействительна. Войдите заново и сбросьте
 \nAverage: Averages out Warcry usage with cast time, attack speed and warcry cooldown.\nMax Hit: Shows maximum hit for lining up all warcries.	\nСреднее: усредняет использование кличей с учётом времени сотворения, скорости атаки и перезарядки кличей.\nМакс. удар: показывает максимальный удар при совмещении всех кличей.
@@ -46,7 +46,7 @@ Your unreserved Mana is negative	Ваша свободная мана отриц
 \n\tAverage: damage is based on the average application\n\tMax Effect: damage is based on maximum effect	\n\tСреднее: урон считается по среднему применению\n\tМакс. эффект: урон считается по максимальному эффекту
 \n\tAverage: uses the Average of all typed damage types (except Damage Over Time and Untyped)\n\nIf a specific damage type is selected, that will be the only type used.	\n\tСреднее: используется среднее по всем типам урона (кроме урона со временем и без типа)\n\nЕсли выбран конкретный тип урона, будет использоваться только он.
 \n\tDeal 10% less Damage\n\t10% reduced Action Speed	\n\tВы наносите на 10% меньше урона\n\tСнижение скорости действий на 10%
-\n\tEroding Touch: 6% inc Damage Taken per stack\n\tParalysing Touch: 6% reduced Action Speed per stack\n\tDiluting Touch: 9% reduced Flask charges gained and 9% reduced Flask Effect per stack\n\tWasting Touch: 9% reduced	\n\tЕдкое касание: 6% повышение получаемого урона за заряд\n\tПарализующее касание: 6% снижение скорости действий за заряд\n\tРазбавляющее касание: 9% снижение получаемых зарядов фляги и 9% снижение эффекта фляг за заряд\n\tИстощающее касание: 9% снижение
+\n\tEroding Touch: 6% inc Damage Taken per stack\n\tParalysing Touch: 6% reduced Action Speed per stack\n\tDiluting Touch: 9% reduced Flask charges gained and 9% reduced Flask Effect per stack\n\tWasting Touch: 9% reduced	\n\tЕдкое касание: 6% повышение получаемого урона за заряд\n\tПарализующее касание: 6% снижение скорости действий за заряд\n\tРазбавляющее касание: 9% снижение получаемых зарядов флакона и 9% снижение эффекта фляг за заряд\n\tИстощающее касание: 9% снижение
 \n\tMinimum: does not include burst regen\n\tAverage: includes burst regen, averaged based on uptime\n\tBurst: includes full burst regen	\n\tМинимум: без учёта всплеска восстановления\n\tСреднее: с учётом всплеска восстановления, усреднённого по времени действия\n\tВсплеск: с учётом полного всплеска восстановления
 \n\tMinimum: does not include chances\n\tAverage: includes chance gains, averaged based on uptime\n\tMaximum: treats all chances as certain	\n\tМинимум: без учёта шансов\n\tСреднее: с учётом шансов, усреднённых по времени действия\n\tМаксимум: все шансы считаются гарантированными
 \n\tMinimum: never Defend with Double Armour\n\tAverage: Damage Reduction from Defending with Double Armour is proportional to chance\n\tMaximum: always Defend with Double Armour\nThis setting has no effect if you have 100% chance to Defend with Double Armour.	\n\tМинимум: никогда не защищаетесь с двойной бронёй\n\tСреднее: снижение урона от защиты с двойной бронёй пропорционально шансу\n\tМаксимум: всегда защищаетесь с двойной бронёй\nНастройка не действует, если у вас 100% шанс защититься с двойной бронёй.
@@ -55,7 +55,7 @@ Your unreserved Mana is negative	Ваша свободная мана отриц
 ] for jewel type	] для типа самоцвета
 `count` integer value scales the DPS of associated skill by a scalar.	Целое значение `count` масштабирует DPS связанного умения на множитель.
 above to import a build to compare against.	выше, чтобы импортировать билд для сравнения.
-active or\nan Iron Flask with enough Flask Charges gained on	активна или\nЖелезная фляга с достаточным числом получаемых зарядов при
+active or\nan Iron Flask with enough Flask Charges gained on	активна или\nЖелезный флакон с достаточным числом получаемых зарядов при
 an enemy Recently?	врага недавно?
 and E is the exponent	а E — показатель степени
 and non-bypassed Energy Shield	и необойдённый энергетический щит

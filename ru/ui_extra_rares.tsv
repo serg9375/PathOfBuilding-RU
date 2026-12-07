@@ -1,0 +1,101 @@
+# Названия шаблонов редких предметов (Data/Rares.lua), не из клиента
++3 Bow	Лук +3
++5 Chaos Staff	Посох +5: хаос
++5 Cold Staff	Посох +5: холод
++5 Fire Staff	Посох +5: огонь
++5 Lightning Staff	Посох +5: молния
++5 Physical Staff	Посох +5: физический урон
++Chaos Shield	Щит: +хаос
++Cold Shield	Щит: +холод
++Fire Shield	Щит: +огонь
++Lightning Shield	Щит: +молния
++Minion Shield	Щит: +приспешники
++Physical Shield	Щит: +физический урон
+Abyss Jewel	Самоцвет Бездны
+Additional Curse Hunter Chest	Доспех: доп. проклятие, Охотник
+Amulet	Амулет
+Armour Boots	Сапоги: броня
+Armour Chest	Доспех: броня
+Armour Gloves	Перчатки: броня
+Armour Helmet	Шлем: броня
+Armour Shield	Щит: броня
+Armour/Energy Shield Boots	Сапоги: броня/энергетический щит
+Armour/Energy Shield Chest	Доспех: броня/энергетический щит
+Armour/Energy Shield Gloves	Перчатки: броня/энергетический щит
+Armour/Energy Shield Helmet	Шлем: броня/энергетический щит
+Armour/Energy Shield Shield	Щит: броня/энергетический щит
+Armour/Evasion Boots	Сапоги: броня/уклонение
+Armour/Evasion Chest	Доспех: броня/уклонение
+Armour/Evasion Gloves	Перчатки: броня/уклонение
+Armour/Evasion Helmet	Шлем: броня/уклонение
+Armour/Evasion Shield	Щит: броня/уклонение
+Belt	Пояс
+Chaos Claw	Когти: хаос
+Chaos Resistance Ring	Кольцо: сопротивление хаосу
+Cluster Jewel	Кластерный самоцвет
+Elemental 1H Axe	Одноручный топор: стихии
+Elemental 1H Mace	Одноручная булава: стихии
+Elemental 1H Sword	Одноручный меч: стихии
+Elemental 2H Axe	Двуручный топор: стихии
+Elemental 2H Mace	Двуручная булава: стихии
+Elemental 2H Sword	Двуручный меч: стихии
+Elemental Bow	Лук: стихии
+Elemental Claw	Когти: стихии
+Elemental Dagger	Кинжал: стихии
+Elemental Sceptre	Скипетр: стихии
+Elemental Staff	Посох: стихии
+Elemental Wand	Жезл: стихии
+Energy Shield Amulet	Амулет: энергетический щит
+Energy Shield Belt	Пояс: энергетический щит
+Energy Shield Boots	Сапоги: энергетический щит
+Energy Shield Chest	Доспех: энергетический щит
+Energy Shield Gloves	Перчатки: энергетический щит
+Energy Shield Helmet	Шлем: энергетический щит
+Energy Shield Ring	Кольцо: энергетический щит
+Energy Shield Shield	Щит: энергетический щит
+Evasion Boots	Сапоги: уклонение
+Evasion Chest	Доспех: уклонение
+Evasion Gloves	Перчатки: уклонение
+Evasion Helmet	Шлем: уклонение
+Evasion Shield	Щит: уклонение
+Evasion/Energy Shield Boots	Сапоги: уклонение/энергетический щит
+Evasion/Energy Shield Chest	Доспех: уклонение/энергетический щит
+Evasion/Energy Shield Gloves	Перчатки: уклонение/энергетический щит
+Evasion/Energy Shield Helmet	Шлем: уклонение/энергетический щит
+Evasion/Energy Shield Shield	Щит: уклонение/энергетический щит
+Fire Bow	Лук: огонь
+Flask Belt	Пояс: флаконы
+Influence Amulet	Амулет: влияние
+Jewel	Самоцвет
+Life Ring	Кольцо: здоровье
+Mana Amulet	Амулет: мана
+Mana Ring	Кольцо: мана
+Minion Helm	Шлем: приспешники
+Minion Ring	Кольцо: приспешники
+Minion Wand	Жезл: приспешники
+Physical 1H Axe	Одноручный топор: физический урон
+Physical 1H Mace	Одноручная булава: физический урон
+Physical 1H Sword	Одноручный меч: физический урон
+Physical 2H Axe	Двуручный топор: физический урон
+Physical 2H Mace	Двуручная булава: физический урон
+Physical 2H Sword	Двуручный меч: физический урон
+Physical Bow	Лук: физический урон
+Physical Claw	Когти: физический урон
+Physical Dagger	Кинжал: физический урон
+Physical Sceptre	Скипетр: физический урон
+Physical Staff	Посох: физический урон
+Physical Wand	Жезл: физический урон
+Quiver	Колчан
+Resistance Ring	Кольцо: сопротивления
+Ring	Кольцо
+Shaper Gain On Block Shield	Щит: Создатель, получение при блоке
+Spell Dagger	Кинжал: чары
+Spell Sceptre	Скипетр: чары
+Spell Staff	Посох: чары
+Spell Wand	Жезл: чары
+Synthesised Charge Ring	Кольцо: синтез, заряды
+Synthesised Curse Ring	Кольцо: синтез, проклятия
+Vagan Dagger	Кинжал: Ваган
+Ward Boots	Сапоги: барьер
+Ward Gloves	Перчатки: барьер
+Ward Helmet	Шлем: барьер

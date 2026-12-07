@@ -184,6 +184,14 @@ local statKeysLower = { }
 for key in pairs(statDescriptions) do
 	statKeysLower[key:lower()] = key
 end
+-- Клиентский шаблон из двух строк ("...Main Hand Weapon\nhas a Red and Green Socket"): PoB местами
+-- показывает его одной строкой, ищем и по склеенному ключу
+for key in pairs(statDescriptions) do
+	if s_find(key, "\n", 1, true) then
+		local joined = s_gsub(key, "\n", " "):lower()
+		if not statKeysLower[joined] then statKeysLower[joined] = key end
+	end
+end
 
 -- Литеральное число в английском шаблоне клиента (в s записано строкой) должно совпасть с числом
 -- в строке PoB: у "Every 10 seconds"/"Every 14 seconds" разные русские варианты
@@ -220,6 +228,7 @@ local function translateStat(text)
 	local key, tokens = normalizeNumbers(text)
 	key = s_gsub(key, "[%+%-]#", "#")
 	local variants = statDescriptions[key] or statDescriptions[statKeysLower[key:lower()] or ""]
+	local viaJoined = variants and not statDescriptions[key] and s_find(statKeysLower[key:lower()], "\n", 1, true) and not s_find(key, "\n", 1, true)
 	local prevKey = prevStatKey
 	prevStatKey = key
 	if not variants then
@@ -332,7 +341,9 @@ local function translateStat(text)
 		local out = formatTemplate(template, shown, noPlus)
 		-- Перенос строки внутри русского текста допустим, только если под ним есть пустые строки
 		-- (первая строка многострочного стата): иначе вторая строка наезжает на следующую
-		if not s_find(text, "\n", 1, true) and s_find(out, "\n", 1, true) then
+		if viaJoined then
+			out = s_gsub(out, "\n", " ")
+		elseif not s_find(text, "\n", 1, true) and s_find(out, "\n", 1, true) then
 			local _, breaks = s_gsub(out, "\n", "")
 			if not (variant.i == 1 and breaks <= variant.n - 1) then
 				out = s_gsub(out, "\n", " ")
@@ -350,7 +361,7 @@ local pluralNouns = { }
 for _, forms in ipairs({
 	{ "врагов", "врага", "врага" }, { "целей", "цели", "цель" }, { "снарядов", "снаряда", "снаряд" },
 	{ "зарядов", "заряда", "заряд" }, { "ударов", "удара", "удар" }, { "приспешников", "приспешника", "приспешника" },
-	{ "тотемов", "тотема", "тотем" }, { "ловушек", "ловушки", "ловушку" }, { "вариантов", "варианта", "вариант" },
+	{ "тотемов", "тотема", "тотем" }, { "ловушек", "ловушки", "ловушку" }, { "вариантов", "варианта", "вариант" }, { "очков", "очка", "очко" },
 }) do
 	for _, form in ipairs(forms) do
 		pluralNouns[form] = forms
@@ -984,7 +995,16 @@ local function translateComposite(body)
 					local ruBefore = before == "" and "" or ((context.affix[before] or names[before]) and ((context.affix[before] or names[before]) .. " "))
 					local ruAfter = after == "" and "" or ((context.affix[after] or names[after]) and (" " .. (context.affix[after] or names[after])))
 					if ruBefore and ruAfter then
-						return ruBefore .. names[base] .. ruAfter
+						-- После приставки база идёт со строчной буквы ("Блестящий божественный флакон")
+						local ruBase = names[base]
+						if ruBefore ~= "" then
+							ruBase = s_gsub(ruBase, "^\208([\144-\175])", function(b)
+								local c = b:byte()
+								if c <= 0x9F then return "\208" .. string.char(c + 32) end
+								return "\209" .. string.char(c - 32)
+							end)
+						end
+						return ruBefore .. ruBase .. ruAfter
 					end
 				end
 			end
@@ -1369,7 +1389,18 @@ function editClass:Draw(...)
 		self.buf = translate(buf)
 	end
 	russian.suspend = russian.suspend + 1
+	-- Подсказку поле рисует внутри Draw: её текст переводим, как у остальных элементов
+	local tipDraw = self.DrawTooltip
+	local tipRaw = rawget(self, "DrawTooltip")
+	self.DrawTooltip = function(ctl, ...)
+		local saved = russian.suspend
+		russian.suspend = 0
+		local tipOk, tipErr = pcall(tipDraw, ctl, ...)
+		russian.suspend = saved
+		if not tipOk then error(tipErr, 0) end
+	end
 	local ok, err = pcall(editDraw, self, ...)
+	self.DrawTooltip = tipRaw
 	russian.suspend = russian.suspend - 1
 	self.prompt, self.placeholder, self.buf = prompt, placeholder, buf
 	if not ok then

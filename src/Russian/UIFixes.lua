@@ -67,6 +67,15 @@ local colorNames = {
 	orange = "оранжевым", white = "белым", cyan = "голубым", pink = "розовым",
 }
 
+local breakdownTags = {
+	["base"] = "база", ["increased/reduced"] = "увеличение/уменьшение", ["minimum"] = "минимум", ["maximum"] = "максимум",
+	["total incoming damage"] = "весь входящий урон", ["level from global modifiers"] = "уровень от глобальных модификаторов",
+	["physical damage reduction"] = "снижение физического урона", ["base from Life"] = "база от здоровья",
+	["of damage taken from an Average hit"] = "от урона, получаемого от среднего удара",
+	["can be changed in the Configuration tab"] = "можно изменить на вкладке «Конфигурация»",
+	["Pinnacle"] = "верховный босс", ["Uber"] = "убер-босс", ["Standard"] = "обычный босс", ["Guardian"] = "хранитель",
+}
+
 -- Правила для целой строки (без цветовых кодов в начале): { шаблон, функция(захваты) -> перевод | nil, late }
 -- late: применять только если обычный перевод ничего не изменил
 local rules = {
@@ -75,8 +84,42 @@ local rules = {
 	{ "^Implicit #(%d+):$", function(n) return "Свойство #" .. n .. ":" end },
 	{ "^Node (%d+):$", function(n) return "Узел " .. n .. ":" end },
 	{ "^(.-) %- Tier: (%d+)$", function(mod, tier) return name(mod) .. " - уровень " .. tier end },
+	{ "^(.-)%s*(%^%d)%(Prefix%)$", function(mod, col) return name(mod) .. " " .. col .. "(префикс)" end },
+	{ "^(.-)%s*(%^%d)%(Suffix%)$", function(mod, col) return name(mod) .. " " .. col .. "(суффикс)" end },
 	{ "^(.-) %((Prefix)%)$", function(mod) return name(mod) .. " (префикс)" end },
 	{ "^(.-) %((Suffix)%)$", function(mod) return name(mod) .. " (суффикс)" end },
+	-- Строки, которые апстрим склеивает на лету: целиком в словарях их нет
+	{ "^Toggling this option will give you:$", function() return "Включение этой опции даст вам:" end },
+	{ "^Selecting this option will give you:$", function() return "Выбор этой опции даст вам:" end },
+	{ "^Sorting (%d+%%?)$", function(n) return "Сортировка " .. n end },
+	{ "^Building Power Report%.%.%. %((%d+)%%%)$", function(n) return "Построение отчёта о силе... (" .. n .. "%)" end },
+	{ "^(.-)%s*%^9%(Current%)$", function(title) return name(title) .. "  ^9(текущий)" end },
+	{ "^(.-)%s+%(Unsupported%)$", function(gem) return name(gem) .. " (не поддерживается)" end },
+	{ "^(.-)%s+%(Disabled%)$", function(gem) return name(gem) .. " (отключён)" end },
+	{ "^(.-)%s+%(Superseded%)$", function(gem) return name(gem) .. " (заменён)" end },
+	{ "^(.-)%s+%(Cannot apply to any of the active skills%)$", function(gem) return name(gem) .. " (не действует ни на одно активное умение)" end },
+	{ "^Socket #(%d+)$", function(n) return "Гнездо #" .. n end },
+	{ "^Make sure (.+) is running then restart (.+) and try again%.$", function(provider, app)
+		return "Убедитесь, что " .. name(provider) .. " запущен, затем перезапустите " .. app .. " и повторите попытку." end },
+	{ "^User settings path cannot be loaded: (.*)$", function(msg) return "Не удаётся загрузить путь к настройкам пользователя: " .. msg end },
+	{ "^Current Path: (.*)$", function(path) return "Текущий путь: " .. path end },
+	-- Разбивка в окне расчётов (CalcBreakdown*): фрагменты склеиваются из чисел и английских слов
+	{ "^([%+%-]?[%d%.,]+) base$", function(n) return n .. " к базе" end },
+	{ "^([%d%.,]+)%% increased$", function(n) return n .. "% увеличение" end },
+	{ "^([%d%.,]+)%% reduced$", function(n) return n .. "% уменьшение" end },
+	{ "^([%d%.,]+)%% more$", function(n) return n .. "% больше" end },
+	{ "^([%d%.,]+)%% less$", function(n) return n .. "% меньше" end },
+	{ "^(.-) per Level$", function(head) if head:find("%a") then return nil end return head .. " за уровень" end },
+	{ "^(.-)%s*%^8%((.-)%)$", function(head, tag)
+		local t = breakdownTags[tag]
+		if not t then return nil end
+		return (head == "" and "" or (head:find("%a") and name(head) or head) .. " ") .. "^8(" .. t .. ")"
+	end },
+	{ "^(.-)%^8maximum survivable enemy damage$", function(head) return head .. "^8максимальный урон врага, который можно пережить" end },
+	{ "^(%s*[%d,]+ )(%^x%x%x%x%x%x%x)(.-)%s*%^7%(([%d,]+) remaining%)$", function(n, col, nm, rem)
+		return n .. col .. name(nm) .. " ^7(осталось " .. rem .. ")" end },
+	{ "^([%d,%.]+)m$", function(n) return n .. " м" end },
+	{ "^([%d,%.]+)/s$", function(n) return n .. "/с" end },
 	{ "^Level (%d+) (.+)$", function(lvl, class) return "Уровень " .. lvl .. " " .. name(class) end },
 	{ "^(%d+) %(Tier (%d+)%): (.+)$", function(lvl, tier, pct) return lvl .. " (тир " .. tier .. "): " .. pct end },
 	{ "^Experience multiplier:$", function() return "Множитель опыта:" end },
@@ -183,7 +226,7 @@ local function translateFixed(text)
 	local ok = false
 	local lines = { }
 	-- Шаблоны с "#" вместо числа ("+# to maximum Life"): подставляем число, переводим как обычный мод, возвращаем "#"
-	if text:find("#", 1, true) and text:find("%a") then
+	if text:find("#", 1, true) and text:find("%a") and not text:find("#%d") then
 		local n = 0
 		local marked = s_gsub(text, "#", function() n = n + 1 return tostring(987650000 + n) end)
 		local res = origTranslate(marked)
@@ -246,15 +289,82 @@ russian.LowerCyr = lowerCyr
 
 -- Строковый поиск PoB (string.matchOrPattern) работает по английскому тексту. Если в запросе есть
 -- кириллица, ищем в переводе текста (названия, моды, подписи), а английский запрос работает как раньше.
+-- Подписи конфигурации приходят уже в нижнем регистре, а словарь интерфейса чувствителен к регистру:
+-- для них подбираем исходный ключ по нижнему регистру.
+local lowerKeys, lowerBases
+local function stripCodes(text)
+	return (s_gsub(s_gsub(text, "%^x%x%x%x%x%x%x", ""), "%^%d", ""))
+end
+local function buildLowerMaps()
+	lowerKeys, lowerBases = { }, { }
+	local ok, ui = pcall(LoadModule, "Russian/Data/UI")
+	if ok and type(ui) == "table" then
+		for key in pairs(ui) do
+			local l = stripCodes(key):lower()
+			if not lowerKeys[l] then lowerKeys[l] = key end
+		end
+	end
+	for key in pairs(data and data.itemBases or { }) do
+		lowerBases[key:lower()] = key
+	end
+end
+-- Перевод строки, уже приведённой к нижнему регистру: ищем исходный регистр по словарю интерфейса
+-- и по базовым типам предметов ("Шаблон, База" переводим по частям)
+local function translateLowered(text)
+	local ru = russian.Translate(text)
+	if hasCyr(ru) then return ru end
+	if not lowerKeys then buildLowerMaps() end
+	local key = lowerKeys[text] or lowerBases[text]
+	if key then return russian.Translate(key) end
+	if s_find(text, ", ", 1, true) then
+		local parts, any = { }, false
+		for part in (text .. ", "):gmatch("(.-), ") do
+			local pr = russian.Translate(part)
+			if not hasCyr(pr) then
+				local k = lowerKeys[part] or lowerBases[part]
+				if k then pr = russian.Translate(k) end
+			end
+			any = any or hasCyr(pr)
+			t_insert(parts, pr)
+		end
+		if any then return t_concat(parts, ", ") end
+	end
+	return ru
+end
+local function searchText(haystack)
+	return stripCodes(translateLowered(haystack))
+end
 local matchOrPattern = string.matchOrPattern
 if matchOrPattern then
 	function string.matchOrPattern(haystack, pattern)
 		if s_find(pattern, "[\208\209]") then
-			local ok, res = pcall(matchOrPattern, lowerCyr(russian.Translate(haystack)), lowerCyr(pattern))
+			local ok, res = pcall(matchOrPattern, lowerCyr(searchText(haystack)), lowerCyr(pattern))
 			return ok and res
 		end
 		return matchOrPattern(haystack, pattern)
 	end
+end
+
+-- Браузер модов конфигурации ищет собственной функцией (не matchOrPattern): подменяем две строки
+-- в его тексте при загрузке, чтобы кириллический запрос сравнивался с переводом мода
+function russian.SearchHay(text, query)
+	if s_find(query, "[\208\209]") then return lowerCyr(stripCodes(russian.Translate(text))) end
+	return text:lower()
+end
+function russian.LowerQuery(text)
+	if s_find(text, "[\208\209]") then return lowerCyr(text) end
+	return text:lower()
+end
+package.preload["Modules.ConfigModBrowser"] = function(...)
+	local path = package.searchpath("Modules.ConfigModBrowser", package.path) or "Modules/ConfigModBrowser.lua"
+	local f = assert(io.open(path, "rb"))
+	local src = f:read("*a")
+	f:close()
+	local n1, n2
+	src, n1 = s_gsub(src, "local modLower = modText:lower%(%)", "local modLower = russian.SearchHay(modText, searchStr)")
+	src, n2 = s_gsub(src, "controls%.search%.buf:lower%(%)", "russian.LowerQuery(controls.search.buf)")
+	if n1 ~= 1 or n2 ~= 1 then logError("ConfigModBrowser", "исходник изменился: " .. n1 .. "/" .. n2) end
+	return assert(loadstring(src, "@" .. path))(...)
 end
 
 -- Список билдов: русские названия классов и умений в запросе заменяем английскими
@@ -335,8 +445,8 @@ local function fitHeight(height, font, text, maxWidth)
 end
 russian.FitHeight = fitHeight
 
--- Состояние рисования: внутри SetViewport координаты относительные, на слое > 0 рисуются подсказки
-local inViewport, drawLayer = false, 0
+-- Состояние рисования: внутри SetViewport координаты относительные, подсказки рисуются на подслое > 0
+local inViewport, subLayer = false, 0
 local prevSetViewport = SetViewport
 SetViewport = function(...)
 	inViewport = select("#", ...) > 0
@@ -344,8 +454,8 @@ SetViewport = function(...)
 end
 local prevSetDrawLayer = SetDrawLayer
 SetDrawLayer = function(...)
-	local layer = ...
-	if layer then drawLayer = layer end
+	local layer, sub = ...
+	if sub then subLayer = sub elseif layer then subLayer = 0 end
 	return prevSetDrawLayer(...)
 end
 
@@ -355,7 +465,7 @@ local bounds
 
 DrawString = guard("DrawString", function(left, top, align, height, font, text)
 	font = chooseFont(height, font, text)
-	if bounds and not inViewport and drawLayer == 0 and type(text) == "string" then
+	if bounds and not inViewport and subLayer == 0 and type(text) == "string" then
 		local avail
 		if align == "RIGHT_X" and bounds.left then
 			avail = left - bounds.left
@@ -368,6 +478,10 @@ DrawString = guard("DrawString", function(left, top, align, height, font, text)
 				local fit = fitHeight(height, font, shown, avail)
 				top = top + math.floor((height - fit) / 2)
 				height = fit
+				-- Dev-only: сообщаем о тексте, который не влез даже мелким шрифтом
+				if russian.onOverflow and prevDrawStringWidth(height, font, shown) > avail then
+					russian.onOverflow(shown, avail, height)
+				end
 			end
 		end
 	end
@@ -414,6 +528,32 @@ function russian.PopupBounds()
 	end
 end
 
+-- Границы подписи во всплывающем окне: рамка окна, а в одном ряду с подписью - ближайшие элементы
+-- слева (правая граница) и справа (левая граница), иначе подпись налезает на соседей
+local function popupRowBounds(ctl, x, y, w, pl, pr)
+	local L, R = pl + 10, pr - 10
+	local pop = main.popups and main.popups[1]
+	local _, h = ctl:GetSize()
+	h = h or 16
+	if not (pop and pop.controls) then return L, R end
+	for _, c in pairs(pop.controls) do
+		if type(c) == "table" and c ~= ctl and c.GetPos and c.GetSize and c.IsShown and c:IsShown() then
+			local okP, cx, cy = pcall(c.GetPos, c)
+			local okS, cw, ch = pcall(c.GetSize, c)
+			if okP and okS and type(cx) == "number" and type(cw) == "number" and type(ch) == "number" and cw > 0
+				and cy < y + h and cy + ch > y + 2 then
+				local right = cx + cw
+				if right <= x + w / 2 + 1 then
+					if right + 4 > L then L = right + 4 end
+				elseif cx >= x + w - 1 then
+					if cx - 4 < R then R = cx - 4 end
+				end
+			end
+		end
+	end
+	return L, R
+end
+
 local function containerBounds(ctl, x, y, w)
 	local sec = sectionOf(ctl)
 	if sec then
@@ -423,7 +563,8 @@ local function containerBounds(ctl, x, y, w)
 	end
 	local pl, pt, pr, pb = russian.PopupBounds()
 	if pl and x + w > pl and x < pr and y >= pt and y < pb then
-		return pl + 10, pr - 10, false
+		local L, R = popupRowBounds(ctl, x, y, w, pl, pr)
+		return L, R, false
 	end
 end
 
@@ -497,20 +638,74 @@ withBounds(common.classes.CalcSectionControl, "Draw", function(self)
 	return { left = x + 4, right = x + self.width - 22 }
 end)
 
--- Выпадающие списки: выбранное значение шире поля ужимаем шрифтом (раскрытый список сам подгоняет ширину)
+-- Выпадающие списки: выбранное значение шире поля ужимаем шрифтом, раскрытый список расширяем
+-- по самой длинной переведённой строке (апстрим делает это не везде и не шире 300 пикселей)
 LoadModule("Classes/DropDownControl")
 do
 	local ddClass = common.classes.DropDownControl
 	local ddDraw = ddClass.Draw
 	function ddClass:Draw(...)
 		if self.dropped then
+			if not self.ruOpened and self.list then
+				self.ruOpened = true
+				local wasEnabled, wasMax = self.enableDroppedWidth, self.maxDroppedWidth
+				self.maxDroppedWidth = math.max(wasMax or 0, 480)
+				local ok = pcall(self.CheckDroppedWidth, self, true)
+				self.enableDroppedWidth, self.maxDroppedWidth = wasEnabled, wasMax
+				if ok then
+					local x = self:GetPos()
+					local screenW = main.screenW or 1280
+					if x + self.droppedWidth > screenW - 4 then
+						self.droppedWidth = math.max(self.width, screenW - 4 - x)
+						self.controls.scrollBar.x = self.droppedWidth - self.width - 1
+					end
+				end
+			end
 			return ddDraw(self, ...)
 		end
+		self.ruOpened = nil
 		local w, h = self:GetSize()
 		local prev = russian.fitWidth
 		russian.fitWidth = w - h - 6
 		local ok, err = pcall(ddDraw, self, ...)
 		russian.fitWidth = prev
+		if not ok then error(err, 0) end
+	end
+end
+
+-- Строки списков: переводим до обрезки по ширине, иначе апстрим режет английский текст и дописывает
+-- "...", и перевести такую строку уже нельзя
+LoadModule("Classes/ListControl")
+do
+	local listClass = common.classes.ListControl
+	local listDraw = listClass.Draw
+	function listClass:Draw(...)
+		local getRow = self.GetRowValue
+		local rawRow = rawget(self, "GetRowValue")
+		self.GetRowValue = function(ctl, ...)
+			local text = getRow(ctl, ...)
+			if type(text) == "string" then return russian.Translate(text) end
+			return text
+		end
+		local ok, err = pcall(listDraw, self, ...)
+		self.GetRowValue = rawRow
+		if not ok then error(err, 0) end
+	end
+end
+
+-- Подсказки рисуются поверх подписей: фон делаем непрозрачным
+LoadModule("Classes/Tooltip")
+do
+	local ttClass = common.classes.Tooltip
+	local ttDraw = ttClass.Draw
+	function ttClass:Draw(...)
+		local prev = SetDrawColor
+		SetDrawColor = function(r, g, b, a)
+			if a == 0.85 then a = 1 end
+			return prev(r, g, b, a)
+		end
+		local ok, err = pcall(ttDraw, self, ...)
+		SetDrawColor = prev
 		if not ok then error(err, 0) end
 	end
 end
@@ -610,6 +805,40 @@ function russian.PatchTabs()
 			tip.ruMaxWidth = function() return list:GetSize() + 10 end
 		end
 	end)
+end
+
+-- Справка: колонка описаний начинается на 135, русские названия клавиш ("PgUp/PgDn/колесо мыши") шире
+do
+	local about = main.OpenAboutPopup
+	if about then
+		main.OpenAboutPopup = function(self, ...)
+			local ret = about(self, ...)
+			local pop = self.popups and self.popups[1]
+			local list = pop and pop.controls and pop.controls.changelog
+			if list and list.columns and list.columns[2] and list.columns[2].x == 135 then
+				list.columns[2].x = 185
+			end
+			return ret
+		end
+	end
+end
+
+-- Окно смены пути настроек: пять строк текста (80 пикселей) заходят на поле ввода, которое стоит на 60
+do
+	local pathPopup = main.OpenPathPopup
+	if pathPopup then
+		main.OpenPathPopup = function(self, ...)
+			local ret = pathPopup(self, ...)
+			local pop = self.popups and self.popups[1]
+			local c = pop and pop.controls
+			if c and c.userPath and c.userPath.y == 60 then
+				c.userPath.y = 88
+				pop.height = 178
+				pop.y = function() return math.floor((main.screenH - 178) / 2) end
+			end
+			return ret
+		end
+	end
 end
 
 -- ============================================================ 5. справка и список изменений
