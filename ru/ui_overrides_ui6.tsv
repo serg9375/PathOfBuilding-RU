@@ -45,3 +45,5 @@ never ignores unless chance is at least #%	игнорирует только п�
 Minimum: never ignores unless chance is at least 100%	Минимум: игнорирует только при шансе не ниже 100%
 Enter name for this passive tree	Название древа
 Enter passive tree link	Ссылка на древо
+Error fetching league list, default league will be used	Лиги недоступны, лига по умолчанию
+Gem Level:	Ур. камня:

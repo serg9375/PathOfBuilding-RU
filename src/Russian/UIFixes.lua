@@ -186,7 +186,7 @@ local rules = {
 	{ "^Selecting this option will give you:$", function() return "Выбор этой опции даст вам:" end },
 	{ "^Sorting (%d+%%?)$", function(n) return "Сортировка " .. n end },
 	{ "^Building Power Report%.%.%. %((%d+)%%%)$", function(n) return "Построение отчёта о силе... (" .. n .. "%)" end },
-	{ "^(.-)%s*%^9%(Current%)$", function(title) return name(title) .. "  ^9(текущий)" end },
+	{ "^(.-)%s*%^9%(Current%)$", function(title) return russian.Translate(title) .. "  ^9(текущий)" end },
 	{ "^(.-)%s+%(Unsupported%)$", function(gem) return name(gem) .. " (не поддерживается)" end },
 	{ "^(.-)%s+%(Disabled%)$", function(gem) return name(gem) .. " (отключён)" end },
 	{ "^(.-)%s+%(Superseded%)$", function(gem) return name(gem) .. " (заменён)" end },
@@ -269,8 +269,8 @@ local rules = {
 		local r = name(sec)
 		if r ~= sec then return r .. "  (откл.: " .. n .. ")" end
 	end },
-	{ "^(.-)%s*%(([%a ]+), (%d+) points%)$", function(title, class, n)
-		return title .. (title == "" and "" or " ") .. "(" .. name(class) .. ", " .. n .. " " .. pointsWord(n) .. ")"
+	{ "^(.-)%s*%(([%a ]+), (%d+) points%)(.*)$", function(title, class, n, tail)
+		return title .. (title == "" and "" or " ") .. "(" .. name(class) .. ", " .. n .. " " .. pointsWord(n) .. ")" .. name(tail)
 	end },
 	{ "^\"(.-)\" not supported%.%s+Select a specific stat from the dropdown%.$", function()
 		return "Нужен конкретный параметр"
@@ -720,6 +720,15 @@ do
 	local labelClass = common.classes.LabelControl
 	local labelDraw = labelClass.Draw
 	labelClass.Draw = guard("LabelControl.Draw", function(self)
+		-- Ширина по умолчанию считается по английскому тексту: соседние поля наезжают на русскую подпись
+		if not self.ruWidth and type(self.width) == "function" then
+			self.ruWidth = true
+			self.width = function()
+				local l = self:GetProperty("label")
+				if type(l) == "string" then l = russian.Translate(l) end
+				return DrawStringWidth(self:GetProperty("height"), "VAR", l)
+			end
+		end
 		local label = self:GetProperty("label")
 		if type(label) ~= "string" or label == "" then
 			return labelDraw(self)
@@ -954,11 +963,6 @@ function russian.PatchTabs()
 		for _, c in pairs(self.varControls or { }) do
 			if c._className == "DropDownControl" then growDropDown(c, 260) end
 		end
-	end)
-	-- Вкладка сравнения: поле стадий стоит вплотную к подписи
-	afterCtor("CompareTab", function(self)
-		local e = self.controls.cmpStageCount
-		if e then e.x = 22 end
 	end)
 	-- Вкладка сравнения: кнопки подвкладок и импорта шире английских ("Общая информация")
 	afterCtor("CompareTab", function(self)
