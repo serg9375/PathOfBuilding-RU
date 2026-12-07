@@ -823,6 +823,28 @@ do
 	end
 end
 
+-- Окно создания предмета: подписи ("Редкость:", "Базовое:") шире 50 пикселей и вылезают за левый край
+do
+	local open = main.OpenPopup
+	if open then
+		main.OpenPopup = function(self, width, height, title, controls, ...)
+			local ret = open(self, width, height, title, controls, ...)
+			local pop = self.popups and self.popups[1]
+			if title == "Craft Item" and controls and controls.rarityLabel and controls.rarityLabel.x == 50 and pop then
+				local grow = 30
+				for _, name in ipairs({ "rarityLabel", "typeLabel", "baseLabel" }) do controls[name].x = controls[name].x + grow end
+				controls.type.x = controls.type.x + grow
+				controls.base.x = controls.base.x + grow
+				controls.rarity.x = controls.rarity.x + grow / 2
+				controls.title.x = controls.title.x + grow / 2
+				pop.width = width + grow
+				pop.x = function() return math.floor((main.screenW - (width + grow)) / 2) end
+			end
+			return ret
+		end
+	end
+end
+
 -- Окно смены пути настроек: пять строк текста (80 пикселей) заходят на поле ввода, которое стоит на 60
 do
 	local pathPopup = main.OpenPathPopup
