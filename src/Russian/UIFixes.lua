@@ -163,6 +163,8 @@ local function diffLine(n, unit, rest)
 	end
 	if not best then return end
 	local tail = rest:sub(#best + 1)
+	-- Только строки разницы: после подписи ничего или "(+3.0%)"; иначе это обычный мод ("+1 Armour per 2 Strength")
+	if tail ~= "" and not tail:match("^%s*%(") then return end
 	local ruTail = tail
 	local body = tail:match("^%s*(.-)$")
 	if body ~= "" then ruTail = " " .. origTranslate(body) end
@@ -905,8 +907,8 @@ end
 -- Подписи аффиксов карты в конфигурации: апстрим склеивает слова двух колонок через пробелы
 local function upperFirstCyr(str)
 	local b1, b2 = str:byte(1, 2)
-	if b1 == 208 and b2 and b2 >= 176 and b2 <= 191 then return "8" .. string.char(b2 - 32) .. str:sub(3) end
-	if b1 == 209 and b2 and b2 >= 128 and b2 <= 143 then return "8" .. string.char(b2 + 32) .. str:sub(3) end
+	if b1 == 208 and b2 and b2 >= 176 and b2 <= 191 then return "\208" .. string.char(b2 - 32) .. str:sub(3) end
+	if b1 == 209 and b2 and b2 >= 128 and b2 <= 143 then return "\208" .. string.char(b2 + 32) .. str:sub(3) end
 	return str
 end
 
