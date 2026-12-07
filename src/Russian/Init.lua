@@ -339,6 +339,8 @@ local function translateStat(text)
 			end
 		end
 		local out = formatTemplate(template, shown, noPlus)
+		-- Двойной пробел из клиентского текста ("Приспешники имеют #%  повышение ...")
+		out = s_gsub(out, "(%S)  +(%S)", "%1 %2")
 		-- Перенос строки внутри русского текста допустим, только если под ним есть пустые строки
 		-- (первая строка многострочного стата): иначе вторая строка наезжает на следующую
 		if viaJoined then
@@ -891,7 +893,9 @@ local function translateComposite(body)
 		num, label = body:match("^([%+%-]?inf) (%a.-)$")
 		num = num and num:gsub("inf", "\226\136\158")
 	end
-	if num then
+	-- Строки мода, склеенные PoB через "/" ("5% increased Physical Damage/+10 to Accuracy Rating"), переводятся
+	-- по частям ниже: число не отделяем, иначе "increased Physical Damage" станет существительным "Увеличение ..."
+	if num and not (s_find(label, "/", 1, true) and not s_find(label, "%s/%s")) then
 		local ru = lookup(label)
 		if ru then
 			return num .. " " .. ru
@@ -924,6 +928,9 @@ local function translateComposite(body)
 	-- "Строка 1/Строка 2": строки мода-зачарования, склеенные PoB в одну
 	if s_find(body, "/", 1, true) and not s_find(body, "%s/%s") then
 		local out = { }
+		-- Первая часть не продолжает строку, переведённую до неё: иначе вариант "по предыдущей строке"
+		-- даёт "Увеличение физического урона", "Броня увеличена"
+		russian.SetPrevStat(nil)
 		for part in (body .. "/"):gmatch("(.-)/") do
 			local ru = lookup(part)
 			if not ru then
@@ -1206,6 +1213,10 @@ function russian.Translate(text)
 	elseif s_find(text, "[\208\209]") or not s_find(text, "%a") then
 		-- Уже по-русски или без слов
 		result = text
+	elseif text:match("^.-%s%^%d%[[^%]]- per point%]$") then
+		-- Подсказки узлов: "-1.2% Crit Chance ^8[-0.01% per point]": строка и хвост переводятся порознь
+		local headPart, code, tailPart = text:match("^(.-)(%s%^%d)(%[[^%]]- per point%])$")
+		result = translate(headPart) .. code .. translate(tailPart)
 	else
 		local parts = { }
 		local segments = { }
@@ -1422,6 +1433,7 @@ function russian.PatchGemSelect()
 		self.filterPattern = "[" .. self.filter .. "]"
 		return ret
 	end)
+	if russian.PatchGemDraw then russian.PatchGemDraw(gemSelectClass) end
 	local gemBuildList = gemSelectClass.BuildList
 	function gemSelectClass:BuildList(buf)
 		if not buf or not s_find(buf, "[\208\209]") then

@@ -1,0 +1,56 @@
+# Правки по визуальному обзору (ui7): термины, согласование, формат подписей.
+Active Mine Limit	Лимит активных мин
+Active Mines	Активные мины
+Mine Throw Rate	Ск. броска мин
+Mine Throw Time	Вр. броска мины
+Mine Throwing Time	Время броска мины
+Avg. Mines per Throw	Мин за бросок
+Mine Aura Radius	Рад. ауры мин
+Mine Deton. Radius	Радиус детонации мин
+Have you Detonated a Mine Recently	Вы недавно взрывали мину?
+Have you thrown a Trap or Mine Recently?	Вы недавно бросали ловушку или мину?
+Placed duration of Mine / Traps	Длительность установленных мин/ловушек
+Placed duration of Mine / Traps:	Длительность установленных мин/ловушек:
+This will override the number of Mines per throw	Переопределяет количество мин за бросок
+Lightning Max Hit	Макс. удар молнией
+Have Greater Freezing Shrine?	Есть Большой алтарь стужи?
+Have Greater Shocking Shrine?	Есть Большой алтарь шока?
+Have Greater Skeletal Shrine?	Есть Большой алтарь скелетов?
+Strength Required	Требуется сила
+# of Freeze / Shock / Ignite on enemy:	Заморозок / шоков / поджогов на враге:
+Med	Среднее
+Monster Stats	Характеристики монстра
+Skill type-specific Stats	Хар-ки по типу умения
+Conflux Buff	Бафф «Слияния»
+Debuff Dur. Mult.	Мн. длит. дебаффа
+Overrides the default hex colour for highlighting nodes in passive tree search.	Заменяет шестнадцатеричный цвет подсветки узлов при поиске по древу пассивных умений.
+Overrides the default hex colour for negative values in breakdowns.	Заменяет шестнадцатеричный цвет отрицательных значений в расчётах.
+Overrides the default hex colour for positive values in breakdowns.	Заменяет шестнадцатеричный цвет положительных значений в расчётах.
+Spectres in your Library must be assigned to an active	Призраки в вашей библиотеке должны быть привязаны к активному
+Raise Spectre gem for their buffs and curses to activate	камню «Сотворение призрака», чтобы их баффы и проклятия действовали
+Contains searches from the official trading site to help find	Содержит поисковые запросы с официального сайта торговли, чтобы найти
+similar or better items for this build	похожие или лучшие предметы для этого билда
+Reset Tree / Tattoos	Сброс древа / татуировок
+Any manual changes made to your fallback nodes are lost when you click the generate button, as it completely replaces them.	Любые ручные изменения резервных узлов теряются при нажатии кнопки создания, так как она полностью их заменяет.
+Click this button to generate new fallback node weights, replacing your old ones.	Нажмите эту кнопку, чтобы создать новые веса резервных узлов вместо старых.
+This contains a list of your fallback nodes along with their primary, secondary, and minimum weights.	Здесь список резервных узлов с их первичным, вторичным и минимальным весом.
+Sort by Names	Сортировка: Имя
+Sort by Life + ES	Сортировка: Здоровье + ЭЩ
+Sort by Life	Сортировка: Здоровье
+Sort by Energy Shield	Сортировка: Энергетический щит
+Sort by Attack Speed	Сортировка: Скорость атаки
+Sort by Base Damage	Сортировка: Базовый урон
+Sort by Fire Resistance	Сортировка: Сопр. огню
+Sort by Cold Resistance	Сортировка: Сопр. холоду
+Sort by Lightning Resistance	Сортировка: Сопр. молнии
+Sort by Chaos Resistance	Сортировка: Сопр. хаосу
+Sort by Total Resistance	Сортировка: Суммарное сопр.
+Sort by Movement Speed	Сортировка: Скорость передвижения
+(total damage taken during ehp calcs)	(общий урон, полученный при расчёте ЭЗ)
+(total elemental damage taken during ehp calcs)	(общий стихийный урон, полученный при расчёте ЭЗ)
+Controls which types of damage the EHP calculation uses	Определяет, какие типы урона учитываются в расчёте ЭЗ
+Disable EHP gain when hit	Отключить прирост ЭЗ при получении удара
+DotEHP	DoT ЭЗ
+EHP calc unlucky	ЭЗ при невезении
+Sets the EHP calc to pretend its unlucky and reduce the effects of random events such as\n\tBlock/Spell Block Chance\n\tDodge/Spell Dodge Chance\n\tSpell Suppression Chance\n\tAvoidance Chance	Расчёт ЭЗ исходит из невезения и снижает эффект случайных событий, таких как\n\tшанс блока/блока чар\n\tшанс уклонения/уклонения от чар\n\tшанс подавления чар\n\tшанс избежать урона
+`count` integer value scales the DPS of associated skill by a scalar.	Целое значение «count» масштабирует DPS связанного умения на множитель.

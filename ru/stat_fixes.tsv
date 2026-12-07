@@ -12,5 +12,9 @@ the strongest one will apply instead unless this option would apply a stronger S
 Socketed Slam Gems are Supported by Level # Earthbreaker	Размещенные камни ударов усилены камнем поддержки Камнелом # уровня
 Grants Primal Aegis	Дарует умение «Первородная эгида»
 SOCKETED SLAM GEMS ARE SUPPORTED BY LEVEL # EARTHBREAKER	РАЗМЕЩЕННЫЕ КАМНИ УДАРОВ УСИЛЕНЫ КАМНЕМ ПОДДЕРЖКИ КАМНЕЛОМ # УРОВНЯ
-Gain # Charge when you are Hit by an Enemy	Даёт # заряд флакона при получении удара от врага
-Gain # Charges when you are Hit by an Enemy	Даёт # зарядов флакона при получении удара от врага
+Gain # Charge when you are Hit by an Enemy	Дарует # заряд флакона при получении удара от врага
+Gain # Charges when you are Hit by an Enemy	Дарует # зарядов флакона при получении удара от врага
+Each Projectile created by Attacks you make with a Melee Weapon has	Каждый снаряд, созданный вашими атаками оружием ближнего боя,
+Each Projectile from Spectral Helix or Spectral Throw has	Каждый снаряд Призрачной спирали или Призрачного броска
+between #% more and #% less Projectile Speed at random	имеет случайную скорость снаряда: от #% больше до #% меньше
+The Effect of Chill on you is reversed while on Chilled ground	Эффект охлаждения на вас обращается, пока вы находитесь на замёрзшей земле

@@ -48,6 +48,76 @@ end
 
 -- ============================================================ 1. шаблонные строки
 
+-- ============================================================ 1a. ё, бесконечность
+
+-- Клиентские тексты пишут "е" на месте "ё" ("размещенных", "пораженного"): правим слова, где ё бывает только так
+local yoPairs = {
+	{ "пораженн", "поражённ" },
+	{ "Пораженн", "Поражённ" },
+	{ "ПОРАЖЕНН", "ПОРАЖЁНН" },
+	{ "размещенн", "размещённ" },
+	{ "Размещенн", "Размещённ" },
+	{ "РАЗМЕЩЕНН", "РАЗМЕЩЁНН" },
+	{ "отраженн", "отражённ" },
+	{ "Отраженн", "Отражённ" },
+	{ "ОТРАЖЕНН", "ОТРАЖЁНН" },
+	{ "освященн", "освящённ" },
+	{ "Освященн", "Освящённ" },
+	{ "ОСВЯЩЕНН", "ОСВЯЩЁНН" },
+	{ "зараженн", "заражённ" },
+	{ "Зараженн", "Заражённ" },
+	{ "ЗАРАЖЕНН", "ЗАРАЖЁНН" },
+	{ "примененн", "применённ" },
+	{ "Примененн", "Применённ" },
+	{ "ПРИМЕНЕНН", "ПРИМЕНЁНН" },
+	{ "подожженн", "подожжённ" },
+	{ "Подожженн", "Подожжённ" },
+	{ "ПОДОЖЖЕНН", "ПОДОЖЖЁНН" },
+	{ "предотвращенн", "предотвращённ" },
+	{ "Предотвращенн", "Предотвращённ" },
+	{ "ПРЕДОТВРАЩЕНН", "ПРЕДОТВРАЩЁНН" },
+	{ "завершенн", "завершённ" },
+	{ "Завершенн", "Завершённ" },
+	{ "ЗАВЕРШЕНН", "ЗАВЕРШЁНН" },
+	{ "замерзш", "замёрзш" },
+	{ "Замерзш", "Замёрзш" },
+	{ "ЗАМЕРЗШ", "ЗАМЁРЗШ" },
+}
+local function yoFix(text)
+	if not s_find(text, "[\208\209]") then return text end
+	for _, pr in ipairs(yoPairs) do
+		if s_find(text, pr[1], 1, true) then
+			text = s_gsub(text, pr[1], pr[2])
+		end
+	end
+	return text
+end
+-- Знака бесконечности в шрифтах PoB нет (выводится "[U+221E]"), "inf" из форматирования чисел - не по-русски
+local function infFix(text)
+	if not (s_find(text, "\226\136\158", 1, true) or s_find(text, "inf", 1, true)) then return text end
+	text = s_gsub(text, "\226\136\158", "беск.")
+	text = s_gsub(text, "%f[%a]inf%%", "беск.")
+	text = s_gsub(text, "([%+%-])inf%f[%A]", "%1беск.")
+	-- "+беск. Эфф. пул" -> "+беск. эфф. пул": слово после значения пишется со строчной
+	text = s_gsub(text, "(беск%. )\208([\144-\175])", function(pre, c)
+		local b = c:byte()
+		if b < 160 then return pre .. "\208" .. string.char(b + 32) end
+		return pre .. "\209" .. string.char(b - 32)
+	end)
+	return text
+end
+local finishCache, finishSize = { }, 0
+local function finishText(text)
+	if type(text) ~= "string" then return text end
+	local done = finishCache[text]
+	if done then return done end
+	done = infFix(yoFix(text))
+	if finishSize > 50000 then finishCache, finishSize = { }, 0 end
+	finishCache[text] = done
+	finishSize = finishSize + 1
+	return done
+end
+
 local function tr(text)
 	return origTranslate(text)
 end
@@ -169,12 +239,22 @@ local function diffLine(n, unit, rest)
 	local body = tail:match("^%s*(.-)$")
 	if body ~= "" then ruTail = " " .. origTranslate(body) end
 	local label = name(best)
+	-- Единица измерения (с, м) после числа и перед названием читается как "0.02 с время": название идёт вперёд
+	if unit == "s" or unit == "m" then
+		return label .. ": " .. n .. (unit == "s" and " с" or " м") .. ruTail
+	end
 	-- Подпись идёт после числа, а не в начале строки: первая буква строчная (аббревиатуры вроде "DPS ..." не трогаем)
 	local first = label:match("^(\208[\144-\175])")
 	if first and not label:match("^\208[\144-\175]\208[\144-\175]") then
 		label = lowerWord(first) .. label:sub(3)
 	end
-	return n .. (unit == "s" and " с" or unit == "m" and " м" or "") .. " " .. label .. ruTail
+	return n .. " " .. label .. ruTail
+end
+
+local function attributeDiff(n, label, tail)
+	if tail ~= "" and not tail:match("^%s*%^") then return nil end
+	local body = tail:match("^%s*(.-)$")
+	return n .. " " .. label .. (body ~= "" and (" " .. origTranslate(body)) or "")
 end
 
 -- Названия тегов свойств предметов (Tags.dat клиента; теги без названия в клиенте - по словарю терминов)
@@ -318,6 +398,10 @@ local rules = {
 		local t = tail ~= "" and translateList(tail:sub(3), ", ", "(.-), ") or nil
 		return n .. " " .. ph .. (t and (", " .. t) or tail)
 	end },
+	-- Строка разницы по атрибуту ("+30 Dexterity ^8[+2 per point]"): знак и форма как у модов "+10 к силе"
+	{ "^([%+%-]%d+) Strength(.*)$", function(n, tail) return attributeDiff(n, "к силе", tail) end },
+	{ "^([%+%-]%d+) Dexterity(.*)$", function(n, tail) return attributeDiff(n, "к ловкости", tail) end },
+	{ "^([%+%-]%d+) Intelligence(.*)$", function(n, tail) return attributeDiff(n, "к интеллекту", tail) end },
 	{ "^([%+%-][%d,%.]+%%?)([sm]?) (.+)$", diffLine },
 	{ "^([%+%-][%d%.,]+)s( %(.*)$", function(n, tail) return n .. " с" .. tail end },
 	{ "^([%+%-][%d%.,]+)m( %(.*)$", function(n, tail) return n .. " м" .. tail end },
@@ -480,7 +564,7 @@ local function translateFixed(text)
 	return result
 end
 
-russian.Translate = guard("Translate", translateFixed, origTranslate)
+russian.Translate = guard("Translate", function(text) return finishText(translateFixed(text)) end, origTranslate)
 
 -- ============================================================ 2. поиск по русскому тексту
 
@@ -494,6 +578,8 @@ local function lowerCyr(s)
 	end), "\208\129", "\209\145"))
 end
 russian.LowerCyr = lowerCyr
+-- В поиске "ё" и "е" равны: запрос "размещенных" находит "размещённых"
+local function foldYo(s) return (s_gsub(s, "\209\145", "\208\181")) end
 
 -- Строковый поиск PoB (string.matchOrPattern) работает по английскому тексту. Если в запросе есть
 -- кириллица, ищем в переводе текста (названия, моды, подписи), а английский запрос работает как раньше.
@@ -546,7 +632,7 @@ local matchOrPattern = string.matchOrPattern
 if matchOrPattern then
 	function string.matchOrPattern(haystack, pattern)
 		if s_find(pattern, "[\208\209]") then
-			local ok, res = pcall(matchOrPattern, lowerCyr(searchText(haystack)), lowerCyr(pattern))
+			local ok, res = pcall(matchOrPattern, foldYo(lowerCyr(searchText(haystack))), foldYo(lowerCyr(pattern)))
 			return ok and res
 		end
 		return matchOrPattern(haystack, pattern)
@@ -556,11 +642,11 @@ end
 -- Браузер модов конфигурации ищет собственной функцией (не matchOrPattern): подменяем две строки
 -- в его тексте при загрузке, чтобы кириллический запрос сравнивался с переводом мода
 function russian.SearchHay(text, query)
-	if s_find(query, "[\208\209]") then return lowerCyr(stripCodes(russian.Translate(text))) end
+	if s_find(query, "[\208\209]") then return foldYo(lowerCyr(stripCodes(russian.Translate(text)))) end
 	return text:lower()
 end
 function russian.LowerQuery(text)
-	if s_find(text, "[\208\209]") then return lowerCyr(text) end
+	if s_find(text, "[\208\209]") then return foldYo(lowerCyr(text)) end
 	return text:lower()
 end
 package.preload["Modules.ConfigModBrowser"] = function(...)
@@ -1036,6 +1122,32 @@ local function growDropDown(dd, maxW)
 	if need > dd.width then dd.width = math.min(need, maxW) end
 end
 
+-- Список камней: длинное русское название не должно доходить до маркера "+" справа
+function russian.PatchGemDraw(gemClass)
+	local gemDraw = gemClass.Draw
+	function gemClass:Draw(...)
+		if not self.dropped then return gemDraw(self, ...) end
+		local w, h = self:GetSize()
+		local sb = self.controls and self.controls.scrollBar
+		local limit = w - 4 - h / 2 - ((sb and sb.enabled) and 18 or 0) - 10
+		local prev = DrawString
+		DrawString = function(left, top, align, height, font, text)
+			if align == "LEFT" and left == 0 and font == "VAR" and type(text) == "string" and height == h - 4 then
+				local shown = russian.suspend == 0 and russian.Translate(text) or text
+				if textWidth(height, font, shown) > limit then
+					local fit = fitHeight(height, font, shown, limit)
+					top = top + math.floor((height - fit) / 2)
+					height = fit
+				end
+			end
+			return prev(left, top, align, height, font, text)
+		end
+		local ok, err = pcall(gemDraw, self, ...)
+		DrawString = prev
+		if not ok then error(err, 0) end
+	end
+end
+
 function russian.PatchTabs()
 	do
 		local mm = data and data.mapMods
@@ -1168,7 +1280,7 @@ do
 			-- Вторая колонка сдвинута на 50 пикселей: строки справки переносим уже
 			local wrap = main.WrapString
 			main.WrapString = function(s, str, height, width)
-				if width == 620 then width = 530 end
+				if width == 620 then width = 530 elseif width == 675 then width = 635 end
 				return wrap(s, str, height, width)
 			end
 			local okAbout, ret = pcall(about, self, ...)
@@ -1188,9 +1300,40 @@ end
 do
 	local open = main.OpenPopup
 	if open then
+		-- Подписи слева от полей (правый край на labelX) и сами поля (левый край на ctlX) сдвигаем вправо:
+		-- русские подписи ("Свойство #1:", "Модификатор:") шире 75-95 пикселей и ужимаются шрифтом
+		local function shiftFields(controls, dx, labelX, ctlX)
+			for _, c in pairs(controls) do
+				if type(c) == "table" and type(c.x) == "number" and type(c.anchor) == "table" then
+					if c._className == "LabelControl" and c.anchor.point == "TOPRIGHT" and c.x == labelX then
+						c.x = c.x + dx
+					elseif c.anchor.point == "TOPLEFT" and c.x == ctlX and type(c.width) == "number" then
+						c.x = c.x + dx
+						c.width = c.width - dx
+					end
+				end
+			end
+		end
 		main.OpenPopup = function(self, width, height, title, controls, ...)
-			local ret = open(self, width, height, title, controls, ...)
+			-- Заголовок окна считается по его тексту: "тату" вместо "татуировок" не нужно, кнопка остаётся короткой
+			local shownTitle = title == "Reset Tree/Tattoos" and "Reset Tree / Tattoos" or title
+			local ret = open(self, width, height, shownTitle, controls, ...)
 			local pop = self.popups and self.popups[1]
+			if title == "Corrupt Item" and controls then
+				shiftFields(controls, 20, 75, 80)
+				if controls.save and controls.close then
+					controls.save.width = 110
+					controls.save.x = -60
+				end
+			elseif (title == "Add Modifier to Item" or title == "Add Crucible Modifier to Item") and controls then
+				shiftFields(controls, 20, 95, 100)
+			elseif title == "Enchant Item" and controls then
+				if controls.allSkills and controls.allSkills.x == 350 then controls.allSkills.x = 395 end
+				if controls.save then
+					controls.save.width = 110
+					controls.save.x = -100
+				end
+			end
 			if title == "Craft Item" and controls then
 				-- Подписи не задают цвет сами и берут цвет предыдущего поля (цвет редкости): рисуем их белыми
 				for _, c in pairs(controls) do
