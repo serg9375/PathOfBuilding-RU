@@ -1,0 +1,47 @@
+# Правки по визуальному обзору (ui5): английские остатки, неверные подписи.
+(empty)	(пусто)
+(match)	(совпадает)
+(different)	(отличается)
+(extra)	(лишнее)
+(missing)	(отсутствует)
+Curses/Debuffs	Проклятия/ослабления
+Total Strength	Суммарная сила
+Total Dexterity	Суммарная ловкость
+Total Devotion	Суммарная преданность
+<No active skills>	<Нет активных умений>
+Pool	Пул
+Gem Level	Уровень камня
+Base from Armours	Базовое от снаряжения
+Disable Dev AutoSave	Отключить автосохранение для разработчика
+Pause	Пауза
+Desecrate	Осквернить
+To be used with totems, minions, shot-gunning of projectiles (e.g., VD, magma-orbs),	Для тотемов, приспешников, веера снарядов (напр., VD, магматические шары),
+multi-hit projectiles (e.g. ball-lightning), traps, mines.	снарядов с многократными ударами (напр., шаровая молния), ловушек, мин.
+the item and add it to your build. You can	его и добавить в билд. Вы также
+also clone an item within Path of Building by	можете клонировать предмет внутри Path of Building,
+Power Charge	Заряд энергии
+Endurance Charge	Заряд выносливости
+Sort by Name	По названию
+Sort by Class	По классу
+Sort by Last Edited	По изменению
+Sort by Level	По уровню
+Sort by Names	По названию
+Sort by Life + ES	По здоровью + ЭЩ
+Sort by Life	По здоровью
+Sort by Energy Shield	По энергощиту
+Sort by Attack Speed	По скорости атаки
+Sort by Base Damage	По базовому урону
+Sort by Fire Resistance	По сопр. огню
+Sort by Cold Resistance	По сопр. холоду
+Sort by Lightning Resistance	По сопр. молнии
+Sort by Chaos Resistance	По сопр. хаосу
+Sort by Total Resistance	По суммарному сопр.
+Sort by Movement Speed	По скорости передвижения
+Total DoT DPS	Общий DPS периодического урона
+DoT DPS	DPS периодического урона
+Generate a code to share this build with other Path of Building users:	Код для обмена билдом с пользователями Path of Building:
+Minimum: never ignores unless chance is at least #%	Минимум: игнорирует только при шансе не ниже #%
+never ignores unless chance is at least #%	игнорирует только при шансе не ниже #%
+Minimum: never ignores unless chance is at least 100%	Минимум: игнорирует только при шансе не ниже 100%
+Enter name for this passive tree	Название древа
+Enter passive tree link	Ссылка на древо

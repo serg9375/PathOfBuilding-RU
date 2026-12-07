@@ -76,6 +76,99 @@ local breakdownTags = {
 	["Pinnacle"] = "верховный босс", ["Uber"] = "убер-босс", ["Standard"] = "обычный босс", ["Guardian"] = "хранитель",
 }
 
+
+-- Слоты и подписи групп камней в сравнении билдов: "Frenzy, Blood Rage (Weapon 1)"
+local slotSet = { }
+for _, slot in ipairs({ "Weapon 1", "Weapon 2", "Weapon 1 Swap", "Weapon 2 Swap", "Helmet", "Body Armour", "Gloves", "Boots",
+	"Amulet", "Ring 1", "Ring 2", "Ring 3", "Belt", "Flask 1", "Flask 2", "Flask 3", "Flask 4", "Flask 5", "Graft 1", "Graft 2" }) do
+	slotSet[slot] = true
+end
+local function lowerWord(s) return russian.LowerCyr and russian.LowerCyr(s) or s end
+-- Список через ", ": переводим каждый элемент, если хоть один известен
+local tagWords = { Buff = "бафф" }
+local function translateList(text, sep, pat)
+	local out, changed = { }, false
+	for part in (text .. sep):gmatch(pat) do
+		local r = tagWords[part] or name(part)
+		if r ~= part then changed = true end
+		t_insert(out, r)
+	end
+	if changed then return t_concat(out, sep) end
+end
+local function ruLabel(text)
+	local slot = text:match("^.- %(([%a%d ]+)%)$")
+	if slot and slotSet[slot] then
+		return ruLabel(text:sub(1, #text - #slot - 3)) .. " (" .. name(slot) .. ")"
+	end
+	return translateList(text, ", ", "(.-), ") or name(text)
+end
+-- Примечания разбивки расчётов: "+1 per 15 Dex", "50% per Power Charge"
+local perVar = {
+	["Power Charge"] = "заряд энергии", ["Frenzy Charge"] = "заряд ярости", ["Endurance Charge"] = "заряд выносливости",
+	["Totems Summoned"] = "призванный тотем", ["Siphoning Charge"] = "заряд поглощения",
+}
+local perStat = {
+	Str = "силы", Dex = "ловкости", Int = "интеллекта", Strength = "силы", Dexterity = "ловкости", Intelligence = "интеллекта",
+	Life = "здоровья", Mana = "маны", ["Energy Shield"] = "энергетического щита", Armour = "брони", Evasion = "уклонения",
+	["Maximum Life"] = "максимума здоровья", ["Maximum Mana"] = "максимума маны",
+}
+local function perPhrase(div, var)
+	local gen = perStat[var]
+	if gen then
+		if div == "1" then return "за 1 ед. " .. gen end
+		return "за каждые " .. div .. " ед. " .. gen
+	end
+	local ph = perVar[var]
+	if not ph then
+		local r = name(var)
+		if r == var then return nil end
+		ph = lowerWord(r)
+	end
+	if div == "1" or div == nil then return "за " .. (div and "каждый " or "") .. ph end
+	return "за каждые " .. div .. " " .. ph
+end
+local function pointsWord(n)
+	n = tonumber(n) or 0
+	local m10, m100 = n % 10, n % 100
+	if m10 == 1 and m100 ~= 11 then return "очко" end
+	if m10 >= 2 and m10 <= 4 and (m100 < 12 or m100 > 14) then return "очка" end
+	return "очков"
+end
+local function damageTypeWord(t)
+	local r = name(t)
+	return r ~= t and lowerWord(r) or nil
+end
+
+-- Подписи характеристик боковой панели: строки разницы в подсказках ("+60 Dexterity (+3.0%)") начинаются со знака
+local statLabelSet
+local function statLabels()
+	if statLabelSet then return statLabelSet end
+	local b = main.modes and main.modes.BUILD
+	if not b then return { } end
+	statLabelSet = { }
+	for _, list in ipairs({ b.displayStats or { }, b.minionDisplayStats or { } }) do
+		for _, st in ipairs(list) do
+			if type(st) == "table" and type(st.label) == "string" then statLabelSet[st.label] = true end
+		end
+	end
+	return statLabelSet
+end
+local function diffLine(n, unit, rest)
+	local best
+	for label in pairs(statLabels()) do
+		if rest:sub(1, #label) == label and (#rest == #label or rest:sub(#label + 1, #label + 1) == " ")
+			and (not best or #label > #best) then
+			best = label
+		end
+	end
+	if not best then return end
+	local tail = rest:sub(#best + 1)
+	local ruTail = tail
+	local body = tail:match("^%s*(.-)$")
+	if body ~= "" then ruTail = " " .. origTranslate(body) end
+	return n .. (unit == "s" and " с" or unit == "m" and " м" or "") .. " " .. name(best) .. ruTail
+end
+
 -- Правила для целой строки (без цветовых кодов в начале): { шаблон, функция(захваты) -> перевод | nil, late }
 -- late: применять только если обычный перевод ничего не изменил
 local rules = {
@@ -164,6 +257,59 @@ local rules = {
 	{ "^Hold Shift to display a tooltip for the granted skills%.$", function() return "Удерживайте Shift, чтобы показать подсказки даруемых умений." end },
 	{ "^Press Ctrl%+D in the items tab to (%a+) the display of stat differences%.$", function(v)
 		return "Нажмите Ctrl+D на вкладке предметов, чтобы " .. (v == "enable" and "включить" or "отключить") .. " отображение разницы характеристик." end },
+	-- Подписи сравнения билдов, слоты и списки названий
+	{ "^(.-) %(([%a%d ]+)%)$", function(head, slot)
+		if slotSet[slot] then return ruLabel(head .. " (" .. slot .. ")") end
+	end },
+	{ "^%- ([^%^]+)(.*)$", function(gem, tail)
+		local r = name(gem)
+		if r ~= gem then return "- " .. r .. tail end
+	end, true },
+	{ "^(.-)%s+%((%d+) diff%)$", function(sec, n)
+		local r = name(sec)
+		if r ~= sec then return r .. "  (откл.: " .. n .. ")" end
+	end },
+	{ "^(.-)%s*%(([%a ]+), (%d+) points%)$", function(title, class, n)
+		return title .. (title == "" and "" or " ") .. "(" .. name(class) .. ", " .. n .. " " .. pointsWord(n) .. ")"
+	end },
+	{ "^\"(.-)\" not supported%.%s+Select a specific stat from the dropdown%.$", function()
+		return "Нужен конкретный параметр"
+	end },
+	{ "^Expected format is 0x000000%. The default value is (0x%x+)%.?$", function(v)
+		return "Формат: 0x000000. Значение по умолчанию: " .. v .. "."
+	end },
+	-- Разбивка расчётов: примечания к строкам и таблицам
+	{ "^([%+%-]?[%d%.]+%%?) per ([^,]+)(.*)$", function(n, rest, tail)
+		local div, var = rest:match("^(%d+) (.+)$")
+		local ph = perPhrase(div, var or rest)
+		if not ph then return end
+		local t = tail ~= "" and translateList(tail:sub(3), ", ", "(.-), ") or nil
+		return n .. " " .. ph .. (t and (", " .. t) or tail)
+	end },
+	{ "^([%+%-][%d,%.]+%%?)([sm]?) (.+)$", diffLine },
+	{ "^([%+%-][%d%.,]+)s( %(.*)$", function(n, tail) return n .. " с" .. tail end },
+	{ "^([%+%-][%d%.,]+)m( %(.*)$", function(n, tail) return n .. " м" .. tail end },
+	{ "^(%d+)%% as (%a+)$", function(n, t)
+		local w = damageTypeWord(t)
+		if w then return n .. "% как " .. w end
+	end },
+	{ "^Base (%a+) Damage Taken: (.+)$", function(t, v)
+		local w = damageTypeWord(t)
+		if w then return "Базовый получаемый урон (" .. w .. "): " .. v end
+	end },
+	{ "^%(the above table shows that when the enemy has X ailment threshold, you %^8(%a+) for Y%)$", function(ail)
+		local r = name(ail:sub(1, 1):upper() .. ail:sub(2))
+		return "(таблица выше показывает: при пороге состояний врага X вы накладываете «" .. lowerWord(r) .. "» на Y)"
+	end },
+	-- Название шаблона редкого предмета, база уже по-русски: "+5 Chaos Staff, Гальванический посох"
+	{ "^([^,\208\209]+), (.-[\208\209].*)$", function(tpl, base)
+		local r = name(tpl)
+		if r ~= tpl then return r .. ", " .. base end
+	end },
+	-- Несколько свойств в одной строке через " / " (окно мастерства)
+	{ "^(.- / .+)$", function(text)
+		return translateList(text, " / ", "(.-) / ")
+	end, true },
 	{ "^Source: Drops from (.+)$", function(who) return "Источник: выпадает с " .. name(who) end },
 }
 
@@ -649,7 +795,7 @@ do
 			if not self.ruOpened and self.list then
 				self.ruOpened = true
 				local wasEnabled, wasMax = self.enableDroppedWidth, self.maxDroppedWidth
-				self.maxDroppedWidth = math.max(wasMax or 0, 480)
+				self.maxDroppedWidth = math.max(wasMax or 0, main.screenW or 1280)
 				local ok = pcall(self.CheckDroppedWidth, self, true)
 				self.enableDroppedWidth, self.maxDroppedWidth = wasEnabled, wasMax
 				if ok then
@@ -747,7 +893,38 @@ local function afterCtor(className, fix)
 	end)
 end
 
+-- Подписи аффиксов карты в конфигурации: апстрим склеивает слова двух колонок через пробелы
+local function upperFirstCyr(str)
+	local b1, b2 = str:byte(1, 2)
+	if b1 == 208 and b2 and b2 >= 176 and b2 <= 191 then return "8" .. string.char(b2 - 32) .. str:sub(3) end
+	if b1 == 209 and b2 and b2 >= 128 and b2 <= 143 then return "8" .. string.char(b2 + 32) .. str:sub(3) end
+	return str
+end
+
+-- Поле выпадающего списка по ширине самой длинной переведённой подписи (не шире maxW)
+local function growDropDown(dd, maxW)
+	if type(dd) ~= "table" or type(dd.width) ~= "number" or not dd.list then return end
+	local need = 0
+	for _, e in ipairs(dd.list) do
+		local label = type(e) == "table" and e.label or e
+		if type(label) == "string" then
+			need = math.max(need, DrawStringWidth(16, "VAR", label))
+		end
+	end
+	need = need + (dd.height or 18) + 14
+	if need > dd.width then dd.width = math.min(need, maxW) end
+end
+
 function russian.PatchTabs()
+	do
+		local mm = data and data.mapMods
+		for _, kind in ipairs({ "Prefix", "Suffix" }) do
+			for _, e in ipairs(mm and mm[kind] or { }) do
+				local ru = e.val ~= "NONE" and names[e.val]
+				if ru then e.label = upperFirstCyr(ru) end
+			end
+		end
+	end
 	-- Вкладка импорта: подписи флажков длиннее английских, сдвигаем флажки вправо по цепочке
 	afterCtor("ImportTab", function(self)
 		local c = self.controls
@@ -764,18 +941,29 @@ function russian.PatchTabs()
 	-- Вкладка группы: русские подписи шире английских, раздвигаем ряд управления
 	afterCtor("PartyTab", function(self)
 		local c = self.controls
-		if c.appendNotReplace then c.appendNotReplace.x = 115 end
-		if c.ShowAdvanceTools then c.ShowAdvanceTools.x = 250 end
+		if c.appendNotReplace then c.appendNotReplace.x = 175 end
+		if c.ShowAdvanceTools then c.ShowAdvanceTools.x = 300 end
 		if c.editAurasLabel then c.editAurasLabel.x = -250 end
 		-- Примечание не должно заходить под правую колонку: ужимаем шрифт
 		if c.notesDesc then
 			c.notesDesc.ruMaxWidth = function() return self.width / 2 - 40 end
 		end
 	end)
+	-- Конфигурация: списки с длинными русскими подписями ("Хранитель/верховный босс")
+	afterCtor("ConfigTab", function(self)
+		for _, c in pairs(self.varControls or { }) do
+			if c._className == "DropDownControl" then growDropDown(c, 260) end
+		end
+	end)
+	-- Вкладка сравнения: поле стадий стоит вплотную к подписи
+	afterCtor("CompareTab", function(self)
+		local e = self.controls.cmpStageCount
+		if e then e.x = 22 end
+	end)
 	-- Вкладка сравнения: кнопки подвкладок и импорта шире английских ("Общая информация")
 	afterCtor("CompareTab", function(self)
 		local c = self.controls
-		for _, key in ipairs({ "subTabSummary", "subTabTree", "subTabSkills", "subTabItems", "subTabCalcs", "subTabConfig", "importBtn", "reimportBtn" }) do
+		for _, key in ipairs({ "subTabSummary", "subTabTree", "subTabSkills", "subTabItems", "subTabCalcs", "subTabConfig", "importBtn", "reimportBtn", "copySpecBtn", "copySpecUseBtn" }) do
 			local b = c[key]
 			if b and type(b.width) == "number" and b.label then
 				local need = DrawStringWidth(16, "VAR", tr(b.label)) + 24
@@ -794,6 +982,12 @@ function russian.PatchTabs()
 				local pop = main.popups[1]
 				local dd = pop and pop.controls and pop.controls.modSelect
 				if dd then dd.maxDroppedWidth = 1200 dd.width = 410 dd:CheckDroppedWidth(true) end
+				local c = pop and pop.controls
+				if c and c.reset and c.save and c.close and c.reset.width == 80 then
+					c.reset.width = 112
+					c.save.x, c.close.x = -108, 108
+					if c.totalTattoos then c.totalTattoos.width = 210 end
+				end
 				return ret
 			end
 		end
@@ -812,7 +1006,15 @@ do
 	local about = main.OpenAboutPopup
 	if about then
 		main.OpenAboutPopup = function(self, ...)
-			local ret = about(self, ...)
+			-- Вторая колонка сдвинута на 50 пикселей: строки справки переносим уже
+			local wrap = main.WrapString
+			main.WrapString = function(s, str, height, width)
+				if width == 620 then width = 555 end
+				return wrap(s, str, height, width)
+			end
+			local okAbout, ret = pcall(about, self, ...)
+			main.WrapString = wrap
+			if not okAbout then error(ret, 0) end
 			local pop = self.popups and self.popups[1]
 			local list = pop and pop.controls and pop.controls.changelog
 			if list and list.columns and list.columns[2] and list.columns[2].x == 135 then
@@ -839,6 +1041,38 @@ do
 				controls.title.x = controls.title.x + grow / 2
 				pop.width = width + grow
 				pop.x = function() return math.floor((main.screenW - (width + grow)) / 2) end
+			end
+			if controls and controls.sortLabel and controls.sort and controls.sortLabel.x == 350 and pop and controls.sortLabel.ruShifted == nil then
+				local grow = 60
+				controls.sortLabel.ruShifted = true
+				for key, c in pairs(controls) do
+					if type(c) == "table" and type(c.x) == "number" and type(c.width) == "number" and c ~= controls.sort
+						and c.x + c.width == width - 10 then
+						c.width = c.width + grow
+					end
+				end
+				controls.sortLabel.x = controls.sortLabel.x + grow
+				controls.sort.x = controls.sort.x + grow
+				pop.width = width + grow
+				pop.x = function() return math.floor((main.screenW - (width + grow)) / 2) end
+			end
+			return ret
+		end
+	end
+end
+
+-- Настройки: списки масштаба и темы силы узлов с длинными русскими подписями
+do
+	local options = main.OpenOptionsPopup
+	if options then
+		main.OpenOptionsPopup = function(self, ...)
+			local ret = options(self, ...)
+			local pop = self.popups and self.popups[1]
+			local c = pop and pop.controls
+			if c then
+				for _, key in ipairs({ "dpiScaleOverride", "nodePowerTheme", "proxyType", "connectionProtocol" }) do
+					if c[key] then growDropDown(c[key], 260) end
+				end
 			end
 			return ret
 		end
