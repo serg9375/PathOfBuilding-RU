@@ -54,3 +54,4 @@ DotEHP	DoT ЭЗ
 EHP calc unlucky	ЭЗ при невезении
 Sets the EHP calc to pretend its unlucky and reduce the effects of random events such as\n\tBlock/Spell Block Chance\n\tDodge/Spell Dodge Chance\n\tSpell Suppression Chance\n\tAvoidance Chance	Расчёт ЭЗ исходит из невезения и снижает эффект случайных событий, таких как\n\tшанс блока/блока чар\n\tшанс уклонения/уклонения от чар\n\tшанс подавления чар\n\tшанс избежать урона
 `count` integer value scales the DPS of associated skill by a scalar.	Целое значение «count» масштабирует DPS связанного умения на множитель.
+Execute	Выполнить
