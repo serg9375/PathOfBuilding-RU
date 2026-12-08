@@ -479,6 +479,16 @@ local rules = {
 	{ "^(.- / .+)$", function(text)
 		return translateList(text, " / ", "(.-) / ")
 	end, true },
+	-- Генератор торговых запросов: "1.00 :  Full DPS", "0      :  Effective Hit Pool" (вес и имя стата)
+	{ "^(%d[%d%.]*%s*:%s+)(%a.+)$", function(prefix, label)
+		local r = tr(label)
+		if r ~= label and hasCyr(r) then return prefix .. r end
+	end },
+	-- Подсказка списка статов: "Full DPS: 1.00"
+	{ "^(%a[%a%s]-): (%d+%.%d%d)$", function(label, num)
+		local r = tr(label)
+		if r ~= label and hasCyr(r) then return r .. ": " .. num end
+	end },
 	{ "^Source: Drops from (.+)$", function(who) return "Источник: выпадает с " .. name(who) end },
 }
 
