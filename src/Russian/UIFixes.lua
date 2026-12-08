@@ -1234,6 +1234,72 @@ function russian.PatchTabs()
 			end
 		end
 	end)
+	-- Поле имени билда: апстрим рисует рамку с отступом 91 под английскую метку "Current build:",
+	-- а метка и имя - одной строкой. Русская метка другой ширины, и имя съезжает с рамки:
+	-- рисуем метку и имя раздельно, рамку отступаем по реальной ширине метки.
+	do
+		local build = main.modes and main.modes.BUILD
+		local origInit = build and rawget(build, "Init")
+		if origInit then
+			build.Init = function(self, ...)
+				local ret = origInit(self, ...)
+				local ctl = self.controls and self.controls.buildName
+				local origWidth = ctl and rawget(ctl, "width")
+				if ctl and type(origWidth) == "function" then
+					local function labelOff()
+						return math.ceil(DrawStringWidth(16, "VAR", "Current build:")) + 6
+					end
+					ctl.width = function(c)
+						local w = origWidth(c)
+						local off = labelOff()
+						-- Лимит апстрима считан под отступ 98: если метка шире, укорачиваем имя
+						local extra = off + 8 - 98
+						if extra > 0 and self.strWidth then
+							self.strWidth = math.max(0, self.strWidth - extra)
+							self.strLimited = true
+						end
+						return (self.strWidth or 0) + off + 8
+					end
+					local origDraw = ctl.Draw
+					-- miscTooltip - локальная переменная Build.lua: достаём её из замыкания исходной Draw
+					local miscTooltip
+					for i = 1, 60 do
+						local n, v = debug.getupvalue(origDraw, i)
+						if not n then break end
+						if n == "miscTooltip" then miscTooltip = v break end
+					end
+					ctl.Draw = function(c)
+						local x, y = c:GetPos()
+						local sw = self.strWidth or 0
+						local off = labelOff()
+						SetDrawColor(0.5, 0.5, 0.5)
+						DrawImage(nil, x + off, y, sw + 8, 20)
+						SetDrawColor(0, 0, 0)
+						DrawImage(nil, x + off + 1, y + 1, sw + 6, 18)
+						SetDrawColor(1, 1, 1)
+						DrawString(x, y + 2, "LEFT", 16, "VAR", "Current build:")
+						SetViewport(x + off + 4, y + 2, sw, 16)
+						DrawString(0, 0, "LEFT", 16, "VAR", self.buildName)
+						SetViewport()
+						-- Подсказка апстрима: рисуем её оригинальной функцией без повторной отрисовки рамки
+						if miscTooltip and c:IsMouseInBounds() then
+							local w, h = c:GetSize()
+							SetDrawLayer(nil, 10)
+							miscTooltip:Clear()
+							if self.dbFileSubPath and self.dbFileSubPath ~= "" then
+								miscTooltip:AddLine(16, self.dbFileSubPath .. self.buildName)
+							elseif self.strLimited then
+								miscTooltip:AddLine(16, self.buildName)
+							end
+							miscTooltip:Draw(x, y, w, h, main.viewPort)
+							SetDrawLayer(nil, 0)
+						end
+					end
+				end
+				return ret
+			end
+		end
+	end
 	-- Вкладка сравнения: кнопки подвкладок и импорта шире английских ("Общая информация")
 	afterCtor("CompareTab", function(self)
 		local c = self.controls
